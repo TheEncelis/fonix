@@ -97,6 +97,10 @@ msgstr "Yangi tasdiqlash havolasi %(email)s manziliga yuborildi."
 msgid "A platform designed specifically for buying and selling smartphones."
 msgstr "Platforma aynan smartfonlar savdosi uchun ishlab chiqilgan."
 
+#: studio\forms.py
+msgid "A top-up must be a positive amount."
+msgstr "To‘ldirish summasi musbat bo‘lishi kerak."
+
 #: templates\partials\assistant.html
 msgid "AI can make mistakes. Check important details with the seller."
 msgstr ""
@@ -1963,7 +1967,7 @@ msgstr "Yaqinda moderatsiyadan o‘tgan e’lonlar"
 msgid "Red"
 msgstr "Qizil"
 
-#: studio\forms.py wallet\models.py
+#: wallet\models.py
 msgid "Refund"
 msgstr "Qaytarish"
 
@@ -2710,7 +2714,6 @@ msgstr "To‘ldirish"
 msgid "Top-up (credit)"
 msgstr "To‘ldirish (kirim)"
 
-#: studio\forms.py
 msgid "Top-ups and refunds must be positive."
 msgstr "To‘ldirish va qaytarish summasi musbat bo‘lishi kerak."
 

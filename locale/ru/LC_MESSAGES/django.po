@@ -97,6 +97,10 @@ msgstr "Новая ссылка для подтверждения отправл
 msgid "A platform designed specifically for buying and selling smartphones."
 msgstr "Платформа создана специально для покупки и продажи смартфонов."
 
+#: studio\forms.py
+msgid "A top-up must be a positive amount."
+msgstr "Сумма пополнения должна быть положительной."
+
 #: templates\partials\assistant.html
 msgid "AI can make mistakes. Check important details with the seller."
 msgstr "Помощник может ошибаться. Уточняйте важные детали у продавца."
@@ -1937,7 +1941,7 @@ msgstr "Недавно одобренные объявления"
 msgid "Red"
 msgstr "Красный"
 
-#: studio\forms.py wallet\models.py
+#: wallet\models.py
 msgid "Refund"
 msgstr "Возврат"
 
@@ -2675,7 +2679,6 @@ msgstr "Пополнение"
 msgid "Top-up (credit)"
 msgstr "Пополнение (зачисление)"
 
-#: studio\forms.py
 msgid "Top-ups and refunds must be positive."
 msgstr "Пополнения и возвраты должны быть положительными."
 

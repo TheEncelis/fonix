@@ -263,4 +263,5 @@ STRINGS = {
     "Upload an SVG, PNG or WebP image.": ("SVG, PNG yoki WebP rasm yuklang.", "Загрузите изображение SVG, PNG или WebP."),
     "Display order": ("Tartib", "Порядок"),
     "Remove the current logo": ("Joriy logotipni o‘chirish", "Удалить текущий логотип"),
+    "A top-up must be a positive amount.": ("To‘ldirish summasi musbat bo‘lishi kerak.", "Сумма пополнения должна быть положительной."),
 }

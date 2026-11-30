@@ -83,18 +83,18 @@
       <div class="mt-5">
         <p class="label">{% trans "Condition" %}</p>
         <div class="grid grid-cols-2 gap-3">
-          <label class="cursor-pointer">
+          <label class="block h-full cursor-pointer">
             <input type="radio" name="condition" value="new" x-model="condition" class="peer sr-only">
-            <span class="flex items-center gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 hover:border-slate-300">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-100 text-emerald-700">{% icon "sparkles" "h-5 w-5" %}</span>
-              <span><span class="block font-bold">{% trans "New" %}</span><span class="block text-xs text-slate-500">{% trans "Sealed or never used" %}</span></span>
+            <span class="flex h-full flex-col items-start gap-2.5 rounded-2xl border-2 border-slate-200 p-3.5 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 hover:border-slate-300 sm:flex-row sm:items-center sm:gap-3 sm:p-4">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700">{% icon "sparkles" "h-5 w-5" %}</span>
+              <span class="min-w-0"><span class="block font-bold">{% trans "New" %}</span><span class="block text-xs text-slate-500">{% trans "Sealed or never used" %}</span></span>
             </span>
           </label>
-          <label class="cursor-pointer">
+          <label class="block h-full cursor-pointer">
             <input type="radio" name="condition" value="used" x-model="condition" class="peer sr-only">
-            <span class="flex items-center gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-amber-500 peer-checked:bg-amber-50/60 hover:border-slate-300">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-100 text-amber-700">{% icon "refresh" "h-5 w-5" %}</span>
-              <span><span class="block font-bold">{% trans "Used" %}</span><span class="block text-xs text-slate-500">{% trans "Has been in use" %}</span></span>
+            <span class="flex h-full flex-col items-start gap-2.5 rounded-2xl border-2 border-slate-200 p-3.5 transition peer-checked:border-amber-500 peer-checked:bg-amber-50/60 hover:border-slate-300 sm:flex-row sm:items-center sm:gap-3 sm:p-4">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">{% icon "refresh" "h-5 w-5" %}</span>
+              <span class="min-w-0"><span class="block font-bold">{% trans "Used" %}</span><span class="block text-xs text-slate-500">{% trans "Has been in use" %}</span></span>
             </span>
           </label>
         </div>

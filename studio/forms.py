@@ -20,7 +20,7 @@ class RejectForm(StyledFormMixin, forms.Form):
 
 
 class WalletAdjustForm(StyledFormMixin, forms.Form):
-    KIND_CHOICES = [("topup", _("Top-up (credit)")), ("adjustment", _("Adjustment (+/−)")), ("refund", _("Refund"))]
+    KIND_CHOICES = [("topup", _("Top-up (credit)")), ("adjustment", _("Adjustment (+/−)"))]
     kind = forms.ChoiceField(label=_("Type"), choices=KIND_CHOICES)
     amount = forms.IntegerField(label=_("Amount (UZS)"), help_text=_("Use a negative number to debit."))
     description = forms.CharField(label=_("Note"), max_length=200, required=False,
@@ -35,8 +35,8 @@ class WalletAdjustForm(StyledFormMixin, forms.Form):
         amount, kind = data.get("amount"), data.get("kind")
         if amount == 0:
             self.add_error("amount", _("Amount cannot be zero."))
-        if kind in ("topup", "refund") and amount is not None and amount < 0:
-            self.add_error("amount", _("Top-ups and refunds must be positive."))
+        if kind == "topup" and amount is not None and amount < 0:
+            self.add_error("amount", _("A top-up must be a positive amount."))
         if amount is not None and abs(amount) > 100_000_000:
             self.add_error("amount", _("Amount is too large."))
         return data

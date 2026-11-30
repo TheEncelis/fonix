@@ -10,11 +10,11 @@
      class="fixed right-4 z-50 md:right-6 {% if ai_raise %}bottom-44 md:bottom-28{% elif ai_listing_id %}bottom-40 md:bottom-6{% else %}bottom-24 md:bottom-6{% endif %}" @keydown.escape.window="open=false">
 
   <button type="button" @click="toggle()" x-show="!open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-          class="group ml-auto flex h-14 items-center gap-2.5 rounded-full bg-ink pl-4 pr-5 text-white shadow-lift ring-4 ring-white transition hover:bg-slate-800"
+          class="group relative ml-auto flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-brand-400 to-brand-600 text-white shadow-lift ring-4 ring-white transition active:scale-95 sm:w-auto sm:justify-start sm:gap-2.5 sm:bg-none sm:bg-ink sm:pl-4 sm:pr-5 sm:hover:bg-slate-800"
           aria-label="{% trans 'Open Fonix AI assistant' %}">
-    <span class="relative grid h-8 w-8 place-items-center rounded-full bg-linear-to-br from-brand-400 to-brand-600">
-      {% icon "sparkles" "h-4 w-4" "2" %}
-      <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-emerald-400"></span>
+    <span class="relative grid h-8 w-8 place-items-center rounded-full sm:bg-linear-to-br sm:from-brand-400 sm:to-brand-600">
+      {% icon "sparkles" "h-6 w-6 sm:h-4 sm:w-4" "2" %}
+      <span class="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-400 sm:-right-0.5 sm:-top-0.5 sm:h-2.5 sm:w-2.5 sm:border-ink"></span>
     </span>
     <span class="hidden text-sm font-bold sm:block">{% trans "Ask Fonix AI" %}</span>
   </button>
