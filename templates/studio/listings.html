@@ -1,0 +1,64 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}{% trans "Moderation queue" %}{% endblock %}
+{% block page_title %}{% trans "Moderation queue" %}{% endblock %}
+{% block studio_content %}
+<div class="flex flex-wrap items-center gap-2">
+  {% for value, label in statuses %}
+    <a href="?status={{ value }}" class="chip {% if status == value %}chip-active{% endif %}">{{ label }} <span class="opacity-60">{{ status_counts|get_item:value|default:0 }}</span></a>
+  {% endfor %}
+  <a href="?status=all" class="chip {% if status == 'all' %}chip-active{% endif %}">{% trans "All" %}</a>
+  <form method="get" class="ml-auto flex w-full gap-2 sm:w-auto">
+    <input type="hidden" name="status" value="{{ status }}">
+    <input name="q" value="{{ q }}" class="input h-10 text-sm sm:w-72" placeholder="{% trans 'Search by title, seller, #ID…' %}">
+    <button class="btn btn-dark btn-sm h-10">{% icon "search" "h-4 w-4" %}</button>
+  </form>
+</div>
+
+<form method="post" action="{% url 'studio:listings_bulk' %}" x-data="{ ids: [] }" class="mt-5">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div x-show="ids.length" x-cloak class="mb-3 flex items-center gap-3 rounded-xl bg-ink px-4 py-2.5 text-sm text-white">
+    <span x-text="ids.length + ' {% trans "selected" as tsel %}{{ tsel|escapejs }}'"></span>
+    <button name="action" value="approve" class="btn btn-success btn-xs">{% icon "check" "h-3.5 w-3.5" "2.6" %}{% trans "Approve" %}</button>
+    <button name="action" value="delete" class="btn btn-danger btn-xs" onclick="return confirm('{% trans "Delete selected listings?" as tdel %}{{ tdel|escapejs }}')">{% icon "trash" "h-3.5 w-3.5" %}{% trans "Delete" %}</button>
+  </div>
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[820px] text-sm">
+        <thead class="border-b border-slate-100 bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
+          <tr><th class="w-10 px-4 py-3"></th><th class="px-4 py-3">{% trans "Listing" %}</th><th class="px-4 py-3">{% trans "Seller" %}</th><th class="px-4 py-3">{% trans "Price" %}</th><th class="px-4 py-3">{% trans "Status" %}</th><th class="px-4 py-3">{% trans "Submitted" %}</th><th class="px-4 py-3 text-right">{% trans "Actions" %}</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for l in page.object_list %}
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-4 py-3"><input type="checkbox" name="ids" value="{{ l.pk }}" x-model="ids" class="checkbox"></td>
+              <td class="px-4 py-3">
+                <a href="{% url 'studio:listing_review' l.pk %}" class="flex items-center gap-3">
+                  {% with c=l.cover %}<img src="{% if c %}{{ c.thumbnail.url }}{% endif %}" alt="" class="h-12 w-12 shrink-0 rounded-lg bg-slate-100 object-cover">{% endwith %}
+                  <span class="min-w-0"><span class="block max-w-[260px] truncate font-bold hover:text-brand-600">{{ l.title }}</span>
+                    <span class="mt-0.5 flex flex-wrap gap-1">{% if l.condition == "new" %}<span class="badge badge-new">{% trans "New" %}</span>{% else %}<span class="badge badge-used">{% trans "Used" %}</span>{% endif %}{% if not l.phone_model_id %}<span class="badge badge-neutral">{% trans "Other model" %}</span>{% endif %}{% if l.is_promoted %}<span class="badge badge-top">TOP</span>{% endif %}<span class="text-xs text-slate-400">#{{ l.pk }}</span></span></span>
+                </a>
+              </td>
+              <td class="px-4 py-3"><a href="{% url 'studio:user_detail' l.seller_id %}" class="font-semibold hover:text-brand-600">@{{ l.seller.username }}</a>{% if l.seller.is_official %} <span class="text-sky-600">{% icon "badge-check" "inline h-4 w-4" "2" %}</span>{% endif %}{% if l.seller.upload_banned %} <span class="badge badge-rejected">ban</span>{% endif %}<p class="text-xs text-slate-400">{{ l.district.name }}</p></td>
+              <td class="whitespace-nowrap px-4 py-3 font-extrabold">{{ l.price|short_price }}</td>
+              <td class="px-4 py-3">{% include "partials/status_badge.html" with status=l.status %}</td>
+              <td class="px-4 py-3 text-xs text-slate-500">{{ l.submitted_at|date:"d.m.Y H:i" }}</td>
+              <td class="px-4 py-3">
+                <div class="flex justify-end gap-1.5">
+                  {% if l.status != "approved" %}
+                    <button form="act-{{ l.pk }}" name="action" value="approve" class="btn btn-success btn-xs">{% icon "check" "h-3.5 w-3.5" "2.6" %}{% trans "Approve" %}</button>
+                  {% endif %}
+                  <a href="{% url 'studio:listing_review' l.pk %}" class="btn btn-outline btn-xs">{% trans "Review" %}</a>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="px-4 py-14 text-center text-slate-500">{% icon "circle-check" "mx-auto mb-2 h-8 w-8 text-emerald-400" %}{% trans "Nothing here." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+{% for l in page.object_list %}<form id="act-{{ l.pk }}" method="post" action="{% url 'studio:listing_action' l.pk %}" class="hidden">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"></form>{% endfor %}
+{% include "partials/pagination.html" %}
+{% endblock %}

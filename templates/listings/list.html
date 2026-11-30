@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}{% if params.q %}{{ params.q }} — {% endif %}{% trans "Smartphones for sale" %}{% endblock %}
+{% block content %}
+{{ catalog_json|json_script:"catalog-data" }}
+<script id="regions-data" type="application/json">[{% for r in regions %}{"slug":"{{ r.slug }}","name":"{{ r.name|escapejs }}","districts":[{% for d in r.districts.all %}{"id":{{ d.id }},"name":"{{ d.name|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+
+<div class="container-page py-6 lg:py-8"
+     x-data="filters(JSON.parse(document.getElementById('regions-data').textContent), '{{ params.region.slug|default:'' }}', '{{ params.district.id|default:'' }}')">
+
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <nav class="text-xs font-semibold text-slate-400"><a href="{% url 'core:home' %}" class="hover:text-ink">{% trans "Home" %}</a> / {% trans "Phones" %}</nav>
+      <h1 class="mt-1 text-2xl font-extrabold sm:text-3xl">
+        {% if params.q %}“{{ params.q }}”{% elif params.model %}{{ params.model.full_name }}{% elif params.brands|length == 1 %}{{ params.brands.0.name }}{% else %}{% trans "All smartphones" %}{% endif %}
+      </h1>
+      <p class="mt-1 text-sm text-slate-500">
+        {% blocktrans with n=page.paginator.count %}Listings found: {{ n }}{% endblocktrans %}
+        {% if resolved_label %}· <span class="font-semibold text-slate-700">{% trans "matched:" %} {{ resolved_label }}</span>{% endif %}
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" @click="drawer=true" class="btn btn-outline lg:hidden">
+        {% icon "sliders" "h-4 w-4" %} {% trans "Filters" %}{% if params.active_count %}<span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[11px] text-white">{{ params.active_count }}</span>{% endif %}
+      </button>
+      <form method="get" class="flex items-center">
+        {% for key, values in request.GET.lists %}{% if key != "sort" and key != "page" %}{% for v in values %}<input type="hidden" name="{{ key }}" value="{{ v }}">{% endfor %}{% endif %}{% endfor %}
+        <label class="sr-only" for="sort">{% trans "Sort" %}</label>
+        <select id="sort" name="sort" onchange="this.form.submit()" class="input select h-11 w-auto min-w-44 text-sm font-semibold">
+          <option value="new" {% if params.sort == "new" %}selected{% endif %}>{% trans "Newest first" %}</option>
+          <option value="price_asc" {% if params.sort == "price_asc" %}selected{% endif %}>{% trans "Cheapest first" %}</option>
+          <option value="price_desc" {% if params.sort == "price_desc" %}selected{% endif %}>{% trans "Most expensive first" %}</option>
+          <option value="popular" {% if params.sort == "popular" %}selected{% endif %}>{% trans "Most viewed" %}</option>
+        </select>
+      </form>
+    </div>
+  </div>
+
+  {# Active filter chips #}
+  {% if params.active_count or params.q %}
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      {% if params.q %}<a href="?{% query_without 'q' %}" class="chip chip-active h-8 text-[13px]">“{{ params.q }}” {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% for b in params.brands %}<a href="?{% query_without 'brand' b.slug %}" class="chip chip-active h-8 text-[13px]">{{ b.name }} {% icon "x" "h-3.5 w-3.5" %}</a>{% endfor %}
+      {% if params.model %}<a href="?{% query_without 'model' %}" class="chip chip-active h-8 text-[13px]">{{ params.model.full_name }} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.condition %}<a href="?{% query_without 'condition' %}" class="chip chip-active h-8 text-[13px]">{% if params.condition == "new" %}{% trans "New" %}{% else %}{% trans "Used" %}{% endif %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.price_min %}<a href="?{% query_without 'price_min' %}" class="chip chip-active h-8 text-[13px]">{% blocktrans with p=params.price_min|short_price %}from {{ p }}{% endblocktrans %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.price_max %}<a href="?{% query_without 'price_max' %}" class="chip chip-active h-8 text-[13px]">{% blocktrans with p=params.price_max|short_price %}up to {{ p }}{% endblocktrans %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% for s in params.storage %}<a href="?{% query_without 'storage' s %}" class="chip chip-active h-8 text-[13px]">{% if s >= 1024 %}1 TB{% else %}{{ s }} GB{% endif %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endfor %}
+      {% for r in params.ram %}<a href="?{% query_without 'ram' r %}" class="chip chip-active h-8 text-[13px]">RAM {{ r }} GB {% icon "x" "h-3.5 w-3.5" %}</a>{% endfor %}
+      {% if params.region %}<a href="?{% query_without 'region' %}" class="chip chip-active h-8 text-[13px]">{{ params.region.name }} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.district %}<a href="?{% query_without 'district' %}" class="chip chip-active h-8 text-[13px]">{{ params.district.name }} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.official %}<a href="?{% query_without 'official' %}" class="chip chip-active h-8 text-[13px]">{% trans "Official stores" %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.has_box %}<a href="?{% query_without 'box' %}" class="chip chip-active h-8 text-[13px]">{% trans "With box" %} {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      {% if params.imei %}<a href="?{% query_without 'imei' %}" class="chip chip-active h-8 text-[13px]">UzIMEI {% icon "x" "h-3.5 w-3.5" %}</a>{% endif %}
+      <a href="{% url 'listings:list' %}" class="text-sm font-semibold text-slate-500 hover:text-ink">{% trans "Clear all" %}</a>
+    </div>
+  {% endif %}
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">
+    {# FILTERS #}
+    <div x-show="drawer" x-cloak x-transition.opacity @click="drawer=false" class="fixed inset-0 z-50 bg-slate-900/40 lg:hidden"></div>
+    <aside class="fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 lg:static lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:bg-transparent lg:shadow-none"
+           :class="drawer && '!translate-x-0'" aria-label="{% trans 'Filters' %}">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 lg:hidden">
+        <p class="text-lg font-extrabold">{% trans "Filters" %}</p>
+        <button type="button" @click="drawer=false" class="btn btn-ghost btn-icon" aria-label="{% trans 'Close' %}">{% icon "x" "h-5 w-5" %}</button>
+      </div>
+      <form method="get" class="flex-1 overflow-y-auto px-5 py-5 lg:sticky lg:top-24 lg:overflow-visible lg:p-0">
+        {% if params.q %}<input type="hidden" name="q" value="{{ params.q }}">{% endif %}
+        <input type="hidden" name="sort" value="{{ params.sort }}">
+        <div class="card space-y-6 p-0 lg:p-5 max-lg:border-0 max-lg:shadow-none">
+
+          <div>
+            <p class="label">{% trans "Condition" %}</p>
+            <div class="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+              {% trans "All" as c_all %}{% trans "New" as c_new %}{% trans "Used" as c_used %}
+              <label class="cursor-pointer"><input type="radio" name="condition" value="" class="peer sr-only" {% if not params.condition %}checked{% endif %}><span class="flex h-9 items-center justify-center rounded-lg text-sm font-semibold text-slate-500 transition hover:text-ink peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-card peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300">{{ c_all }}</span></label>
+              <label class="cursor-pointer"><input type="radio" name="condition" value="new" class="peer sr-only" {% if params.condition == "new" %}checked{% endif %}><span class="flex h-9 items-center justify-center rounded-lg text-sm font-semibold text-slate-500 transition hover:text-ink peer-checked:bg-white peer-checked:text-emerald-700 peer-checked:shadow-card peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300">{{ c_new }}</span></label>
+              <label class="cursor-pointer"><input type="radio" name="condition" value="used" class="peer sr-only" {% if params.condition == "used" %}checked{% endif %}><span class="flex h-9 items-center justify-center rounded-lg text-sm font-semibold text-slate-500 transition hover:text-ink peer-checked:bg-white peer-checked:text-amber-700 peer-checked:shadow-card peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300">{{ c_used }}</span></label>
+            </div>
+          </div>
+
+          <div x-data="{ more: false }">
+            <p class="label">{% trans "Brand" %}</p>
+            <div class="space-y-1">
+              {% for b in brands %}
+                <label class="flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" {% if forloop.counter > 8 and b.slug not in selected_brand_slugs %}x-show="more" x-collapse{% endif %}>
+                  <input type="checkbox" name="brand" value="{{ b.slug }}" class="checkbox" {% if b.slug in selected_brand_slugs %}checked{% endif %}><span class="grid h-5 w-7 shrink-0 place-items-center">{% if b.logo %}<img src="{{ b.logo_url }}" alt="" class="max-h-5 max-w-7 object-contain">{% endif %}</span>{{ b.name }}
+                </label>
+              {% endfor %}
+            </div>
+            {% if brands|length > 8 %}<button type="button" @click="more=!more" class="mt-1 text-sm font-semibold text-brand-600" x-text="more ? '{% trans "Show less" as sl %}{{ sl|escapejs }}' : '{% trans "Show all brands" as sa %}{{ sa|escapejs }}'"></button>{% endif %}
+          </div>
+
+          {% if params.brands|length == 1 or params.model %}
+          <div x-data="{ models: JSON.parse(document.getElementById('catalog-data').textContent).models.filter(m => m.brand === {% if params.model %}{{ params.model.brand_id }}{% else %}{{ params.brands.0.id }}{% endif %}) }">
+            <label class="label" for="f-model">{% trans "Model" %}</label>
+            <select id="f-model" name="model" class="input select text-sm">
+              <option value="">{% trans "All models" %}</option>
+              <template x-for="m in models" :key="m.id"><option :value="m.id" x-text="m.name" :selected="m.id === {{ params.model.id|default:0 }}"></option></template>
+            </select>
+          </div>
+          {% endif %}
+
+          <div>
+            <p class="label">{% trans "Price, UZS" %}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input name="price_min" value="{{ params.price_min|default_if_none:'' }}" data-price-input inputmode="numeric" class="input text-sm" placeholder="{% trans 'from' %}" aria-label="{% trans 'Minimum price' %}">
+              <input name="price_max" value="{{ params.price_max|default_if_none:'' }}" data-price-input inputmode="numeric" class="input text-sm" placeholder="{% trans 'to' %}" aria-label="{% trans 'Maximum price' %}">
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <a href="?{% query_transform price_min='' price_max=3000000 page='' %}" class="chip h-7 px-2.5 text-xs">≤ 3 {% trans "mln" %}</a>
+              <a href="?{% query_transform price_min=3000000 price_max=7000000 page='' %}" class="chip h-7 px-2.5 text-xs">3–7 {% trans "mln" %}</a>
+              <a href="?{% query_transform price_min=7000000 price_max=15000000 page='' %}" class="chip h-7 px-2.5 text-xs">7–15 {% trans "mln" %}</a>
+              <a href="?{% query_transform price_min=15000000 price_max='' page='' %}" class="chip h-7 px-2.5 text-xs">15+ {% trans "mln" %}</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="label">{% trans "Storage" %}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {% for value, label in storage_choices %}
+                <label class="cursor-pointer"><input type="checkbox" name="storage" value="{{ value }}" class="peer sr-only" {% if value in params.storage %}checked{% endif %}>
+                  <span class="chip h-8 px-3 text-[13px] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white">{{ label }}</span></label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div>
+            <p class="label">{% trans "RAM" %}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {% for value, label in ram_choices %}{% if value >= 3 %}
+                <label class="cursor-pointer"><input type="checkbox" name="ram" value="{{ value }}" class="peer sr-only" {% if value in params.ram %}checked{% endif %}>
+                  <span class="chip h-8 px-3 text-[13px] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white">{{ label }}</span></label>
+              {% endif %}{% endfor %}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="label" for="f-region">{% trans "Region" %}</label>
+            <select id="f-region" name="region" x-model="region" @change="district=''" class="input select text-sm">
+              <option value="">{% trans "All Uzbekistan" %}</option>
+              <template x-for="r in regions" :key="r.slug"><option :value="r.slug" x-text="r.name" :selected="r.slug === region"></option></template>
+            </select>
+            <select name="district" x-model="district" x-show="districts.length" class="input select text-sm" aria-label="{% trans 'District' %}">
+              <option value="">{% trans "All districts" %}</option>
+              <template x-for="d in districts" :key="d.id"><option :value="d.id" x-text="d.name" :selected="String(d.id) === String(district)"></option></template>
+            </select>
+          </div>
+
+          <div class="space-y-3">
+            <label class="flex cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700"><input type="checkbox" name="official" value="1" class="checkbox" {% if params.official %}checked{% endif %}><span class="flex items-center gap-1.5">{% trans "Official stores only" %} <span class="text-sky-600">{% icon "badge-check" "h-4 w-4" "2" %}</span></span></label>
+            <label class="flex cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700"><input type="checkbox" name="box" value="1" class="checkbox" {% if params.has_box %}checked{% endif %}>{% trans "Box & documents" %}</label>
+            <label class="flex cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700"><input type="checkbox" name="imei" value="1" class="checkbox" {% if params.imei %}checked{% endif %}>{% trans "Registered in UzIMEI" %}</label>
+          </div>
+
+          <div class="sticky bottom-0 -mx-5 flex gap-2 border-t border-slate-100 bg-white px-5 py-4 lg:static lg:mx-0 lg:flex-col-reverse lg:border-0 lg:p-0">
+            <a href="{% url 'listings:list' %}{% if params.q %}?q={{ params.q|urlencode }}{% endif %}" class="btn btn-outline flex-1 lg:flex-none lg:w-full">{% icon "refresh" "h-4 w-4" %}{% trans "Reset" %}</a>
+            <button class="btn btn-dark flex-[2] lg:flex-none lg:w-full">{% icon "search" "h-4 w-4" %}{% trans "Show results" %}</button>
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    {# RESULTS #}
+    <div>{% include "listings/_results.html" %}</div>
+  </div>
+</div>
+{% endblock %}

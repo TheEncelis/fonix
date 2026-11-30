@@ -1,0 +1,45 @@
+<footer class="mt-16 border-t border-slate-200 bg-white">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      {% include "partials/logo.html" with uid="f" %}
+      <p class="mt-4 max-w-sm text-sm leading-6 text-slate-500">{% trans "Fonix is a smartphone marketplace in Uzbekistan that brings together official stores and private sellers. All listings pass moderation before publication." %}</p>
+      <div class="mt-5 flex gap-2">
+        <a href="https://t.me/{{ TOPUP_TELEGRAM }}" target="_blank" rel="noopener" class="btn btn-outline btn-icon" aria-label="Telegram">{% icon "send" "h-4 w-4" %}</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-outline btn-icon" aria-label="Instagram">{% icon "instagram" "h-4 w-4" %}</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold">{% trans "Marketplace" %}</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-slate-500">
+        <li><a class="hover:text-ink" href="{% url 'listings:list' %}">{% trans "All phones" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'listings:list' %}?condition=new">{% trans "New phones" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'listings:list' %}?condition=used">{% trans "Used phones" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'core:stores' %}">{% trans "Official stores" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold">{% trans "For sellers" %}</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-slate-500">
+        <li><a class="hover:text-ink" href="{% url 'listings:create' %}">{% trans "Post a listing" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'accounts:apply_official' %}">{% trans "Become an official store" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'wallet:index' %}">{% trans "TOP promotion" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold">{% trans "Help" %}</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-slate-500">
+        <li><a class="hover:text-ink" href="{% url 'core:page' 'safety' %}">{% trans "Safety tips for buyers" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'core:page' 'terms' %}">{% trans "Terms of Use" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'core:page' 'privacy' %}">{% trans "Privacy Policy" %}</a></li>
+        <li><a class="hover:text-ink" href="{% url 'core:credits' %}">{% trans "Photo and logo credits" %}</a></li>
+        <li><a class="hover:text-ink" href="https://t.me/{{ TOPUP_TELEGRAM }}" target="_blank" rel="noopener">{% trans "Support" %}: @{{ TOPUP_TELEGRAM }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-100">
+    <div class="container-page flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {% now "Y" %} Fonix. {% trans "All rights reserved." %}</p>
+      <p>{% trans "Made in Uzbekistan" %} 🇺🇿</p>
+    </div>
+  </div>
+</footer>

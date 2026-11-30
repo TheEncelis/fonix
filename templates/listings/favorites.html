@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Saved listings" %}{% endblock %}
+{% block content %}
+<div class="container-page py-8">
+  <h1 class="text-2xl font-extrabold sm:text-3xl">{% trans "Saved listings" %}</h1>
+  <p class="mt-1 text-slate-500">{% trans "Listings you have saved." %}</p>
+  {% if listings %}
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {% for listing in listings %}
+        {% if listing.is_public %}{% include "partials/listing_card.html" %}{% else %}
+          <div class="card flex flex-col items-center justify-center p-6 text-center text-sm text-slate-500">
+            {% icon "eye" "h-6 w-6 text-slate-300" %}<p class="mt-2 font-semibold">{{ listing.title }}</p><p>{% trans "This listing is no longer available." %}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card mt-6 flex flex-col items-center px-6 py-16 text-center">
+      <span class="grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-500">{% icon "heart" "h-7 w-7" %}</span>
+      <h2 class="mt-5 text-lg font-extrabold">{% trans "No saved listings yet" %}</h2>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Tap the heart on any listing to save it." %}</p>
+      <a href="{% url 'listings:list' %}" class="btn btn-dark mt-5">{% trans "Browse phones" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

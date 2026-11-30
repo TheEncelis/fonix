@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Posting is restricted" %}{% endblock %}
+{% block content %}
+<div class="container-page max-w-xl py-16">
+  <div class="card card-pad text-center">
+    <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-red-50 text-red-600">{% icon "ban" "h-8 w-8" %}</span>
+    <h1 class="mt-5 text-2xl font-extrabold">{% trans "Posting listings is restricted for your account" %}</h1>
+    <p class="mt-2 text-slate-600">{% trans "An administrator has temporarily disabled uploads for this account. You can still browse and contact sellers." %}</p>
+    {% if reason %}<div class="mt-5 rounded-xl bg-slate-50 p-4 text-left text-sm"><p class="font-bold text-slate-700">{% trans "Reason" %}</p><p class="mt-1 text-slate-600">{{ reason }}</p></div>{% endif %}
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      <a href="https://t.me/{{ TOPUP_TELEGRAM }}" target="_blank" rel="noopener" class="btn btn-dark">{% icon "send" "h-4 w-4" %} {% trans "Contact support" %}</a>
+      <a href="{% url 'core:home' %}" class="btn btn-outline">{% trans "Back to home" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "accounts/_auth_base.html" %}
+{% block title %}{% trans "Create an account" %}{% endblock %}
+{% block form %}
+<h1 class="text-2xl font-extrabold">{% trans "Create your Fonix account" %}</h1>
+<p class="mt-1 text-slate-500">{% trans "Browse right away. Confirm your email to start selling." %}</p>
+<form method="post" class="mt-8 space-y-5" novalidate x-data="registerForm('{% url 'accounts:username_check' %}')">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="{% if form.full_name.errors %}has-error{% endif %}">
+    <label class="label" for="id_full_name">{{ form.full_name.label }}</label>
+    <input x-ref="fullName" x-model="fullName" @input="onIdentity()" type="text" name="full_name" id="id_full_name" value="{{ form.full_name.value|default_if_none:'' }}" class="input" autocomplete="name" placeholder="{% trans 'e.g. Aziz Karimov' %}" required>
+    {% for e in form.full_name.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="{% if form.email.errors %}has-error{% endif %}">
+    <label class="label" for="id_email">{{ form.email.label }}</label>
+    <input x-ref="email" x-model="email" @input="onIdentity()" type="email" name="email" id="id_email" value="{{ form.email.value|default_if_none:'' }}" class="input" autocomplete="email" placeholder="name@example.com" required>
+    {% for e in form.email.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="{% if form.username.errors %}has-error{% endif %}">
+    <label class="label" for="id_username">{{ form.username.label }}</label>
+    <div class="relative">
+      <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-semibold text-slate-400">@</span>
+      <input x-ref="username" x-model="username" @input="onUsername()" type="text" name="username" id="id_username" value="{{ form.username.value|default_if_none:'' }}" class="input pl-8 pr-10" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <span class="absolute right-3 top-1/2 -translate-y-1/2">
+        <span x-show="status === true" class="text-emerald-600">{% icon "circle-check" "h-5 w-5" %}</span>
+        <span x-show="status === false" x-cloak class="text-red-500">{% icon "circle-x" "h-5 w-5" %}</span>
+      </span>
+    </div>
+    <p class="help" x-show="!message">{% trans "Suggested based on your name. You can change it." %} <button type="button" x-show="touched" @click="useSuggestion()" class="font-semibold text-brand-600">{% trans "Suggest again" %}</button></p>
+    <p class="help" x-show="message" x-cloak :class="status === false ? 'text-red-600' : 'text-emerald-600'" x-text="message"></p>
+    {% for e in form.username.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="{% if form.phone.errors %}has-error{% endif %}">
+    <label class="label" for="id_phone">{{ form.phone.label }}</label>
+    <input data-phone-input type="tel" name="phone" id="id_phone" value="{{ form.phone.value|default_if_none:'' }}" class="input" inputmode="tel" autocomplete="tel" placeholder="+998 90 123-45-67" required>
+    <p class="help">{% trans "Buyers will see this number when they press “Contact”." %}</p>
+    {% for e in form.phone.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <div x-data="{show:false}" class="{% if form.password.errors %}has-error{% endif %}">
+    <label class="label" for="id_password">{{ form.password.label }}</label>
+    <div class="relative">
+      <input :type="show ? 'text' : 'password'" name="password" id="id_password" class="input pr-12" autocomplete="new-password" required>
+      <button type="button" @click="show=!show" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 hover:text-slate-600" aria-label="{% trans 'Show password' %}">{% icon "eye" "h-4 w-4" %}</button>
+    </div>
+    <p class="help">{% trans "At least 8 characters, not only digits." %}</p>
+    {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <div>
+    <label class="flex cursor-pointer items-start gap-3 text-sm text-slate-600">
+      <input type="checkbox" name="accept_terms" class="checkbox mt-0.5" {% if form.accept_terms.value %}checked{% endif %} required>
+      <span>{% url 'core:page' 'terms' as terms_url %}{% url 'core:page' 'privacy' as privacy_url %}{% blocktrans %}I accept the <a href="{{ terms_url }}" class="link" target="_blank">Terms of Use</a> and <a href="{{ privacy_url }}" class="link" target="_blank">Privacy Policy</a>{% endblocktrans %}</span>
+    </label>
+    {% for e in form.accept_terms.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  <button class="btn btn-primary btn-lg w-full">{% trans "Create account" %}</button>
+</form>
+<p class="mt-6 text-center text-sm text-slate-500">{% trans "Already have an account?" %} <a class="link" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Sign in" %}</a></p>
+{% endblock %}

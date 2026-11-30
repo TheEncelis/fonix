@@ -1,0 +1,6 @@
+{% extends "emails/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px 0;font-size:22px;line-height:30px;color:#0f172a;">{% trans "Your store has been verified" %}</h1>
+<p style="margin:0;">{% blocktrans with name=req.store_name %}{{ name }} is now verified on Fonix. Your listings show the “Official store” badge, and you can complete your store page with the address, map pin, working hours and social links.{% endblocktrans %}</p>
+{% url 'accounts:store_profile' as store_path %}{% trans "Complete store profile" as label %}{% include "emails/_button.html" with href=SITE_URL|add:store_path label=label %}
+{% endblock %}

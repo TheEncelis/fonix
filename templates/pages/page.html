@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if page == "privacy" %}{% trans "Privacy Policy" %}{% elif page == "terms" %}{% trans "Terms of Use" %}{% else %}{% trans "Safety tips for buyers" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="container-page py-8 lg:py-12">
+  <div class="grid gap-8 lg:grid-cols-[240px_1fr]">
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <nav class="scrollbar-none -mx-4 flex gap-1 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0">
+        <a href="{% url 'core:page' 'safety' %}" class="nav-link shrink-0 {% if page == 'safety' %}is-active{% endif %}">{% icon "shield-check" "h-4 w-4" %} {% trans "Safety tips for buyers" %}</a>
+        <a href="{% url 'core:page' 'terms' %}" class="nav-link shrink-0 {% if page == 'terms' %}is-active{% endif %}">{% icon "file" "h-4 w-4" %} {% trans "Terms of Use" %}</a>
+        <a href="{% url 'core:page' 'privacy' %}" class="nav-link shrink-0 {% if page == 'privacy' %}is-active{% endif %}">{% icon "lock" "h-4 w-4" %} {% trans "Privacy Policy" %}</a>
+      </nav>
+    </aside>
+    <article class="card card-pad max-w-3xl sm:p-10">
+      {% include content_template %}
+    </article>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{# Searchable combobox bound to listingForm(): name = brand | model | region | district #}
+<div class="relative" @click.outside="combos.{{ name }}.open=false">
+  <button type="button" @click="openCombo('{{ name }}')" @keydown.down.prevent="openCombo('{{ name }}')"
+          class="input flex items-center justify-between gap-2 text-left {% if error %}border-red-300{% endif %}"
+          :class="{ 'opacity-60 cursor-not-allowed': {% if name == 'model' %}!brand{% elif name == 'district' %}!region{% else %}false{% endif %} }"
+          :aria-expanded="combos.{{ name }}.open" aria-haspopup="listbox">
+    <span class="truncate" :class="labelFor('{{ name }}') ? 'font-semibold text-ink' : 'text-slate-400'" x-text="labelFor('{{ name }}') || '{{ placeholder|escapejs }}'"></span>
+    {% icon "chevron-down" "h-4 w-4 shrink-0 text-slate-400" %}
+  </button>
+  <div x-show="combos.{{ name }}.open" x-cloak x-transition.origin.top class="absolute inset-x-0 z-30 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lift">
+    <div class="border-b border-slate-100 p-2">
+      <div class="relative">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{% icon "search" "h-4 w-4" %}</span>
+        <input x-ref="{{ name }}Search" x-model="combos.{{ name }}.q" @input="combos.{{ name }}.active=0" @keydown="keyNav('{{ name }}', $event)"
+               class="h-10 w-full rounded-xl bg-slate-50 pl-9 pr-3 text-sm outline-none focus:bg-slate-100" placeholder="{% trans 'Type to search…' %}" autocomplete="off">
+      </div>
+    </div>
+    <ul class="max-h-64 overflow-y-auto p-1.5" role="listbox">
+      <template x-for="(opt, i) in filtered('{{ name }}')" :key="opt.id">
+        <li role="option" :aria-selected="String(opt.id) === String({{ name }})">
+          <button type="button" @click="pick('{{ name }}', opt)" @mouseenter="combos.{{ name }}.active=i"
+                  class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold"
+                  :class="combos.{{ name }}.active===i ? 'bg-slate-100' : ''">
+            <span x-text="opt.label"></span>
+            <span class="flex items-center gap-2 text-xs font-medium text-slate-400"><span x-text="opt.sub || ''"></span>
+              <span x-show="String(opt.id) === String({{ name }})" class="text-brand-600">{% icon "check" "h-4 w-4" "2.4" %}</span></span>
+          </button>
+        </li>
+      </template>
+      <li x-show="!filtered('{{ name }}').length" class="px-3 py-3 text-sm text-slate-500">{% trans "Nothing found" %}</li>
+      {% if name == "model" %}
+      <li class="mt-1 border-t border-slate-100 pt-1">
+        <button type="button" @click="pickOther()" class="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-brand-700 hover:bg-brand-50">
+          {% icon "plus" "h-4 w-4" "2.2" %} {% trans "Other — my model is not in the list" %}
+        </button>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</div>

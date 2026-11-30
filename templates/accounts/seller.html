@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ seller.display_name }}{% endblock %}
+{% block content %}
+<div class="container-page py-6 lg:py-10">
+  <section class="card overflow-hidden">
+    <div class="relative h-28 overflow-hidden sm:h-36 {% if store %}bg-linear-to-br from-sky-500 via-sky-600 to-indigo-700{% else %}bg-linear-to-br from-brand-400 via-brand-500 to-amber-400{% endif %}">
+      <div class="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/15 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
+      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]" aria-hidden="true"><defs><pattern id="fx-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#fx-dots)"/></svg>
+    </div>
+    <div class="px-5 pb-6 sm:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <span class="relative z-10 -mt-12 grid h-24 w-24 shrink-0 place-items-center rounded-3xl border-4 border-white text-2xl font-extrabold text-white shadow-lift sm:-mt-14 sm:h-28 sm:w-28" style="background: hsl({{ seller.username|avatar_hue }} 60% 45%)">{{ seller.initials }}</span>
+        <div class="min-w-0 flex-1 sm:pt-4">
+          <h1 class="flex flex-wrap items-center gap-2 text-2xl font-extrabold sm:text-3xl">{{ seller.display_name }}
+            {% if store %}<span class="badge badge-official px-2.5 py-1 text-xs">{% icon "badge-check" "h-3.5 w-3.5" "2.2" %}{% trans "Official store" %}</span>{% endif %}</h1>
+          <p class="mt-1 text-sm text-slate-500">@{{ seller.username }} · {% blocktrans with date=seller.date_joined|date:"F Y" %}on Fonix since {{ date }}{% endblocktrans %} · {% blocktrans with n=listing_count %}{{ n }} active listings{% endblocktrans %}</p>
+        </div>
+        {% if user.is_authenticated and user.pk == seller.pk %}
+          <a href="{% if store %}{% url 'accounts:store_profile' %}{% else %}{% url 'accounts:settings' %}{% endif %}" class="btn btn-outline btn-sm self-start sm:mt-4">{% icon "edit" "h-4 w-4" %}{% trans "Edit" %}</a>
+        {% endif %}
+      </div>
+      {% if store %}
+        {% if store.description %}<p class="mt-5 max-w-3xl text-[15px] leading-7 text-slate-700">{{ store.description }}</p>{% endif %}
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {% if store.address %}<div class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm"><span class="text-brand-500">{% icon "map-pin" "h-5 w-5" %}</span><div><p class="text-xs font-semibold text-slate-500">{% trans "Address" %}</p><p class="font-semibold">{{ store.address }}</p></div></div>{% endif %}
+          {% if store.working_hours %}<div class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm"><span class="text-brand-500">{% icon "clock" "h-5 w-5" %}</span><div><p class="text-xs font-semibold text-slate-500">{% trans "Working hours" %}</p><p class="font-semibold">{{ store.working_hours }}</p></div></div>{% endif %}
+          {% if store.website %}<a href="{{ store.website }}" target="_blank" rel="noopener nofollow" class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm hover:bg-slate-100"><span class="text-brand-500">{% icon "globe" "h-5 w-5" %}</span><div class="min-w-0"><p class="text-xs font-semibold text-slate-500">{% trans "Website" %}</p><p class="truncate font-semibold">{{ store.website|cut:"https://"|cut:"http://" }}</p></div></a>{% endif %}
+          <div class="flex items-center gap-2 rounded-xl bg-slate-50 p-3">
+            {% if store.telegram %}<a href="{{ store.telegram_url }}" target="_blank" rel="noopener" class="btn btn-sm flex-1 bg-[#229ED9] text-white hover:bg-[#1c8cc2]">{% icon "send" "h-4 w-4" %}Telegram</a>{% endif %}
+            {% if store.instagram %}<a href="{{ store.instagram_url }}" target="_blank" rel="noopener" class="btn btn-sm flex-1 bg-linear-to-r from-fuchsia-500 to-orange-400 text-white">{% icon "instagram" "h-4 w-4" %}Instagram</a>{% endif %}
+            {% if not store.telegram and not store.instagram %}<p class="text-xs text-slate-400">{% trans "No social links yet" %}</p>{% endif %}
+          </div>
+        </div>
+        {% if store.has_location %}
+          <div class="mt-5 h-72 overflow-hidden rounded-2xl" data-area-map data-lat="{{ store.latitude|stringformat:'s' }}" data-lng="{{ store.longitude|stringformat:'s' }}" data-exact="1" data-label="{{ store.store_name }}"></div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </section>
+
+  <h2 class="mt-10 text-xl font-extrabold">{% trans "Listings" %}</h2>
+  {% if page.object_list %}
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {% for listing in page.object_list %}{% include "partials/listing_card.html" %}{% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="card card-pad mt-5 text-center text-slate-500">{% trans "This seller has no active listings right now." %}</div>
+  {% endif %}
+</div>
+{% endblock %}

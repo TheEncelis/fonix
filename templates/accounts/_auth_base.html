@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-page grid max-w-5xl items-stretch gap-6 py-8 sm:py-12 lg:grid-cols-[1fr_1.05fr]">
+  <div class="relative hidden overflow-hidden rounded-3xl bg-ink p-10 text-white lg:flex lg:flex-col">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-500/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+    {% include "partials/logo.html" with uid="auth" text_class="text-white" %}
+    <div class="relative mt-auto">
+      <h2 class="text-3xl font-extrabold leading-tight">{% block side_title %}{% trans "One account to buy and sell." %}{% endblock %}</h2>
+      <ul class="mt-6 space-y-3 text-sm text-slate-300">
+        <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-brand-300">{% icon "check" "h-4 w-4" "2.4" %}</span>{% trans "Post listings for free" %}</li>
+        <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-brand-300">{% icon "heart" "h-4 w-4" %}</span>{% trans "Save phones you like" %}</li>
+        <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-brand-300">{% icon "sparkles" "h-4 w-4" %}</span>{% trans "Get advice from the AI assistant" %}</li>
+        <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-brand-300">{% icon "badge-check" "h-4 w-4" %}</span>{% trans "Sell as an official store" %}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card card-pad sm:p-10">
+    {% block form %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Promote to TOP" %}{% endblock %}
+{% block content %}
+<div class="container-page max-w-3xl py-8">
+  <a href="{% url 'accounts:dashboard' %}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-ink">{% icon "arrow-left" "h-4 w-4" %} {% trans "My listings" %}</a>
+  <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">{% trans "Promote to TOP" %}</h1>
+  <p class="mt-1 text-slate-500">{% trans "TOP listings appear in the featured block on the homepage and above regular results in search." %}</p>
+  <p class="mt-2 flex items-center gap-1.5 text-sm font-semibold text-brand-700">{% icon "arrow-up" "h-4 w-4" "2.2" %}{% trans "Active TOP lets you bump the listing to the first position once every 12 hours for free." %}</p>
+
+  <div class="card mt-6 flex items-center gap-4 p-4">
+    {% with cover=listing.cover %}<img src="{% if cover %}{{ cover.thumbnail.url }}{% endif %}" alt="" class="h-16 w-16 rounded-xl bg-slate-100 object-cover">{% endwith %}
+    <div class="min-w-0 flex-1">
+      <p class="truncate font-bold">{{ listing.title }}</p>
+      <p class="text-sm font-extrabold">{{ listing.price|uzs }}</p>
+      {% if listing.top_until and listing.is_promoted %}<p class="mt-1 text-xs font-semibold text-brand-600">{% blocktrans with date=listing.top_until|date:"d.m.Y H:i" %}In TOP until {{ date }} — new days will be added on top.{% endblocktrans %}</p>{% endif %}
+    </div>
+    {% include "partials/status_badge.html" with status=listing.status %}
+  </div>
+
+  {% if listing.status != "approved" %}
+    <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{% trans "Only approved listings can be promoted. Please wait for moderation." %}</div>
+  {% else %}
+  <form method="post" class="mt-6" x-data="{ days: '{{ form.days.value|default:7 }}' }">
+    {% csrf_token %}
+    <div class="grid gap-3 sm:grid-cols-3">
+      {% for t in tiers %}
+        <label class="relative cursor-pointer">
+          <input type="radio" name="days" value="{{ t.days }}" x-model="days" class="peer sr-only">
+          <span class="flex h-full flex-col rounded-2xl border-2 border-slate-200 bg-white p-5 transition peer-checked:border-brand-500 peer-checked:shadow-glow hover:border-slate-300">
+            {% if t.popular %}<span class="badge badge-top absolute -top-2.5 right-4">{% trans "Popular" %}</span>{% endif %}
+            <span class="text-sm font-bold text-slate-500">{% blocktrans with d=t.days %}{{ d }} days{% endblocktrans %}</span>
+            <span class="mt-2 text-2xl font-extrabold">{{ t.price|uzs }}</span>
+            <span class="mt-1 text-xs text-slate-500">≈ {% widthratio t.price t.days 1 %} {% trans "UZS / day" %}</span>
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+    <div class="card mt-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm text-slate-500">{% trans "Your balance" %}</p>
+        <p class="text-xl font-extrabold">{{ user.balance|uzs }}</p>
+        <a href="{% url 'wallet:index' %}" class="text-sm font-semibold text-brand-600 hover:underline">{% trans "Top up balance" %}</a>
+      </div>
+      <button class="btn btn-primary btn-lg">{% icon "rocket" "h-5 w-5" %} {% trans "Pay & promote" %}</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

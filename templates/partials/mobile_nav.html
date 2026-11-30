@@ -1,0 +1,22 @@
+{% with p=request.resolver_match.url_name %}
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="{% trans 'Main navigation' %}">
+  <div class="grid grid-cols-5 items-end px-2">
+    <a href="{% url 'core:home' %}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {% if p == 'home' %}text-brand-600{% else %}text-slate-500{% endif %}">
+      {% icon "home" "h-[22px] w-[22px]" %}{% trans "Home" %}
+    </a>
+    <a href="{% url 'listings:list' %}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {% if p == 'list' %}text-brand-600{% else %}text-slate-500{% endif %}">
+      {% icon "grid" "h-[22px] w-[22px]" %}{% trans "Catalog" %}
+    </a>
+    <a href="{% url 'listings:create' %}" class="-mt-5 flex flex-col items-center gap-1 pb-2 text-[11px] font-bold text-ink">
+      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-white shadow-glow">{% icon "plus" "h-6 w-6" "2.4" %}</span>
+      {% trans "Sell" %}
+    </a>
+    <a href="{% url 'listings:favorites' %}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {% if p == 'favorites' %}text-brand-600{% else %}text-slate-500{% endif %}">
+      {% icon "heart" "h-[22px] w-[22px]" %}{% trans "Saved" %}
+    </a>
+    <a href="{% if user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {% if p == 'dashboard' or p == 'login' %}text-brand-600{% else %}text-slate-500{% endif %}">
+      {% icon "user" "h-[22px] w-[22px]" %}{% trans "Profile" %}
+    </a>
+  </div>
+</nav>
+{% endwith %}

@@ -1,0 +1,13 @@
+{
+  "simple-icons": {"brands": ["apple", "samsung", "xiaomi", "honor", "huawei", "google", "oneplus", "vivo", "oppo", "motorola"],
+                    "source": "https://simpleicons.org", "license": "CC0 1.0"},
+  "wikimedia": [
+    {"brand": "redmi", "file": "File:REDMI logo (red).svg", "license": "Public domain"},
+    {"brand": "poco", "file": "File:POCO logo.svg", "license": "Public domain"},
+    {"brand": "realme", "file": "File:Realme-realme- logo box-RGB-01 with out back ground.svg", "license": "Public domain"},
+    {"brand": "tecno", "file": "File:TecnoMobile.png", "license": "Public domain"},
+    {"brand": "infinix", "file": "File:Infinix logo.svg", "license": "Public domain"},
+    {"brand": "nothing", "file": "File:Nothing.svg", "license": "Public domain"}
+  ],
+  "note": "Brand names and logos are trademarks of their respective owners and are used only to identify products."
+}

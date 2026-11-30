@@ -1,0 +1,36 @@
+# systemd unit for Fonix -> /etc/systemd/system/fonix.service
+[Unit]
+Description=Fonix marketplace (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fonix
+Group=www-data
+WorkingDirectory=/srv/fonix/app
+RuntimeDirectory=fonix
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/srv/fonix/venv/bin/gunicorn fonix.wsgi:application \
+    --bind unix:/run/fonix/gunicorn.sock \
+    --worker-class gthread --workers 2 --threads 4 \
+    --timeout 120 --graceful-timeout 30 \
+    --max-requests 1000 --max-requests-jitter 100 \
+    --access-logfile - --error-logfile -
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/fonix/app
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

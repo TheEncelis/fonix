@@ -1,0 +1,22 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}{{ obj.full_name }}{% endblock %}
+{% block page_title %}{{ obj.full_name }}{% endblock %}
+{% block header_actions %}<a href="{% url 'studio:brand_detail' obj.brand_id %}" class="btn btn-ghost btn-sm hidden sm:inline-flex">{% icon "arrow-left" "h-4 w-4" %}{{ obj.brand.name }}</a>{% endblock %}
+{% block studio_content %}
+<div class="max-w-2xl">
+  <section class="card card-pad">
+    <form method="post" class="space-y-4" novalidate>{% csrf_token %}
+      {% include "partials/field.html" with field=form.brand %}
+      {% include "partials/field.html" with field=form.name %}
+      <div class="grid grid-cols-2 gap-3">{% include "partials/field.html" with field=form.release_year %}{% include "partials/field.html" with field=form.order %}</div>
+      {% include "partials/field.html" with field=form.memory_options %}
+      {% include "partials/field.html" with field=form.aliases %}
+      {% include "partials/field.html" with field=form.is_active %}
+      <div class="flex gap-2"><button class="btn btn-dark">{% trans "Save model" %}</button></div>
+    </form>
+  </section>
+  <form method="post" class="mt-4" data-confirm="{% trans 'Delete this model?' %}">{% csrf_token %}<input type="hidden" name="action" value="delete">
+    <button class="btn btn-ghost btn-sm text-red-600 hover:bg-red-50">{% icon "trash" "h-4 w-4" %}{% trans "Delete model" %}</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}{% trans "Phone catalog" %}{% endblock %}
+{% block page_title %}{% trans "Phone catalog" %}{% endblock %}
+{% block studio_content %}
+<div class="grid gap-6 xl:grid-cols-[1fr_380px]">
+  <section class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[640px] text-sm">
+        <thead class="border-b border-slate-100 bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
+          <tr><th class="px-4 py-3">{% trans "Brand" %}</th><th class="px-4 py-3">{% trans "Search aliases" %}</th><th class="px-4 py-3">{% trans "Models" %}</th><th class="px-4 py-3">{% trans "Listings" %}</th><th class="px-4 py-3"></th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for b in brands %}
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-4 py-3"><a href="{% url 'studio:brand_detail' b.pk %}" class="flex items-center gap-3 font-bold hover:text-brand-600">
+                <span class="grid h-9 w-14 shrink-0 place-items-center rounded-lg border border-slate-100 bg-white p-1.5">{% if b.logo %}<img src="{{ b.logo_url }}" alt="" class="max-h-full max-w-full object-contain">{% else %}<span class="text-sm font-extrabold text-slate-400">{{ b.name|slice:":1" }}</span>{% endif %}</span>{{ b.name }}</a>
+                <div class="mt-0.5 flex gap-1">{% if b.is_popular %}<span class="badge badge-neutral">{% trans "homepage" %}</span>{% endif %}{% if not b.is_active %}<span class="badge badge-rejected">{% trans "inactive" %}</span>{% endif %}</div></td>
+              <td class="max-w-[340px] px-4 py-3"><div class="flex flex-wrap gap-1">{% for a in b.alias_list|slice:":8" %}<span class="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs text-slate-600">{{ a }}</span>{% endfor %}{% if b.alias_list|length > 8 %}<span class="text-xs text-slate-400">+{{ b.alias_list|length|add:"-8" }}</span>{% endif %}</div></td>
+              <td class="px-4 py-3 font-semibold">{{ b.n_models }}</td>
+              <td class="px-4 py-3 font-semibold">{{ b.n_listings }}</td>
+              <td class="px-4 py-3 text-right"><a href="{% url 'studio:brand_detail' b.pk %}" class="btn btn-outline btn-xs">{% trans "Manage" %}</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <aside class="space-y-4">
+    <section class="card card-pad">
+      <h3 class="font-extrabold">{% trans "Alias tester" %}</h3>
+      <p class="mt-1 text-xs text-slate-500">{% trans "Check how a buyer's query is resolved to the standardized catalog." %}</p>
+      <form method="get" class="mt-3 flex gap-2"><input name="test" value="{{ test_q }}" class="input h-10 text-sm" placeholder="ayfon 15 pro maks"><button class="btn btn-dark btn-sm h-10">{% trans "Test" %}</button></form>
+      {% if test_result %}
+        <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3 text-sm">
+          <p><span class="text-xs text-slate-500">{% trans "Normalized" %}:</span> <code class="rounded bg-white px-1.5">{{ test_result.normalized }}</code></p>
+          <p><span class="text-xs text-slate-500">{% trans "Brands" %}:</span> {% for b in test_result.brands %}<span class="badge badge-approved">{{ b.name }}</span> {% empty %}<span class="text-slate-400">—</span>{% endfor %}</p>
+          <p><span class="text-xs text-slate-500">{% trans "Models" %}:</span> {% for m in test_result.models %}<span class="badge badge-official">{{ m.full_name }}</span> {% empty %}<span class="text-slate-400">—</span>{% endfor %}</p>
+          <p><span class="text-xs text-slate-500">{% trans "Leftover words" %}:</span> {{ test_result.leftover|join:", "|default:"—" }}</p>
+        </div>
+      {% endif %}
+    </section>
+    <section class="card card-pad">
+      <h3 class="font-extrabold">{% trans "Add brand" %}</h3>
+      <form method="post" enctype="multipart/form-data" class="mt-4 space-y-3" novalidate>{% csrf_token %}
+        {% include "partials/field.html" with field=form.name %}
+        {% include "partials/field.html" with field=form.logo %}
+        {% include "partials/field.html" with field=form.aliases %}
+        <div class="grid grid-cols-2 gap-3">{% include "partials/field.html" with field=form.order %}<div class="space-y-2 pt-7">{% include "partials/field.html" with field=form.is_popular %}{% include "partials/field.html" with field=form.is_active %}</div></div>
+        <button class="btn btn-dark w-full">{% icon "plus" "h-4 w-4" "2.4" %}{% trans "Add brand" %}</button>
+      </form>
+    </section>
+  </aside>
+</div>
+{% endblock %}

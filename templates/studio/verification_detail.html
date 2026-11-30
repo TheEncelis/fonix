@@ -1,0 +1,58 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}{{ req.legal_name }}{% endblock %}
+{% block page_title %}{{ req.legal_name }}{% endblock %}
+{% block header_actions %}<a href="{% url 'studio:verifications' %}" class="btn btn-ghost btn-sm hidden sm:inline-flex">{% icon "arrow-left" "h-4 w-4" %}{% trans "Applications" %}</a>{% endblock %}
+{% block studio_content %}
+<div class="grid gap-6 xl:grid-cols-[1fr_380px]">
+  <div class="min-w-0 space-y-6">
+    <section class="card overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <h2 class="flex items-center gap-2 font-extrabold">{% icon "file" "h-5 w-5 text-slate-400" %}{% trans "State registration certificate" %}</h2>
+        <a href="{% url 'studio:verification_file' req.pk %}" target="_blank" class="btn btn-outline btn-sm">{% icon "external" "h-4 w-4" %}{% trans "Open file" %}</a>
+      </div>
+      <div class="bg-slate-100 p-3">
+        {% if req.certificate_is_pdf %}
+          <iframe src="{% url 'studio:verification_file' req.pk %}" class="h-[70vh] w-full rounded-xl bg-white" title="certificate"></iframe>
+        {% else %}
+          <img src="{% url 'studio:verification_file' req.pk %}" alt="certificate" class="mx-auto max-h-[70vh] rounded-xl bg-white object-contain">
+        {% endif %}
+      </div>
+    </section>
+  </div>
+  <aside class="space-y-4">
+    <section class="card card-pad">
+      <div class="flex items-center justify-between"><h3 class="font-extrabold">{% trans "Application" %}</h3>{% include "partials/status_badge.html" with status=req.status %}</div>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div><dt class="text-xs text-slate-500">{% trans "Business type" %}</dt><dd class="font-bold">{{ req.get_business_type_display }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{% trans "Business legal name" %}</dt><dd class="font-bold">{{ req.legal_name }}</dd></div>
+        <div><dt class="text-xs text-slate-500">STIR (INN)</dt><dd class="font-mono text-base font-bold tracking-wider">{{ req.stir }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{% trans "Director / owner full name" %}</dt><dd class="font-bold">{{ req.director_name }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{% trans "Registered address" %}</dt><dd class="font-bold">{{ req.address }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{% trans "Store name (public)" %}</dt><dd class="font-bold">{{ req.store_name }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{% trans "Contact phone" %}</dt><dd class="font-bold">{{ req.contact_phone }}</dd></div>
+        {% if req.note %}<div><dt class="text-xs text-slate-500">{% trans "Additional information" %}</dt><dd class="text-slate-700">{{ req.note }}</dd></div>{% endif %}
+        <div><dt class="text-xs text-slate-500">{% trans "Applicant" %}</dt><dd><a class="font-bold text-brand-600 hover:underline" href="{% url 'studio:user_detail' req.user_id %}">@{{ req.user.username }}</a> · {{ req.user.email }}</dd></div>
+      </dl>
+      {% if same_stir %}<div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{% icon "alert" "mr-1 inline h-4 w-4" %}{% trans "This STIR was also used by other accounts:" %} {% for o in same_stir %}@{{ o.user.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+      <a href="https://orginfo.uz/search/all/?q={{ req.stir }}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">{% icon "external" "h-3.5 w-3.5" %}{% trans "Check STIR in public registry" %}</a>
+    </section>
+    {% if req.status == "pending" %}
+      <section class="card card-pad space-y-3" x-data="{ note: '' }">
+        <h3 class="font-extrabold">{% trans "Decision" %}</h3>
+        <label class="label" for="note">{% trans "Comment (required for rejection)" %}</label>
+        <textarea id="note" x-model="note" rows="3" class="input textarea text-sm" placeholder="{% trans 'e.g. The certificate is unreadable, please upload a clear scan.' %}"></textarea>
+        <form method="post" action="{% url 'studio:verification_action' req.pk %}">{% csrf_token %}<input type="hidden" name="action" value="approve"><input type="hidden" name="note" :value="note">
+          <button class="btn btn-success w-full">{% icon "badge-check" "h-4 w-4" %}{% trans "Approve — grant official badge" %}</button></form>
+        <form method="post" action="{% url 'studio:verification_action' req.pk %}">{% csrf_token %}<input type="hidden" name="action" value="reject"><input type="hidden" name="note" :value="note">
+          <button class="btn btn-danger-soft w-full" :disabled="note.trim().length < 5">{% icon "x" "h-4 w-4" "2.4" %}{% trans "Reject" %}</button></form>
+      </section>
+    {% else %}
+      <section class="card card-pad text-sm">
+        <p class="font-bold">{% trans "Reviewed" %} {{ req.reviewed_at|date:"d.m.Y H:i" }}{% if req.reviewed_by %} · @{{ req.reviewed_by.username }}{% endif %}</p>
+        {% if req.admin_note %}<p class="mt-2 rounded-xl bg-slate-50 p-3 text-slate-700">{{ req.admin_note }}</p>{% endif %}
+      </section>
+    {% endif %}
+    {% if other %}<section class="card card-pad text-sm"><h3 class="font-extrabold">{% trans "Previous applications" %}</h3><ul class="mt-2 space-y-1">{% for o in other %}<li><a href="{% url 'studio:verification_detail' o.pk %}" class="flex justify-between rounded-lg px-2 py-1 hover:bg-slate-50"><span>{{ o.created_at|date:"d.m.Y" }}</span>{% include "partials/status_badge.html" with status=o.status %}</a></li>{% endfor %}</ul></section>{% endif %}
+  </aside>
+</div>
+{% endblock %}

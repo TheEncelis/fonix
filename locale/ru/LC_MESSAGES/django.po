@@ -1,0 +1,3244 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Fonix 1.0\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: templates\listings\promote.html templates\wallet\index.html
+#, python-format
+msgid "%(d)s days"
+msgstr "%(d)s дн."
+
+#: templates\accounts\seller.html
+#, python-format
+msgid "%(n)s active listings"
+msgstr "Активных объявлений: %(n)s"
+
+#: core\templatetags\fonix.py
+#, python-format
+msgid "%(n)s h ago"
+msgstr "%(n)s ч назад"
+
+#: studio\views.py
+#, python-format
+msgid "%(n)s listings approved."
+msgstr "Одобрено объявлений: %(n)s."
+
+#: studio\views.py
+#, python-format
+msgid "%(n)s listings deleted."
+msgstr "Удалено объявлений: %(n)s."
+
+#: templates\studio\dashboard.html
+#, python-format
+msgid "%(n)s listings use a custom “Other” model."
+msgstr "В %(n)s объявлениях указана модель «Другая»."
+
+#: core\templatetags\fonix.py
+#, python-format
+msgid "%(n)s min ago"
+msgstr "%(n)s мин назад"
+
+#: templates\studio\dashboard.html
+#, python-format
+msgid "%(n)s with upload ban"
+msgstr "С запретом публикации: %(n)s"
+
+#: core\images.py
+#, python-format
+msgid "%(name)s could not be read as an image."
+msgstr "Файл %(name)s не удалось прочитать как изображение."
+
+#: templates\emails\store_approved.html
+#, python-format
+msgid ""
+"%(name)s is now verified on Fonix. Your listings show the “Official store” "
+"badge, and you can complete your store page with the address, map pin, "
+"working hours and social links."
+msgstr ""
+"%(name)s теперь подтверждён на Fonix. В ваших объявлениях отображается "
+"значок «Официальный магазин», а страницу магазина можно дополнить адресом, "
+"меткой на карте, часами работы и соцсетями."
+
+#: core\images.py
+#, python-format
+msgid "%(name)s is too large (max %(mb)s MB)."
+msgstr "%(name)s слишком большой (макс. %(mb)s МБ)."
+
+#: studio\views.py
+#, python-format
+msgid "%(s)s is now an official store."
+msgstr "%(s)s теперь официальный магазин."
+
+#: accounts\forms.py accounts\views.py
+msgid ""
+"3–30 characters: lowercase Latin letters, digits, dots and underscores."
+msgstr ""
+"3–30 символов: строчные латинские буквы, цифры, точки и подчёркивания."
+
+#: accounts\forms.py
+msgid "9-digit taxpayer identification number (STIR / INN)."
+msgstr "9-значный идентификационный номер налогоплательщика (СТИР / ИНН)."
+
+#: accounts\validators.py
+msgid "A company STIR must contain 9 digits and start with 2 or 3."
+msgstr "ИНН юрлица должен содержать 9 цифр и начинаться с 2 или 3."
+
+#: accounts\views.py
+#, python-format
+msgid "A new confirmation link was sent to %(email)s."
+msgstr "Новая ссылка для подтверждения отправлена на %(email)s."
+
+#: templates\core\home.html
+msgid "A platform designed specifically for buying and selling smartphones."
+msgstr "Платформа создана специально для покупки и продажи смартфонов."
+
+#: templates\partials\assistant.html
+msgid "AI can make mistakes. Check important details with the seller."
+msgstr "Помощник может ошибаться. Уточняйте важные детали у продавца."
+
+#: templates\core\home.html
+msgid "AI shopping assistant"
+msgstr "ИИ-помощник"
+
+#: templates\accounts\store_profile.html
+msgid "About"
+msgstr "О магазине"
+
+#: accounts\models.py
+msgid "About the store"
+msgstr "О магазине"
+
+#: templates\accounts\_account_nav.html
+msgid "Account"
+msgstr "Аккаунт"
+
+#: studio\views.py
+#, python-format
+msgid "Account @%(u)s restored."
+msgstr "Аккаунт @%(u)s восстановлен."
+
+#: studio\views.py
+#, python-format
+msgid "Account @%(u)s suspended."
+msgstr "Аккаунт @%(u)s заблокирован."
+
+#: templates\wallet\index.html
+msgid "Account ID"
+msgstr "ID аккаунта"
+
+#: templates\studio\user_detail.html
+msgid "Account controls"
+msgstr "Управление аккаунтом"
+
+#: templates\studio\listings.html
+msgid "Actions"
+msgstr "Действия"
+
+#: catalog\models.py
+msgid "Active"
+msgstr "Активен"
+
+#: templates\accounts\dashboard.html templates\listings\promote.html
+#: templates\wallet\index.html
+msgid ""
+"Active TOP lets you bump the listing to the first position once every 12 "
+"hours for free."
+msgstr ""
+"Пока ТОП активен, объявление можно бесплатно поднимать на первое место раз в"
+" 12 часов."
+
+#: listings\forms.py
+msgid "Add at least one photo of the phone."
+msgstr "Добавьте хотя бы одно фото телефона."
+
+#: templates\studio\catalog.html
+msgid "Add brand"
+msgstr "Добавить бренд"
+
+#: templates\studio\brand_detail.html
+msgid "Add model"
+msgstr "Добавить модель"
+
+#: templates\studio\listing_review.html
+msgid "Add model to catalog"
+msgstr "Добавить модель в каталог"
+
+#: templates\listings\form.html
+msgid "Add photos"
+msgstr "Добавить фото"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Additional information"
+msgstr "Дополнительная информация"
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Address"
+msgstr "Адрес"
+
+#: wallet\models.py
+msgid "Adjustment"
+msgstr "Корректировка"
+
+#: studio\forms.py
+msgid "Adjustment (+/−)"
+msgstr "Корректировка (+/−)"
+
+#: templates\partials\header.html templates\studio\base.html
+msgid "Admin Studio"
+msgstr "Admin Studio"
+
+#: templates\accounts\settings.html
+msgid ""
+"After changing the email you'll need to confirm it again before posting."
+msgstr ""
+"После смены e-mail его нужно будет подтвердить снова, чтобы размещать "
+"объявления."
+
+#: templates\listings\form.html
+msgid ""
+"After saving, the listing will be hidden until a moderator re-approves the "
+"changes."
+msgstr ""
+"После сохранения объявление будет скрыто, пока модератор не одобрит "
+"изменения."
+
+#: templates\studio\catalog.html
+msgid "Alias tester"
+msgstr "Проверка алиасов"
+
+#: templates\studio\brand_detail.html
+msgid "Aliases"
+msgstr "Алиасы"
+
+#: templates\accounts\dashboard.html templates\listings\list.html
+#: templates\studio\dashboard.html
+msgid "All"
+msgstr "Все"
+
+#: templates\listings\list.html
+msgid "All Uzbekistan"
+msgstr "Весь Узбекистан"
+
+#: templates\listings\list.html
+msgid "All districts"
+msgstr "Все районы"
+
+#: templates\listings\list.html
+msgid "All models"
+msgstr "Все модели"
+
+#: templates\core\home.html templates\partials\footer.html
+msgid "All phones"
+msgstr "Все телефоны"
+
+#: templates\partials\footer.html
+msgid "All rights reserved."
+msgstr "Все права защищены."
+
+#: templates\listings\detail.html
+msgid "All safety tips"
+msgstr "Все рекомендации"
+
+#: templates\listings\list.html
+msgid "All smartphones"
+msgstr "Все смартфоны"
+
+#: templates\core\home.html
+msgid "All stores"
+msgstr "Все магазины"
+
+#: templates\accounts\register.html
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+#: studio\forms.py
+msgid "Amount (UZS)"
+msgstr "Сумма (сум)"
+
+#: studio\forms.py
+msgid "Amount cannot be zero."
+msgstr "Сумма не может быть нулевой."
+
+#: studio\forms.py
+msgid "Amount is too large."
+msgstr "Слишком большая сумма."
+
+#: accounts\forms.py
+msgid "An account with this email already exists."
+msgstr "Аккаунт с таким e-mail уже существует."
+
+#: templates\listings\restricted.html
+msgid ""
+"An administrator has temporarily disabled uploads for this account. You can "
+"still browse and contact sellers."
+msgstr ""
+"Администратор временно ограничил публикацию объявлений для этого аккаунта. "
+"Вы по-прежнему можете просматривать объявления и связываться с продавцами."
+
+#: templates\listings\form.html
+msgid ""
+"Any format works, including iPhone HEIC. We optimise photos automatically. "
+"The first photo is the cover."
+msgstr ""
+"Принимаются фото в любом формате, включая HEIC с iPhone. Фото оптимизируются"
+" автоматически. Первое фото используется как обложка."
+
+#: templates\studio\verification_detail.html
+#: templates\studio\verifications.html
+msgid "Applicant"
+msgstr "Заявитель"
+
+#: templates\studio\verification_detail.html
+msgid "Application"
+msgstr "Заявка"
+
+#: templates\studio\verification_detail.html
+msgid "Applications"
+msgstr "Заявки"
+
+#: templates\emails\store_rejected.html
+msgid "Apply again"
+msgstr "Подать заявку снова"
+
+#: templates\core\stores.html
+msgid "Apply now"
+msgstr "Подать заявку"
+
+#: templates\studio\user_detail.html
+msgid "Apply to balance"
+msgstr "Применить к балансу"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Approve"
+msgstr "Одобрить"
+
+#: templates\studio\listing_review.html
+msgid "Approve & open next"
+msgstr "Одобрить и открыть следующее"
+
+#: templates\studio\verification_detail.html
+msgid "Approve — grant official badge"
+msgstr "Одобрить — выдать значок"
+
+#: accounts\models.py listings\models.py templates\accounts\dashboard.html
+msgid "Approved"
+msgstr "Одобрено"
+
+#: templates\listings\detail.html
+msgid "Approximate area (~500 m) — the exact address is shared by the seller."
+msgstr "Примерная зона (~500 м) — точный адрес сообщит продавец."
+
+#: templates\listings\_results.html templates\partials\assistant.html
+msgid "Ask Fonix AI"
+msgstr "Помощник Fonix AI"
+
+#: templates\listings\detail.html
+msgid "Ask Fonix AI about this phone's price and specs"
+msgstr "Уточните у Fonix AI цену и характеристики"
+
+#: templates\partials\assistant.html
+msgid "Ask about phones, prices, specs…"
+msgstr "Введите ваш вопрос…"
+
+#: templates\partials\assistant.html
+msgid "Ask about this phone or compare prices"
+msgstr "Задайте вопрос об этом телефоне или сравните цены"
+
+#: accounts\views.py templates\accounts\register.html
+msgid "At least 8 characters, not only digits."
+msgstr "Не менее 8 символов, не только цифры."
+
+#: templates\studio\dashboard.html
+msgid "Awaiting moderation"
+msgstr "Ожидают модерации"
+
+#: templates\listings\form.html
+msgid "Back"
+msgstr "Назад"
+
+#: templates\errors\404.html templates\listings\restricted.html
+msgid "Back to home"
+msgstr "На главную"
+
+#: templates\accounts\password_reset.html
+#: templates\accounts\password_reset_done.html
+msgid "Back to sign in"
+msgstr "Вернуться ко входу"
+
+#: templates\studio\users.html
+msgid "Balance"
+msgstr "Баланс"
+
+#: studio\views.py
+#, python-format
+msgid "Balance updated. New balance: %(b)s UZS"
+msgstr "Баланс обновлён. Новый баланс: %(b)s сум"
+
+#: templates\studio\user_detail.html
+msgid "Ban uploads"
+msgstr "Запретить публикацию"
+
+#: templates\studio\listing_review.html
+msgid "Battery"
+msgstr "Батарея"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "Battery health"
+msgstr "Состояние батареи"
+
+#: listings\models.py
+msgid "Battery health (%)"
+msgstr "Состояние батареи (%)"
+
+#: listings\forms.py
+msgid "Battery health must be between 1 and 100%."
+msgstr "Состояние батареи должно быть от 1 до 100%."
+
+#: templates\core\home.html
+msgid ""
+"Battery health, box and documents, and UzIMEI registration status are shown "
+"in every listing."
+msgstr ""
+"В каждом объявлении указаны состояние батареи, наличие коробки и документов,"
+" а также регистрация в UzIMEI."
+
+#: templates\accounts\official_apply.html templates\partials\footer.html
+#: templates\partials\header.html
+msgid "Become an official store"
+msgstr "Стать официальным магазином"
+
+#: templates\accounts\official_apply.html
+msgid "Become an official store on Fonix"
+msgstr "Станьте официальным магазином на Fonix"
+
+#: templates\partials\assistant.html
+msgid "Best iPhone under 8 million UZS"
+msgstr "Лучший iPhone до 8 млн сум"
+
+#: listings\models.py
+msgid "Black"
+msgstr "Чёрный"
+
+#: listings\models.py
+msgid "Blue"
+msgstr "Синий"
+
+#: templates\partials\listing_card.html
+msgid "Box"
+msgstr "Коробка"
+
+#: templates\listings\_price_block.html templates\listings\detail.html
+#: templates\listings\list.html
+msgid "Box & documents"
+msgstr "Коробка и документы"
+
+#: listings\models.py
+msgid "Box & documents included"
+msgstr "Коробка и документы в комплекте"
+
+#: catalog\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Brand"
+msgstr "Бренд"
+
+#: studio\views.py
+#, python-format
+msgid "Brand %(b)s added."
+msgstr "Бренд %(b)s добавлен."
+
+#: templates\pages\credits.html
+msgid "Brand logos"
+msgstr "Логотипы брендов"
+
+#: templates\pages\credits.html
+msgid ""
+"Brand names and logos are trademarks of their respective owners and are used"
+" only to identify products."
+msgstr ""
+"Названия и логотипы брендов являются товарными знаками их владельцев и "
+"используются только для обозначения товаров."
+
+#: studio\views.py
+msgid "Brand saved."
+msgstr "Бренд сохранён."
+
+#: templates\studio\brand_detail.html
+msgid "Brand settings"
+msgstr "Настройки бренда"
+
+#: templates\studio\catalog.html
+msgid "Brands"
+msgstr "Бренды"
+
+#: templates\errors\404.html templates\listings\favorites.html
+msgid "Browse phones"
+msgstr "Смотреть телефоны"
+
+#: templates\accounts\register.html
+msgid "Browse right away. Confirm your email to start selling."
+msgstr ""
+"После регистрации объявления доступны сразу. Чтобы продавать, подтвердите "
+"e-mail."
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Bump up"
+msgstr "Поднять"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Business legal name"
+msgstr "Юридическое название"
+
+#: templates\accounts\official_apply.html
+msgid "Business registration"
+msgstr "Регистрация бизнеса"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Business type"
+msgstr "Форма бизнеса"
+
+#: templates\core\stores.html
+msgid ""
+"Businesses verified by Fonix with their STIR and state registration "
+"certificate (YATT / MChJ)."
+msgstr ""
+"Компании, подтверждённые Fonix по ИНН и свидетельству о госрегистрации (ЯТТ "
+"/ ООО)."
+
+#: templates\core\home.html
+msgid "Businesses verified with STIR and state registration certificate"
+msgstr "Компании, подтверждённые по ИНН и свидетельству о госрегистрации"
+
+#: templates\base.html
+msgid ""
+"Buy and sell new and used smartphones in Uzbekistan. Official stores, "
+"private sellers and moderated listings."
+msgstr ""
+"Покупка и продажа новых и б/у смартфонов в Узбекистане. Официальные "
+"магазины, частные продавцы и проверенные объявления."
+
+#: templates\core\home.html
+msgid "Buy and sell smartphones"
+msgstr "Покупка и продажа смартфонов —"
+
+#: templates\core\home.html
+msgid "Buy and sell smartphones in Uzbekistan"
+msgstr "Покупка и продажа смартфонов в Узбекистане"
+
+#: templates\accounts\register.html
+msgid "Buyers will see this number when they press “Contact”."
+msgstr "Покупатели увидят этот номер, нажав «Связаться»."
+
+#: templates\listings\form.html
+#, python-format
+msgid ""
+"By publishing you agree to the <a href=\"%(terms_url)s\" "
+"class=\"link\">Terms of Use</a>."
+msgstr ""
+"Публикуя объявление, вы соглашаетесь с <a href=\"%(terms_url)s\" "
+"class=\"link\">Условиями использования</a>."
+
+#: templates\partials\mobile_nav.html templates\studio\brand_detail.html
+msgid "Catalog"
+msgstr "Каталог"
+
+#: templates\studio\dashboard.html
+msgid "Catalog health"
+msgstr "Состояние каталога"
+
+#: templates\accounts\settings.html templates\accounts\verify_notice.html
+msgid "Change email"
+msgstr "Изменить e-mail"
+
+#: templates\listings\form.html
+msgid "Change it in"
+msgstr "Изменить можно в"
+
+#: templates\accounts\settings.html
+msgid "Change password"
+msgstr "Изменить пароль"
+
+#: listings\views.py
+msgid "Changes saved. The listing was sent for review again."
+msgstr "Изменения сохранены. Объявление снова отправлено на проверку."
+
+#: templates\listings\list.html
+msgid "Cheapest first"
+msgstr "Сначала дешёвые"
+
+#: templates\studio\verification_detail.html
+msgid "Check STIR in public registry"
+msgstr "Проверить ИНН в открытом реестре"
+
+#: templates\studio\catalog.html
+msgid "Check how a buyer's query is resolved to the standardized catalog."
+msgstr ""
+"Проверьте, как запрос покупателя сопоставляется со стандартным каталогом."
+
+#: templates\listings\detail.html
+msgid "Check the IMEI (*#06#) and UzIMEI registration status."
+msgstr "Проверьте IMEI (*#06#) и регистрацию в UzIMEI."
+
+#: templates\accounts\password_reset_done.html
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+#: templates\accounts\verify_notice.html
+msgid "Check your inbox"
+msgstr "Проверьте почту"
+
+#: templates\emails\password_reset.html
+msgid "Choose a new password"
+msgstr "Выбрать новый пароль"
+
+#: templates\accounts\official_apply.html
+msgid "Choose file"
+msgstr "Выберите файл"
+
+#: templates\listings\list.html
+msgid "Clear all"
+msgstr "Сбросить всё"
+
+#: templates\partials\assistant.html
+msgid "Clear chat"
+msgstr "Очистить чат"
+
+#: templates\studio\listing_review.html
+msgid "Clear paid TOP period"
+msgstr "Сбросить оплаченный ТОП"
+
+#: templates\accounts\store_profile.html
+msgid ""
+"Click on the map to place the exact pin of your shop. You can drag it to "
+"adjust."
+msgstr ""
+"Нажмите на карту, чтобы поставить точную метку магазина. Метку можно "
+"перетащить."
+
+#: templates\listings\detail.html templates\listings\list.html
+#: templates\partials\assistant.html
+msgid "Close"
+msgstr "Закрыть"
+
+#: listings\models.py templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Color"
+msgstr "Цвет"
+
+#: catalog\models.py
+msgid "Comma-separated RAM/Storage pairs, e.g. 8/128, 8/256"
+msgstr "Пары ОЗУ/память через запятую, например 8/128, 8/256"
+
+#: catalog\models.py
+msgid "Comma-separated alternative spellings, e.g. ayfon, айфон, iphone"
+msgstr "Альтернативные написания через запятую, например ayfon, айфон, iphone"
+
+#: templates\studio\verification_detail.html
+msgid "Comment (required for rejection)"
+msgstr "Комментарий (обязателен при отказе)"
+
+#: templates\partials\assistant.html
+msgid "Compare Redmi Note 14 Pro and Poco X7"
+msgstr "Сравните Redmi Note 14 Pro и Poco X7"
+
+#: templates\emails\store_approved.html
+msgid "Complete store profile"
+msgstr "Заполнить профиль магазина"
+
+#: listings\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Condition"
+msgstr "Состояние"
+
+#: templates\emails\verify_email.html
+msgid "Confirm email"
+msgstr "Подтвердить e-mail"
+
+#: accounts\views.py
+msgid "Confirm new password"
+msgstr "Повторите новый пароль"
+
+#: templates\studio\user_detail.html
+msgid "Confirm suspension"
+msgstr "Подтвердить блокировку"
+
+#: templates\studio\user_detail.html
+msgid "Confirm upload ban"
+msgstr "Подтвердить запрет"
+
+#: templates\accounts\verify_notice.html
+msgid "Confirm your email"
+msgstr "Подтвердите e-mail"
+
+#: accounts\utils.py
+msgid "Confirm your email on Fonix"
+msgstr "Подтвердите e-mail на Fonix"
+
+#: templates\accounts\dashboard.html
+msgid "Confirm your email to publish listings."
+msgstr "Подтвердите e-mail, чтобы публиковать объявления."
+
+#: templates\base.html
+msgid "Confirm your email to start selling."
+msgstr "Подтвердите e-mail, чтобы начать продавать."
+
+#: templates\listings\detail.html
+msgid "Contact"
+msgstr "Связаться"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Contact phone"
+msgstr "Контактный телефон"
+
+#: templates\listings\restricted.html
+msgid "Contact support"
+msgstr "Написать в поддержку"
+
+#: templates\studio\listing_review.html templates\studio\users.html
+msgid "Contacts"
+msgstr "Контакты"
+
+#: templates\studio\listing_review.html
+msgid "Contacts or links are not allowed in the description."
+msgstr "В описании нельзя указывать контакты и ссылки."
+
+#: templates\accounts\verify_notice.html
+msgid "Continue browsing"
+msgstr "Продолжить просмотр"
+
+#: templates\wallet\index.html
+msgid "Copied"
+msgstr "Скопировано"
+
+#: templates\listings\detail.html templates\wallet\index.html
+msgid "Copy"
+msgstr "Копировать"
+
+#: templates\listings\detail.html
+msgid "Could not load contacts. Please try again."
+msgstr "Не удалось загрузить контакты. Попробуйте ещё раз."
+
+#: templates\listings\form.html
+msgid "Cover"
+msgstr "Обложка"
+
+#: templates\accounts\register.html
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+#: templates\accounts\login.html templates\accounts\register.html
+msgid "Create an account"
+msgstr "Зарегистрироваться"
+
+#: templates\accounts\register.html
+msgid "Create your Fonix account"
+msgstr "Регистрация на Fonix"
+
+#: templates\wallet\index.html
+msgid "Current balance"
+msgstr "Текущий баланс"
+
+#: accounts\views.py
+msgid "Current password"
+msgstr "Текущий пароль"
+
+#: templates\accounts\settings.html
+msgid "Current:"
+msgstr "Текущий:"
+
+#: templates\studio\verification_detail.html
+msgid "Decision"
+msgstr "Решение"
+
+#: templates\accounts\dashboard.html templates\studio\listings.html
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates\studio\listing_review.html
+msgid "Delete listing"
+msgstr "Удалить объявление"
+
+#: templates\studio\model_edit.html
+msgid "Delete model"
+msgstr "Удалить модель"
+
+#: templates\studio\listings.html
+msgid "Delete selected listings?"
+msgstr "Удалить выбранные объявления?"
+
+#: templates\accounts\dashboard.html templates\studio\listing_review.html
+msgid "Delete this listing permanently?"
+msgstr "Удалить объявление навсегда?"
+
+#: templates\studio\model_edit.html
+msgid "Delete this model?"
+msgstr "Удалить модель?"
+
+#: templates\pages\credits.html
+msgid ""
+"Demo listings on this site use real smartphone photos published under free "
+"licences on Wikimedia Commons. The images were resized and cropped. Their "
+"authors and licences are listed below."
+msgstr ""
+"В демо-объявлениях используются реальные фотографии смартфонов, "
+"опубликованные на Wikimedia Commons под свободными лицензиями. Изображения "
+"уменьшены и обрезаны. Авторы и лицензии указаны ниже."
+
+#: listings\models.py templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Description"
+msgstr "Описание"
+
+#: templates\accounts\verify_notice.html
+msgid "Didn't get it? Check the spam folder or request a new link."
+msgstr "Не пришло? Проверьте папку «Спам» или запросите новую ссылку."
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Director / owner full name"
+msgstr "ФИО руководителя / владельца"
+
+#: catalog\models.py templates\listings\form.html templates\listings\list.html
+msgid "District"
+msgstr "Район"
+
+#: templates\core\stores.html
+msgid "Do you run a phone business?"
+msgstr "У вас бизнес по продаже телефонов?"
+
+#: templates\accounts\official_apply.html
+msgid "Documents are stored privately and never shown publicly."
+msgstr "Документы хранятся закрыто и никогда не публикуются."
+
+#: templates\accounts\login.html
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+#: templates\listings\form.html
+msgid "Drag & drop or click · JPG, PNG, WebP, HEIC"
+msgstr "Перетащите файл или выберите · JPG, PNG, WebP, HEIC"
+
+#: templates\accounts\dashboard.html templates\accounts\seller.html
+msgid "Edit"
+msgstr "Изменить"
+
+#: templates\accounts\dashboard.html templates\emails\listing_rejected.html
+msgid "Edit & Resubmit"
+msgstr "Исправить и отправить"
+
+#: templates\listings\detail.html templates\listings\form.html
+msgid "Edit listing"
+msgstr "Редактировать объявление"
+
+#: templates\accounts\settings.html
+msgid "Email"
+msgstr "E-mail"
+
+#: accounts\forms.py accounts\models.py accounts\views.py
+msgid "Email address"
+msgstr "Электронная почта"
+
+#: accounts\views.py
+msgid "Email changed. Please confirm the new address."
+msgstr "E-mail изменён. Подтвердите новый адрес."
+
+#: studio\views.py
+msgid "Email marked as verified."
+msgstr "E-mail отмечен как подтверждённый."
+
+#: templates\studio\listing_review.html templates\studio\user_detail.html
+msgid "Email not verified"
+msgstr "E-mail не подтверждён"
+
+#: accounts\models.py templates\studio\listing_review.html
+#: templates\studio\user_detail.html
+msgid "Email verified"
+msgstr "E-mail подтверждён"
+
+#: accounts\validators.py
+msgid "Enter a 9-digit STIR or a 14-digit JShShIR (PINFL)."
+msgstr "Введите 9-значный ИНН или 14-значный ПИНФЛ."
+
+#: templates\core\home.html
+msgid "Enter a brand or model, e.g. iPhone 15 Pro"
+msgstr "Введите бренд или модель, например iPhone 15 Pro"
+
+#: accounts\validators.py
+msgid "Enter a valid Uzbekistan phone number in the format +998 XX XXX-XX-XX."
+msgstr "Введите номер телефона Узбекистана в формате +998 XX XXX-XX-XX."
+
+#: listings\forms.py
+msgid "Enter the price in UZS."
+msgstr "Укажите цену в сумах."
+
+#: templates\accounts\password_reset.html
+msgid "Enter your email and we'll send you a link to set a new password."
+msgstr "Введите e-mail — мы отправим ссылку для установки нового пароля."
+
+#: templates\core\home.html
+msgid "Every ad is reviewed before it goes live."
+msgstr "Каждое объявление проверяется модератором перед публикацией."
+
+#: templates\core\home.html
+msgid "Every listing is checked by moderators"
+msgstr "Все объявления проходят модерацию"
+
+#: templates\listings\detail.html
+msgid "Exact store location provided by a verified official store."
+msgstr "Точное местоположение указано подтверждённым официальным магазином."
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Extend TOP"
+msgstr "Продлить ТОП"
+
+#: accounts\views.py
+msgid "Extended store profiles are available to verified official stores."
+msgstr ""
+"Расширенный профиль доступен только подтверждённым официальным магазинам."
+
+#: templates\core\home.html
+msgid "Featured listings"
+msgstr "Объявления в ТОПе"
+
+#: templates\listings\form.html
+msgid ""
+"Fill in the details — accurate listings sell faster. A moderator checks "
+"every listing before publishing."
+msgstr ""
+"Заполните все данные: точные объявления продаются быстрее. Каждое объявление"
+" проверяется модератором перед публикацией."
+
+#: templates\listings\list.html
+msgid "Filters"
+msgstr "Фильтры"
+
+#: templates\core\home.html
+msgid "Find phones"
+msgstr "Найти"
+
+#: templates\partials\assistant.html
+msgid "Find the right phone, check specs and prices"
+msgstr "Подбор телефона, проверка характеристик и цен"
+
+#: templates\listings\form.html
+msgid "Fix the issues below and press “Resubmit for review”."
+msgstr "Исправьте замечания ниже и нажмите «Отправить на повторную проверку»."
+
+#: assistant\views.py
+msgid "Fonix AI is temporarily unavailable. Please try again in a moment."
+msgstr "Помощник временно недоступен. Повторите попытку позже."
+
+#: templates\partials\footer.html
+msgid ""
+"Fonix is a smartphone marketplace in Uzbekistan that brings together "
+"official stores and private sellers. All listings pass moderation before "
+"publication."
+msgstr ""
+"Fonix — маркетплейс смартфонов в Узбекистане, объединяющий официальные "
+"магазины и частных продавцов. Все объявления проходят модерацию перед "
+"публикацией."
+
+#: templates\emails\password_reset_subject.txt
+msgid "Fonix password reset"
+msgstr "Сброс пароля Fonix"
+
+#: templates\wallet\index.html
+msgid "Fonix staff will never ask for your password or card PIN."
+msgstr "Сотрудники Fonix никогда не спрашивают пароль или PIN-код карты."
+
+#: templates\partials\footer.html
+msgid "For sellers"
+msgstr "Продавцам"
+
+#: templates\listings\form.html
+msgid ""
+"For your privacy buyers see only an approximate ~500 m area, never your "
+"exact address."
+msgstr ""
+"Для вашей приватности покупатели видят только примерную зону ~500 м, а не "
+"точный адрес."
+
+#: templates\accounts\login.html
+msgid "Forgot password?"
+msgstr "Забыли пароль?"
+
+#: templates\accounts\password_reset.html
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
+#: accounts\forms.py accounts\models.py
+msgid "Full name"
+msgstr "Полное имя"
+
+#: templates\accounts\_auth_base.html
+msgid "Get advice from the AI assistant"
+msgstr "Консультации ИИ-помощника"
+
+#: templates\core\stores.html
+msgid "Get the official badge, a store page and an exact map pin."
+msgstr "Получите значок, страницу магазина и точную метку на карте."
+
+#: listings\models.py
+msgid "Gold"
+msgstr "Золотой"
+
+#: listings\models.py
+msgid "Gray / Graphite"
+msgstr "Серый / Графит"
+
+#: listings\models.py
+msgid "Green"
+msgstr "Зелёный"
+
+#: templates\listings\form.html
+msgid "Has been in use"
+msgstr "Был в использовании"
+
+#: templates\partials\assistant.html
+msgid ""
+"Hello! I am the Fonix AI assistant. I can help you choose a phone within "
+"your budget, explain specifications and assess whether a price is "
+"reasonable."
+msgstr ""
+"Здравствуйте! Я помощник Fonix AI. Помогу подобрать телефон под ваш бюджет, "
+"объясню характеристики и оценю, насколько обоснована цена."
+
+#: templates\partials\footer.html
+msgid "Help"
+msgstr "Помощь"
+
+#: templates\emails\verify_email.html
+#, python-format
+msgid "Hi %(name)s, confirm your email"
+msgstr "%(name)s, подтвердите ваш e-mail"
+
+#: templates\listings\detail.html templates\listings\list.html
+#: templates\partials\mobile_nav.html
+msgid "Home"
+msgstr "Главная"
+
+#: templates\partials\assistant.html
+msgid "How good is the camera on this phone?"
+msgstr "Насколько хороша камера этого телефона?"
+
+#: templates\wallet\index.html
+msgid "How to top up your balance"
+msgstr "Как пополнить баланс"
+
+#: templates\accounts\register.html
+#, python-format
+msgid ""
+"I accept the <a href=\"%(terms_url)s\" class=\"link\" "
+"target=\"_blank\">Terms of Use</a> and <a href=\"%(privacy_url)s\" "
+"class=\"link\" target=\"_blank\">Privacy Policy</a>"
+msgstr ""
+"Я принимаю <a href=\"%(terms_url)s\" class=\"link\" "
+"target=\"_blank\">Условия использования</a> и <a href=\"%(privacy_url)s\" "
+"class=\"link\" target=\"_blank\">Политику конфиденциальности</a>"
+
+#: accounts\forms.py
+msgid "I accept the Terms of Use and Privacy Policy"
+msgstr "Я принимаю Условия использования и Политику конфиденциальности"
+
+#: listings\models.py
+msgid "IMEI registration (UzIMEI)"
+msgstr "Регистрация IMEI (UzIMEI)"
+
+#: templates\accounts\password_reset_done.html
+msgid ""
+"If an account exists for that email, we've sent instructions to reset the "
+"password. The link is valid for 24 hours."
+msgstr ""
+"Если аккаунт с таким e-mail существует, мы отправили инструкцию по сбросу "
+"пароля. Ссылка действует 24 часа."
+
+#: templates\emails\password_reset.html templates\emails\password_reset.txt
+msgid ""
+"If you didn't request this, you can safely ignore this email — your password"
+" won't change."
+msgstr ""
+"Если вы не запрашивали сброс, просто проигнорируйте письмо — пароль не "
+"изменится."
+
+#: templates\listings\promote.html
+#, python-format
+msgid "In TOP until %(date)s — new days will be added on top."
+msgstr "В ТОПе до %(date)s — новые дни добавятся сверху."
+
+#: accounts\forms.py
+msgid "Incorrect username/email or password."
+msgstr "Неверное имя пользователя, e-mail или пароль."
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Information as stated in your state registration certificate (Uzbekistan)."
+msgstr ""
+"Данные согласно свидетельству о государственной регистрации (Узбекистан)."
+
+#: accounts\models.py
+msgid "Instagram"
+msgstr "Instagram"
+
+#: templates\listings\detail.html
+msgid "Is the price reasonable?"
+msgstr "Цена обоснована?"
+
+#: templates\partials\assistant.html
+msgid "Is this price fair?"
+msgstr "Обоснована ли эта цена?"
+
+#: templates\studio\users.html
+msgid "Joined"
+msgstr "Регистрация"
+
+#: accounts\forms.py
+msgid "Keep me signed in"
+msgstr "Запомнить меня"
+
+#: templates\partials\header.html
+msgid "Language"
+msgstr "Язык"
+
+#: templates\core\home.html
+msgid "Latest listings"
+msgstr "Новые объявления"
+
+#: templates\studio\catalog.html
+msgid "Leftover words"
+msgstr "Оставшиеся слова"
+
+#: accounts\models.py
+msgid "Legal name"
+msgstr "Юридическое название"
+
+#: templates\studio\user_detail.html
+msgid "Lift upload ban"
+msgstr "Снять запрет публикации"
+
+#: templates\studio\listing_review.html
+msgid "Link"
+msgstr "Связать"
+
+#: templates\listings\detail.html
+msgid "Link copied"
+msgstr "Ссылка скопирована"
+
+#: listings\models.py templates\studio\listings.html
+msgid "Listing"
+msgstr "Объявление"
+
+#: studio\views.py
+#, python-format
+msgid "Listing #%(id)s approved."
+msgstr "Объявление #%(id)s одобрено."
+
+#: studio\views.py
+#, python-format
+msgid "Listing #%(id)s rejected. The seller will see your message."
+msgstr "Объявление #%(id)s отклонено. Продавец увидит ваше сообщение."
+
+#: listings\views.py studio\views.py
+msgid "Listing deleted."
+msgstr "Объявление удалено."
+
+#: studio\views.py
+#, python-format
+msgid "Listing linked to catalog model %(m)s."
+msgstr "Объявление привязано к модели %(m)s."
+
+#: templates\accounts\seller.html templates\studio\brand_detail.html
+#: templates\studio\catalog.html
+msgid "Listings"
+msgstr "Объявления"
+
+#: templates\listings\list.html
+#, python-format
+msgid "Listings found: %(n)s"
+msgstr "Найдено объявлений: %(n)s"
+
+#: templates\listings\favorites.html
+msgid "Listings you have saved."
+msgstr "Сохранённые вами объявления."
+
+#: templates\studio\dashboard.html
+msgid "Live listings"
+msgstr "Активные объявления"
+
+#: templates\accounts\store_profile.html templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Location"
+msgstr "Местоположение"
+
+#: templates\listings\form.html
+msgid "Location & contacts"
+msgstr "Местоположение и контакты"
+
+#: templates\core\home.html
+msgid "Location privacy"
+msgstr "Конфиденциальность местоположения"
+
+#: catalog\models.py
+msgid "Logo"
+msgstr "Логотип"
+
+#: accounts\models.py
+msgid "MCHJ (Limited liability company)"
+msgstr "ООО (МЧЖ, общество с ограниченной ответственностью)"
+
+#: templates\partials\footer.html
+msgid "Made in Uzbekistan"
+msgstr "Сделано в Узбекистане"
+
+#: templates\partials\mobile_nav.html
+msgid "Main navigation"
+msgstr "Основная навигация"
+
+#: templates\studio\catalog.html
+msgid "Manage"
+msgstr "Управлять"
+
+#: templates\accounts\dashboard.html
+msgid "Manage your phones, track moderation and promote listings."
+msgstr ""
+"Управляйте объявлениями, следите за модерацией и продвигайте их в ТОП."
+
+#: studio\views.py
+msgid "Manual operation via Admin Studio"
+msgstr "Ручная операция через Admin Studio"
+
+#: templates\studio\listing_review.html
+msgid "Map to catalog model"
+msgstr "Привязать к модели каталога"
+
+#: templates\accounts\dashboard.html
+msgid "Mark as sold"
+msgstr "Отметить как проданное"
+
+#: templates\studio\user_detail.html
+msgid "Mark email as verified"
+msgstr "Отметить e-mail подтверждённым"
+
+#: templates\accounts\dashboard.html
+msgid "Mark this phone as sold? It will be removed from search."
+msgstr "Отметить телефон как проданный? Он исчезнет из поиска."
+
+#: templates\partials\footer.html
+msgid "Marketplace"
+msgstr "Каталог"
+
+#: templates\listings\list.html
+msgid "Maximum price"
+msgstr "Максимальная цена"
+
+#: templates\listings\detail.html
+msgid "Meet in a public place and check the phone before paying."
+msgstr "Встречайтесь в людном месте и проверяйте телефон до оплаты."
+
+#: templates\studio\listing_review.html
+msgid "Memory"
+msgstr "Память"
+
+#: templates\listings\form.html
+msgid "Memory (RAM / Storage)"
+msgstr "Память (ОЗУ / Встроенная)"
+
+#: templates\listings\detail.html
+msgid "Memory (RAM/Storage)"
+msgstr "Память (ОЗУ/Встроенная)"
+
+#: catalog\models.py templates\studio\brand_detail.html
+msgid "Memory configurations"
+msgstr "Конфигурации памяти"
+
+#: templates\listings\form.html
+msgid ""
+"Mention scratches, repairs, replaced parts, warranty and what's included. No"
+" phone numbers or links in the description."
+msgstr ""
+"Укажите царапины, ремонты, заменённые детали, гарантию и комплектацию. "
+"Номера телефонов и ссылки в описании не допускаются."
+
+#: templates\wallet\index.html
+#, python-format
+msgid "Message <b>@%(tg)s</b> on Telegram."
+msgstr "Напишите <b>@%(tg)s</b> в Telegram."
+
+#: templates\listings\list.html
+msgid "Minimum price"
+msgstr "Минимальная цена"
+
+#: catalog\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Model"
+msgstr "Модель"
+
+#: studio\views.py
+#, python-format
+msgid "Model %(m)s added."
+msgstr "Модель %(m)s добавлена."
+
+#: studio\views.py
+msgid "Model deleted."
+msgstr "Модель удалена."
+
+#: templates\listings\form.html
+msgid "Model name"
+msgstr "Название модели"
+
+#: listings\models.py
+msgid "Model name (if not in list)"
+msgstr "Название модели (если нет в списке)"
+
+#: studio\views.py
+msgid "Model saved."
+msgstr "Модель сохранена."
+
+#: templates\studio\brand_detail.html templates\studio\catalog.html
+msgid "Models"
+msgstr "Модели"
+
+#: templates\core\home.html
+msgid "Moderated listings"
+msgstr "Модерация"
+
+#: templates\studio\listing_review.html
+msgid "Moderation"
+msgstr "Модерация"
+
+#: templates\studio\base.html templates\studio\listings.html
+msgid "Moderation queue"
+msgstr "Очередь модерации"
+
+#: templates\listings\form.html
+msgid "Moderator feedback"
+msgstr "Комментарий модератора"
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Moderator:"
+msgstr "Модератор:"
+
+#: accounts\forms.py
+msgid "Mon–Sat 09:00–20:00"
+msgstr "Пн–Сб 09:00–20:00"
+
+#: templates\accounts\dashboard.html
+msgid "More"
+msgstr "Ещё"
+
+#: templates\listings\detail.html
+#, python-format
+msgid "More %(brand)s phones"
+msgstr "Другие телефоны %(brand)s"
+
+#: templates\listings\list.html
+msgid "Most expensive first"
+msgstr "Сначала дорогие"
+
+#: templates\listings\list.html
+msgid "Most viewed"
+msgstr "Самые просматриваемые"
+
+#: templates\accounts\_account_nav.html templates\accounts\dashboard.html
+#: templates\listings\promote.html
+msgid "My listings"
+msgstr "Мои объявления"
+
+#: templates\accounts\store_profile.html
+msgid "My location"
+msgstr "Моё местоположение"
+
+#: catalog\models.py
+msgid "Name (English)"
+msgstr "Название (англ.)"
+
+#: catalog\models.py
+msgid "Name (Russian)"
+msgstr "Название (рус.)"
+
+#: catalog\models.py
+msgid "Name (Uzbek)"
+msgstr "Название (узб.)"
+
+#: templates\studio\users.html
+msgid "Name, @username, email, phone or ID"
+msgstr "Имя, @логин, e-mail, телефон или ID"
+
+#: listings\models.py
+msgid "Natural titanium"
+msgstr "Натуральный титан"
+
+#: templates\listings\detail.html
+msgid "Never send prepayment to people you don't know."
+msgstr "Не вносите предоплату незнакомым людям."
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\listings\_price_block.html
+msgid "New"
+msgstr "Новый"
+
+#: templates\core\home.html
+msgid ""
+"New and used phones from official stores and private sellers across "
+"Uzbekistan. Compare prices, check condition and contact the seller directly."
+msgstr ""
+"Новые и б/у смартфоны от официальных магазинов и частных продавцов по всему "
+"Узбекистану. Сравнивайте цены, проверяйте состояние устройства и "
+"связывайтесь с продавцом напрямую."
+
+#: accounts\forms.py
+msgid "New email address"
+msgstr "Новый e-mail"
+
+#: templates\accounts\dashboard.html
+msgid "New listing"
+msgstr "Новое объявление"
+
+#: accounts\views.py
+msgid "New password"
+msgstr "Новый пароль"
+
+#: templates\partials\footer.html
+msgid "New phones"
+msgstr "Новые телефоны"
+
+#: templates\listings\list.html
+msgid "Newest first"
+msgstr "Сначала новые"
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+#, python-format
+msgid "Next bump: %(time)s"
+msgstr "Следующее поднятие: %(time)s"
+
+#: templates\studio\listing_review.html
+msgid "Next in queue"
+msgstr "Следующее в очереди"
+
+#: templates\partials\pagination.html
+msgid "Next page"
+msgstr "Следующая страница"
+
+#: templates\listings\detail.html
+msgid "Next photo"
+msgstr "Следующее фото"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "No"
+msgstr "Нет"
+
+#: templates\studio\verifications.html
+msgid "No applications in this status."
+msgstr "Заявок с таким статусом нет."
+
+#: templates\pages\credits.html
+msgid "No demo photos are installed."
+msgstr "Демо-фотографии не установлены."
+
+#: templates\accounts\dashboard.html
+msgid "No listings here yet"
+msgstr "Здесь пока нет объявлений"
+
+#: templates\core\home.html
+msgid "No listings yet. Be the first to sell your phone!"
+msgstr "Объявлений пока нет."
+
+#: templates\studio\user_detail.html
+msgid "No listings."
+msgstr "Объявлений нет."
+
+#: templates\studio\brand_detail.html
+msgid "No models yet."
+msgstr "Моделей пока нет."
+
+#: templates\core\stores.html
+msgid "No official stores yet."
+msgstr "Официальных магазинов пока нет."
+
+#: templates\studio\dashboard.html
+msgid "No pending applications."
+msgstr "Нет заявок на рассмотрении."
+
+#: templates\studio\listing_review.html
+msgid "No photos"
+msgstr "Нет фото"
+
+#: templates\listings\favorites.html
+msgid "No saved listings yet"
+msgstr "Сохранённых объявлений пока нет"
+
+#: templates\accounts\seller.html
+msgid "No social links yet"
+msgstr "Соцсети не указаны"
+
+#: templates\studio\user_detail.html templates\wallet\index.html
+msgid "No transactions yet."
+msgstr "Операций пока нет."
+
+#: templates\studio\users.html
+msgid "No users found."
+msgstr "Пользователи не найдены."
+
+#: templates\studio\catalog.html
+msgid "Normalized"
+msgstr "Нормализовано"
+
+#: listings\views.py
+msgid "Not enough funds in your wallet. Please top up your balance."
+msgstr "Недостаточно средств в кошельке. Пополните баланс."
+
+#: listings\models.py templates\listings\detail.html
+msgid "Not registered"
+msgstr "Не зарегистрирован"
+
+#: listings\models.py templates\listings\detail.html
+msgid "Not specified"
+msgstr "Не указано"
+
+#: templates\accounts\settings.html
+msgid "Not verified"
+msgstr "Не подтверждён"
+
+#: studio\forms.py
+msgid "Note"
+msgstr "Примечание"
+
+#: templates\listings\_combo.html templates\listings\_results.html
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#: templates\studio\listings.html
+msgid "Nothing here."
+msgstr "Здесь пусто."
+
+#: templates\listings\detail.html
+msgid "Number copied"
+msgstr "Номер скопирован"
+
+#: templates\partials\listing_card.html templates\studio\users.html
+msgid "Official"
+msgstr "Официальный"
+
+#: accounts\models.py templates\accounts\_account_nav.html
+#: templates\accounts\official_apply.html
+msgid "Official store"
+msgstr "Официальный магазин"
+
+#: studio\views.py
+msgid "Official store status revoked."
+msgstr "Статус официального магазина отозван."
+
+#: templates\listings\detail.html
+msgid "Official store — business documents verified by Fonix"
+msgstr "Официальный магазин — документы проверены Fonix"
+
+#: templates\listings\form.html
+msgid ""
+"Official store: click the map or drag the pin to show the exact shop "
+"location."
+msgstr ""
+"Официальный магазин: нажмите на карту или перетащите метку, чтобы указать "
+"точное место магазина."
+
+#: templates\core\home.html templates\core\stores.html
+#: templates\listings\list.html
+msgid "Official stores"
+msgstr "Официальные магазины"
+
+#: templates\listings\list.html
+msgid "Official stores only"
+msgstr "Только официальные магазины"
+
+#: templates\studio\dashboard.html
+msgid "Oldest pending listings"
+msgstr "Дольше всех ожидающие"
+
+#: templates\accounts\_auth_base.html
+msgid "One account to buy and sell."
+msgstr "Единый аккаунт для покупок и продаж."
+
+#: templates\wallet\index.html
+msgid ""
+"Online payments (Payme, Click, Uzum) are coming soon. For now our team "
+"credits balances manually:"
+msgstr ""
+"Онлайн-оплата (Payme, Click, Uzum) скоро появится. Пока баланс пополняет "
+"наша команда вручную:"
+
+#: wallet\services.py
+msgid "Only approved listings can be promoted."
+msgstr "Продвигать можно только одобренные объявления."
+
+#: templates\listings\promote.html
+msgid "Only approved listings can be promoted. Please wait for moderation."
+msgstr "Продвигать можно только одобренные объявления. Дождитесь модерации."
+
+#: listings\views.py
+msgid "Only listings with an active TOP can be bumped."
+msgstr "Поднимать можно только объявления с активным ТОПом."
+
+#: templates\listings\detail.html
+msgid "Only you can see this page."
+msgstr "Эту страницу видите только вы."
+
+#: templates\wallet\index.html
+#, python-format
+msgid "Open @%(tg)s in Telegram"
+msgstr "Открыть @%(tg)s в Telegram"
+
+#: templates\partials\assistant.html
+msgid "Open Fonix AI assistant"
+msgstr "Открыть помощника Fonix AI"
+
+#: templates\core\home.html
+msgid "Open assistant"
+msgstr "Открыть помощника"
+
+#: templates\studio\verification_detail.html
+msgid "Open file"
+msgstr "Открыть файл"
+
+#: templates\studio\dashboard.html
+msgid "Open queue"
+msgstr "Открыть очередь"
+
+#: templates\studio\base.html
+msgid "Open website"
+msgstr "Открыть сайт"
+
+#: templates\studio\base.html
+msgid "Operations"
+msgstr "Операции"
+
+#: accounts\forms.py
+msgid "Optional. Buyers will see a t.me/ link."
+msgstr "Необязательно. Покупатели увидят ссылку t.me/."
+
+#: listings\models.py
+msgid "Orange"
+msgstr "Оранжевый"
+
+#: listings\models.py templates\studio\listing_review.html
+msgid "Other"
+msgstr "Другой"
+
+#: templates\listings\form.html templates\studio\listings.html
+msgid "Other model"
+msgstr "Другая модель"
+
+#: templates\listings\_combo.html
+msgid "Other — my model is not in the list"
+msgstr "Другая — моей модели нет в списке"
+
+#: templates\emails\listing_rejected.html
+#, python-format
+msgid ""
+"Our moderator reviewed “%(title)s” and asked for changes before it can be "
+"published:"
+msgstr ""
+"Модератор проверил «%(title)s» и попросил внести изменения перед "
+"публикацией:"
+
+#: templates\listings\form.html
+msgid "Our team will add the model to the catalog after review."
+msgstr "После проверки наша команда добавит модель в каталог."
+
+#: templates\studio\base.html templates\studio\dashboard.html
+msgid "Overview"
+msgstr "Обзор"
+
+#: accounts\forms.py
+msgid "PDF, JPG or PNG, up to 10 MB."
+msgstr "PDF, JPG или PNG, до 10 МБ."
+
+#: templates\errors\404.html
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: templates\partials\pagination.html
+msgid "Pagination"
+msgstr "Пагинация"
+
+#: studio\views.py
+msgid "Paid TOP period cleared."
+msgstr "Оплаченный период ТОП сброшен."
+
+#: accounts\forms.py templates\accounts\settings.html
+msgid "Password"
+msgstr "Пароль"
+
+#: accounts\views.py
+msgid "Password changed."
+msgstr "Пароль изменён."
+
+#: templates\accounts\password_reset_complete.html
+msgid "Password updated"
+msgstr "Пароль обновлён"
+
+#: templates\listings\promote.html
+msgid "Pay & promote"
+msgstr "Оплатить и поднять в ТОП"
+
+#: templates\wallet\index.html
+msgid ""
+"Pay using the details the operator sends you. The balance appears here right"
+" after confirmation."
+msgstr ""
+"Оплатите по реквизитам, которые пришлёт оператор. Баланс появится здесь "
+"сразу после подтверждения."
+
+#: accounts\models.py templates\accounts\dashboard.html
+#: templates\partials\status_badge.html
+msgid "Pending"
+msgstr "На проверке"
+
+#: listings\models.py
+msgid "Pending review"
+msgstr "Ожидает проверки"
+
+#: templates\listings\form.html templates\studio\user_detail.html
+msgid "Phone"
+msgstr "Телефон"
+
+#: templates\studio\base.html templates\studio\catalog.html
+msgid "Phone catalog"
+msgstr "Каталог телефонов"
+
+#: templates\listings\form.html
+msgid "Phone for buyers"
+msgstr "Телефон для покупателей"
+
+#: catalog\models.py
+msgid "Phone model"
+msgstr "Модель телефона"
+
+#: accounts\forms.py accounts\models.py
+msgid "Phone number"
+msgstr "Номер телефона"
+
+#: templates\core\home.html
+msgid "Phone-specific details"
+msgstr "Подробные характеристики"
+
+#: templates\listings\detail.html templates\listings\list.html
+msgid "Phones"
+msgstr "Телефоны"
+
+#: templates\pages\credits.html templates\partials\footer.html
+msgid "Photo and logo credits"
+msgstr "Авторы фото и логотипов"
+
+#: listings\forms.py templates\listings\form.html
+#: templates\studio\listing_review.html
+msgid "Photos"
+msgstr "Фото"
+
+#: listings\models.py
+msgid "Pink"
+msgstr "Розовый"
+
+#: listings\views.py
+msgid "Please confirm your email address before posting a listing."
+msgstr "Подтвердите e-mail перед размещением объявления."
+
+#: accounts\views.py
+msgid "Please confirm your email before applying."
+msgstr "Подтвердите e-mail перед подачей заявки."
+
+#: studio\views.py
+msgid "Please enter a rejection reason (at least 10 characters)."
+msgstr "Укажите причину отказа (не менее 10 символов)."
+
+#: studio\views.py
+msgid "Please explain why the request is rejected."
+msgstr "Объясните причину отказа."
+
+#: templates\studio\listing_review.html
+msgid "Please mention the battery health percentage."
+msgstr "Пожалуйста, укажите состояние батареи в процентах."
+
+#: assistant\views.py
+msgid "Please sign in to chat with Fonix AI."
+msgstr "Войдите, чтобы воспользоваться помощником."
+
+#: templates\studio\listing_review.html
+msgid ""
+"Please upload clearer, real photos of the device (front, back and sides)."
+msgstr ""
+"Пожалуйста, загрузите более чёткие реальные фото устройства (спереди, сзади "
+"и с боков)."
+
+#: accounts\views.py
+msgid "Please wait a minute before requesting another email."
+msgstr "Подождите минуту перед повторной отправкой письма."
+
+#: templates\listings\promote.html templates\wallet\index.html
+msgid "Popular"
+msgstr "Популярно"
+
+#: templates\core\home.html
+msgid "Popular searches:"
+msgstr "Часто ищут:"
+
+#: templates\accounts\dashboard.html templates\accounts\verify_notice.html
+#: templates\core\home.html
+msgid "Post a listing"
+msgstr "Разместить объявление"
+
+#: templates\accounts\_auth_base.html
+msgid "Post listings for free"
+msgstr "Бесплатное размещение объявлений"
+
+#: templates\core\home.html
+msgid ""
+"Posting a listing is free and takes only a few minutes. To reach more "
+"buyers, promote it to TOP."
+msgstr ""
+"Размещение объявления бесплатно и занимает несколько минут. Чтобы привлечь "
+"больше покупателей, поднимите его в ТОП."
+
+#: templates\accounts\dashboard.html
+msgid "Posting a listing takes only a few minutes."
+msgstr "Размещение объявления займёт несколько минут."
+
+#: templates\listings\restricted.html
+msgid "Posting is restricted"
+msgstr "Публикация ограничена"
+
+#: templates\accounts\dashboard.html
+msgid "Posting is restricted for your account"
+msgstr "Для вашего аккаунта публикация ограничена"
+
+#: templates\listings\restricted.html
+msgid "Posting listings is restricted for your account"
+msgstr "Для вашего аккаунта размещение объявлений ограничено"
+
+#: accounts\models.py
+msgid "Preferred language"
+msgstr "Предпочитаемый язык"
+
+#: templates\studio\verification_detail.html
+msgid "Previous applications"
+msgstr "Предыдущие заявки"
+
+#: templates\partials\pagination.html
+msgid "Previous page"
+msgstr "Предыдущая страница"
+
+#: templates\listings\detail.html
+msgid "Previous photo"
+msgstr "Предыдущее фото"
+
+#: templates\studio\listing_review.html
+msgid "Previous rejection reason"
+msgstr "Прошлая причина отказа"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Price"
+msgstr "Цена"
+
+#: templates\listings\form.html
+msgid "Price & description"
+msgstr "Цена и описание"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "Price (UZS)"
+msgstr "Цена (сум)"
+
+#: listings\models.py templates\listings\_price_block.html
+msgid "Price is negotiable"
+msgstr "Возможен торг"
+
+#: templates\listings\list.html
+msgid "Price, UZS"
+msgstr "Цена, сум"
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+#: templates\listings\detail.html
+msgid "Private seller"
+msgstr "Частный продавец"
+
+#: templates\core\home.html
+msgid "Private sellers show only an approximate area, stores show exact pins."
+msgstr ""
+"Для частных продавцов показывается примерная зона, для магазинов — точный "
+"адрес."
+
+#: templates\accounts\settings.html templates\partials\mobile_nav.html
+msgid "Profile"
+msgstr "Профиль"
+
+#: accounts\views.py
+msgid "Profile updated."
+msgstr "Профиль обновлён."
+
+#: templates\accounts\dashboard.html
+msgid "Promote"
+msgstr "Поднять в ТОП"
+
+#: templates\wallet\index.html
+msgid "Promote a listing"
+msgstr "Поднять объявление в ТОП"
+
+#: templates\listings\detail.html templates\listings\promote.html
+msgid "Promote to TOP"
+msgstr "Поднять в ТОП"
+
+#: templates\core\home.html
+msgid "Promoted listings. All of them have passed moderation."
+msgstr "Продвигаемые объявления. Все прошли модерацию."
+
+#: wallet\models.py
+msgid "Promotion"
+msgstr "Продвижение"
+
+#: templates\accounts\_account_nav.html templates\studio\user_detail.html
+msgid "Public profile"
+msgstr "Публичный профиль"
+
+#: listings\models.py
+msgid "Purple"
+msgstr "Фиолетовый"
+
+#: templates\studio\listing_review.html
+msgid "Queue"
+msgstr "Очередь"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "RAM"
+msgstr "ОЗУ"
+
+#: accounts\middleware.py templates\listings\restricted.html
+msgid "Reason"
+msgstr "Причина"
+
+#: templates\studio\user_detail.html
+msgid "Reason (shown to the user)"
+msgstr "Причина (видна пользователю)"
+
+#: studio\forms.py templates\studio\listing_review.html
+msgid "Reason shown to the seller"
+msgstr "Причина для продавца"
+
+#: templates\core\home.html
+msgid "Recently approved listings"
+msgstr "Недавно одобренные объявления"
+
+#: listings\models.py
+msgid "Red"
+msgstr "Красный"
+
+#: studio\forms.py wallet\models.py
+msgid "Refund"
+msgstr "Возврат"
+
+#: catalog\models.py templates\listings\form.html templates\listings\list.html
+msgid "Region"
+msgstr "Область"
+
+#: templates\partials\assistant.html templates\partials\header.html
+msgid "Register"
+msgstr "Регистрация"
+
+#: templates\listings\detail.html
+msgid "Registered"
+msgstr "Зарегистрирован"
+
+#: listings\models.py
+msgid "Registered (UzIMEI)"
+msgstr "Зарегистрирован (UzIMEI)"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Registered address"
+msgstr "Юридический адрес"
+
+#: templates\listings\list.html
+msgid "Registered in UzIMEI"
+msgstr "Зарегистрирован в UzIMEI"
+
+#: templates\studio\verification_detail.html
+msgid "Reject"
+msgstr "Отклонить"
+
+#: templates\studio\listing_review.html
+msgid "Reject listing"
+msgstr "Отклонить объявление"
+
+#: templates\studio\listing_review.html
+msgid "Reject with feedback"
+msgstr "Отклонить с комментарием"
+
+#: accounts\models.py listings\models.py templates\accounts\dashboard.html
+msgid "Rejected"
+msgstr "Отклонено"
+
+#: listings\models.py
+msgid "Rejection reason"
+msgstr "Причина отказа"
+
+#: catalog\models.py
+msgid "Release year"
+msgstr "Год выпуска"
+
+#: templates\studio\listing_review.html
+msgid "Remove manual TOP"
+msgstr "Снять ручной ТОП"
+
+#: templates\accounts\store_profile.html
+msgid "Remove pin"
+msgstr "Убрать метку"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Request new link"
+msgstr "Запросить новую ссылку"
+
+#: studio\views.py
+msgid "Request rejected."
+msgstr "Заявка отклонена."
+
+#: templates\accounts\verify_notice.html
+msgid "Resend email"
+msgstr "Отправить письмо повторно"
+
+#: templates\accounts\dashboard.html templates\base.html
+msgid "Resend link"
+msgstr "Отправить ссылку повторно"
+
+#: templates\listings\list.html
+msgid "Reset"
+msgstr "Сбросить"
+
+#: templates\listings\_results.html
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+#: templates\accounts\password_reset.html
+msgid "Reset password"
+msgstr "Сброс пароля"
+
+#: templates\emails\password_reset.html templates\emails\password_reset.txt
+msgid "Reset your password"
+msgstr "Сбросьте пароль"
+
+#: templates\studio\user_detail.html
+msgid "Restore account"
+msgstr "Восстановить аккаунт"
+
+#: templates\listings\form.html
+msgid "Resubmit for review"
+msgstr "Отправить на повторную проверку"
+
+#: templates\studio\listings.html
+msgid "Review"
+msgstr "Проверить"
+
+#: templates\studio\dashboard.html
+msgid "Review and map models"
+msgstr "Проверить и привязать модели"
+
+#: templates\studio\verification_detail.html
+msgid "Reviewed"
+msgstr "Рассмотрено"
+
+#: accounts\models.py
+msgid "Reviewer comment"
+msgstr "Комментарий проверяющего"
+
+#: templates\studio\user_detail.html
+msgid "Revoke official status"
+msgstr "Отозвать официальный статус"
+
+#: templates\studio\user_detail.html
+msgid "Revoke official store status?"
+msgstr "Отозвать статус официального магазина?"
+
+#: accounts\models.py
+msgid "STIR (INN)"
+msgstr "СТИР (ИНН)"
+
+#: catalog\models.py
+msgid "SVG, PNG or WebP on a transparent background, up to 500 KB."
+msgstr "SVG, PNG или WebP на прозрачном фоне, до 500 КБ."
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Safety tips for buyers"
+msgstr "Советы по безопасности для покупателей"
+
+#: templates\listings\detail.html templates\partials\listing_card.html
+msgid "Save"
+msgstr "Сохранить"
+
+#: templates\listings\form.html
+msgid "Save and send for review"
+msgstr "Сохранить и отправить на проверку"
+
+#: templates\studio\brand_detail.html
+msgid "Save brand"
+msgstr "Сохранить бренд"
+
+#: templates\studio\model_edit.html
+msgid "Save model"
+msgstr "Сохранить модель"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Save password"
+msgstr "Сохранить пароль"
+
+#: templates\accounts\_auth_base.html
+msgid "Save phones you like"
+msgstr "Сохранение понравившихся объявлений"
+
+#: templates\accounts\settings.html
+msgid "Save profile"
+msgstr "Сохранить профиль"
+
+#: templates\accounts\store_profile.html
+msgid "Save store profile"
+msgstr "Сохранить профиль магазина"
+
+#: templates\accounts\_account_nav.html templates\listings\detail.html
+#: templates\partials\header.html
+msgid "Saved"
+msgstr "Избранное"
+
+#: templates\listings\favorites.html
+msgid "Saved listings"
+msgstr "Избранные объявления"
+
+#: templates\listings\form.html
+msgid "Sealed or never used"
+msgstr "В упаковке или не использовался"
+
+#: templates\partials\header.html templates\studio\users.html
+msgid "Search"
+msgstr "Найти"
+
+#: catalog\models.py templates\studio\catalog.html
+msgid "Search aliases"
+msgstr "Поисковые алиасы"
+
+#: templates\partials\header.html
+msgid "Search by brand or model"
+msgstr "Поиск по бренду или модели"
+
+#: templates\studio\listings.html
+msgid "Search by title, seller, #ID…"
+msgstr "Поиск по названию, продавцу, #ID…"
+
+#: templates\core\home.html templates\partials\header.html
+msgid "Search phones"
+msgstr "Поиск телефонов"
+
+#: templates\partials\header.html
+msgid "Search phones…"
+msgstr "Поиск телефонов…"
+
+#: listings\forms.py
+msgid "Select a district in the chosen region."
+msgstr "Выберите район в выбранной области."
+
+#: listings\forms.py
+msgid "Select a district."
+msgstr "Выберите район."
+
+#: listings\forms.py
+msgid "Select a model or choose “Other” and type its name."
+msgstr "Выберите модель или нажмите «Другая» и введите название."
+
+#: listings\forms.py
+msgid "Select a region."
+msgstr "Выберите область."
+
+#: templates\listings\form.html
+msgid "Select brand"
+msgstr "Выберите бренд"
+
+#: listings\forms.py
+msgid "Select color"
+msgstr "Выберите цвет"
+
+#: templates\listings\form.html
+msgid "Select district"
+msgstr "Выберите район"
+
+#: templates\listings\form.html
+msgid "Select model"
+msgstr "Выберите модель"
+
+#: accounts\forms.py templates\listings\form.html
+msgid "Select region"
+msgstr "Выберите область"
+
+#: templates\partials\mobile_nav.html
+msgid "Sell"
+msgstr "Продать"
+
+#: templates\accounts\_auth_base.html
+msgid "Sell as an official store"
+msgstr "Продажи от имени официального магазина"
+
+#: templates\partials\header.html
+msgid "Sell phone"
+msgstr "Продать телефон"
+
+#: templates\listings\form.html
+msgid "Sell your phone"
+msgstr "Продажа телефона"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Seller"
+msgstr "Продавец"
+
+#: templates\studio\listing_review.html
+#, python-format
+msgid ""
+"Seller typed “%(m)s”. Link it to a standardized model, or add the model in "
+"the catalog first."
+msgstr ""
+"Продавец указал «%(m)s». Привяжите к стандартной модели или сначала добавьте"
+" модель в каталог."
+
+#: templates\partials\assistant.html
+msgid "Send"
+msgstr "Отправить"
+
+#: templates\accounts\password_reset.html
+msgid "Send reset link"
+msgstr "Отправить ссылку"
+
+#: templates\wallet\index.html
+msgid "Send your account details and the amount:"
+msgstr "Отправьте данные аккаунта и сумму:"
+
+#: templates\studio\listing_review.html
+msgid "Set TOP manually"
+msgstr "Поставить ТОП вручную"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Set a new password"
+msgstr "Установите новый пароль"
+
+#: templates\accounts\_account_nav.html templates\accounts\settings.html
+#: templates\partials\header.html
+msgid "Settings"
+msgstr "Настройки"
+
+#: templates\listings\detail.html
+msgid "Share"
+msgstr "Поделиться"
+
+#: templates\core\home.html
+msgid "Shop by brand"
+msgstr "Бренды"
+
+#: templates\listings\list.html
+msgid "Show all brands"
+msgstr "Все бренды"
+
+#: templates\listings\list.html
+msgid "Show less"
+msgstr "Свернуть"
+
+#: catalog\models.py
+msgid "Show on homepage"
+msgstr "Показывать на главной"
+
+#: templates\accounts\login.html templates\accounts\register.html
+msgid "Show password"
+msgstr "Показать пароль"
+
+#: templates\listings\list.html
+msgid "Show results"
+msgstr "Показать результаты"
+
+#: templates\accounts\login.html
+#: templates\accounts\password_reset_complete.html
+#: templates\accounts\register.html
+msgid "Sign in"
+msgstr "Войти"
+
+#: templates\partials\assistant.html
+msgid "Sign in to chat with Fonix AI"
+msgstr "Войдите, чтобы воспользоваться помощником"
+
+#: templates\accounts\login.html
+msgid "Sign in with your username or email."
+msgstr "Войдите, указав имя пользователя или e-mail."
+
+#: templates\partials\header.html templates\studio\base.html
+msgid "Sign out"
+msgstr "Выйти"
+
+#: listings\models.py
+msgid "Silver"
+msgstr "Серебристый"
+
+#: templates\base.html
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: templates\base.html
+msgid "Smartphone marketplace in Uzbekistan"
+msgstr "Маркетплейс смартфонов в Узбекистане"
+
+#: templates\pages\credits.html
+msgid "Smartphone photos"
+msgstr "Фотографии смартфонов"
+
+#: templates\listings\list.html
+msgid "Smartphones for sale"
+msgstr "Смартфоны в продаже"
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\partials\status_badge.html
+msgid "Sold"
+msgstr "Продано"
+
+#: listings\views.py
+msgid "Sold listings cannot be edited."
+msgstr "Проданные объявления нельзя редактировать."
+
+#: templates\partials\assistant.html
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+#: assistant\views.py
+msgid "Sorry, I couldn't come up with an answer. Could you rephrase?"
+msgstr ""
+"К сожалению, не удалось подготовить ответ. Попробуйте переформулировать "
+"вопрос."
+
+#: templates\listings\list.html
+msgid "Sort"
+msgstr "Сортировка"
+
+#: templates\listings\detail.html templates\listings\form.html
+#: templates\studio\listing_review.html
+msgid "Specifications"
+msgstr "Характеристики"
+
+#: templates\studio\users.html
+msgid "Staff"
+msgstr "Сотрудники"
+
+#: accounts\models.py templates\accounts\official_apply.html
+#: templates\studio\verification_detail.html
+msgid "State registration certificate"
+msgstr "Свидетельство о госрегистрации"
+
+#: templates\studio\listings.html templates\studio\users.html
+msgid "Status"
+msgstr "Статус"
+
+#: templates\listings\detail.html
+msgid "Stay safe when buying"
+msgstr "Рекомендации по безопасной покупке"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "Storage"
+msgstr "Встроенная память"
+
+#: templates\studio\dashboard.html templates\studio\user_detail.html
+msgid "Store applications"
+msgstr "Заявки магазинов"
+
+#: accounts\models.py templates\accounts\official_apply.html
+msgid "Store name"
+msgstr "Название магазина"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Store name (public)"
+msgstr "Название магазина (публичное)"
+
+#: templates\accounts\official_apply.html
+msgid "Store on Fonix"
+msgstr "Магазин на Fonix"
+
+#: accounts\models.py templates\accounts\_account_nav.html
+#: templates\accounts\store_profile.html
+msgid "Store profile"
+msgstr "Профиль магазина"
+
+#: accounts\views.py
+msgid "Store profile saved."
+msgstr "Профиль магазина сохранён."
+
+#: templates\studio\base.html templates\studio\verifications.html
+msgid "Store verification"
+msgstr "Верификация магазинов"
+
+#: accounts\models.py
+msgid "Store verification request"
+msgstr "Заявка на верификацию магазина"
+
+#: templates\accounts\official_apply.html
+msgid "Submit application"
+msgstr "Отправить заявку"
+
+#: templates\listings\form.html
+msgid "Submit for review"
+msgstr "Отправить на проверку"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Submitted"
+msgstr "Отправлено"
+
+#: templates\accounts\register.html
+msgid "Suggest again"
+msgstr "Другой вариант"
+
+#: templates\accounts\register.html
+msgid "Suggested based on your name. You can change it."
+msgstr ""
+"Имя пользователя предложено на основе вашего имени. Его можно изменить."
+
+#: studio\views.py
+msgid "Superuser accounts cannot be restricted."
+msgstr "Аккаунты суперпользователей нельзя ограничить."
+
+#: templates\partials\footer.html
+msgid "Support"
+msgstr "Поддержка"
+
+#: templates\studio\user_detail.html
+msgid "Suspend account"
+msgstr "Заблокировать аккаунт"
+
+#: accounts\models.py templates\studio\user_detail.html
+#: templates\studio\users.html
+msgid "Suspended"
+msgstr "Заблокирован"
+
+#: accounts\models.py templates\studio\user_detail.html
+msgid "Suspension reason"
+msgstr "Причина блокировки"
+
+#: templates\listings\promote.html
+msgid ""
+"TOP listings appear in the featured block on the homepage and above regular "
+"results in search."
+msgstr ""
+"Объявления в ТОПе показываются в рекомендуемом блоке на главной и выше "
+"обычных результатов поиска."
+
+#: templates\wallet\index.html
+msgid ""
+"TOP listings are shown in the featured block on the homepage and above "
+"regular results in search and filters."
+msgstr ""
+"Объявления в ТОПе показываются в рекомендуемом блоке на главной и выше "
+"обычных результатов в поиске и фильтрах."
+
+#: studio\views.py
+msgid "TOP placement enabled."
+msgstr "Размещение в ТОПе включено."
+
+#: studio\views.py
+msgid "TOP placement removed."
+msgstr "Размещение в ТОПе снято."
+
+#: templates\partials\footer.html
+msgid "TOP promotion"
+msgstr "Продвижение в ТОП"
+
+#: templates\wallet\index.html
+msgid "TOP promotion prices"
+msgstr "Цены на ТОП"
+
+#: templates\listings\favorites.html
+msgid "Tap the heart on any listing to save it."
+msgstr "Чтобы сохранить объявление, нажмите на значок сердца."
+
+#: accounts\models.py
+msgid "Telegram"
+msgstr "Telegram"
+
+#: accounts\models.py listings\models.py
+msgid "Telegram username"
+msgstr "Имя пользователя Telegram"
+
+#: accounts\validators.py
+msgid ""
+"Telegram username must be 5–32 characters: letters, digits and underscores."
+msgstr "Имя в Telegram — 5–32 символа: буквы, цифры и подчёркивания."
+
+#: templates\listings\detail.html
+msgid "Tell the seller you found it on Fonix"
+msgstr "Сообщите продавцу, что нашли объявление на Fonix"
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Terms of Use"
+msgstr "Условия использования"
+
+#: templates\studio\catalog.html
+msgid "Test"
+msgstr "Проверить"
+
+#: templates\emails\verify_email.html
+msgid ""
+"Thanks for joining Fonix! Please confirm your email address so you can start"
+" posting listings."
+msgstr ""
+"Спасибо за регистрацию на Fonix. Чтобы размещать объявления, подтвердите "
+"e-mail."
+
+#: templates\partials\assistant.html
+msgid "The assistant is available free of charge to registered users."
+msgstr "Помощник бесплатно доступен зарегистрированным пользователям."
+
+#: assistant\views.py
+msgid "The assistant is not configured yet."
+msgstr "Ассистент ещё не настроен."
+
+#: studio\views.py
+msgid "The balance cannot go below zero."
+msgstr "Баланс не может быть отрицательным."
+
+#: accounts\views.py
+msgid "The current password is incorrect. Please enter it again."
+msgstr "Текущий пароль введён неверно. Введите его ещё раз."
+
+#: accounts\forms.py
+msgid "The file is too large (max 10 MB)."
+msgstr "Файл слишком большой (макс. 10 МБ)."
+
+#: templates\emails\verify_email.html
+msgid ""
+"The link is valid for 3 days. If you didn't create an account, just ignore "
+"this email."
+msgstr ""
+"Ссылка действует 3 дня. Если вы не создавали аккаунт, просто проигнорируйте "
+"письмо."
+
+#: listings\views.py
+msgid "The listing has been marked as sold."
+msgstr "Объявление отмечено как проданное."
+
+#: templates\listings\detail.html
+msgid ""
+"The listing is waiting for moderation and is not visible to buyers yet."
+msgstr "Объявление ожидает модерации и пока не видно покупателям."
+
+#: templates\errors\404.html
+msgid "The listing may have been sold or removed, or the link is incorrect."
+msgstr "Возможно, объявление продано или удалено, либо ссылка неверна."
+
+#: listings\views.py
+msgid "The listing was moved to the first position in TOP."
+msgstr "Объявление поднято на первое место в ТОПе."
+
+#: studio\forms.py
+msgid "The logo file is too large (max 500 KB)."
+msgstr "Файл логотипа слишком большой (макс. 500 КБ)."
+
+#: templates\studio\dashboard.html
+msgid "The moderation queue is empty."
+msgstr "Очередь модерации пуста."
+
+#: accounts\password_validation.py
+msgid "The password cannot consist of digits only."
+msgstr "Пароль не может состоять только из цифр."
+
+#: accounts\password_validation.py
+msgid "The password is too similar to your personal information."
+msgstr "Пароль слишком похож на ваши личные данные."
+
+#: accounts\password_validation.py
+#, python-format
+msgid "The password must contain at least %(n)s characters."
+msgstr "Пароль должен содержать не менее %(n)s символов."
+
+#: accounts\password_validation.py
+msgid "The password must not be a commonly used one."
+msgstr "Не используйте распространённые пароли."
+
+#: accounts\password_validation.py
+msgid "The password must not resemble your name, username or email."
+msgstr "Пароль не должен совпадать с именем, логином или e-mail."
+
+#: templates\accounts\password_reset_confirm.html
+msgid ""
+"The password reset link was already used or has expired. Please request a "
+"new one."
+msgstr ""
+"Ссылка для сброса пароля уже использована или устарела. Запросите новую."
+
+#: listings\forms.py
+msgid "The price looks too high. Please check it."
+msgstr "Цена выглядит слишком высокой. Проверьте её."
+
+#: listings\forms.py
+msgid ""
+"The price looks too low. Enter the full amount in UZS (e.g. 5 500 000)."
+msgstr ""
+"Цена выглядит слишком низкой. Укажите полную сумму в сумах (например, 5 500 "
+"000)."
+
+#: templates\studio\listing_review.html
+msgid "The price looks unrealistic. Please check it."
+msgstr "Цена выглядит нереальной. Пожалуйста, проверьте её."
+
+#: accounts\views.py
+msgid "The two passwords do not match."
+msgstr "Введённые пароли не совпадают."
+
+#: templates\studio\verification_detail.html
+msgid "This STIR was also used by other accounts:"
+msgstr "Этот ИНН использовался и в других аккаунтах:"
+
+#: studio\forms.py
+msgid "This SVG file could not be accepted."
+msgstr "Этот SVG-файл не может быть принят."
+
+#: accounts\forms.py
+msgid "This account has been suspended."
+msgstr "Этот аккаунт заблокирован."
+
+#: accounts\views.py
+msgid "This confirmation link has expired. Please request a new one."
+msgstr "Срок действия ссылки истёк. Запросите новую."
+
+#: accounts\views.py
+msgid "This confirmation link is invalid."
+msgstr "Ссылка подтверждения недействительна."
+
+#: templates\accounts\store_profile.html
+msgid "This information appears on your public store page and listings."
+msgstr ""
+"Эта информация отображается на публичной странице магазина и в объявлениях."
+
+#: templates\accounts\password_reset_confirm.html
+msgid "This link is no longer valid"
+msgstr "Ссылка больше недействительна"
+
+#: templates\listings\favorites.html
+msgid "This listing is no longer available."
+msgstr "Это объявление больше недоступно."
+
+#: studio\forms.py
+msgid "This model already exists for the brand."
+msgstr "Такая модель уже есть у бренда."
+
+#: listings\forms.py
+msgid "This model does not belong to the selected brand."
+msgstr "Эта модель не относится к выбранному бренду."
+
+#: studio\views.py
+msgid "This model is used by listings. Deactivate it instead."
+msgstr "Модель используется в объявлениях. Вместо удаления деактивируйте её."
+
+#: accounts\password_validation.py
+msgid "This password is too common. Choose a more secure one."
+msgstr "Этот пароль слишком распространён. Выберите более надёжный."
+
+#: templates\accounts\seller.html
+msgid "This seller has no active listings right now."
+msgstr "У продавца сейчас нет активных объявлений."
+
+#: accounts\forms.py accounts\views.py
+msgid "This username is already taken."
+msgstr "Это имя пользователя уже занято."
+
+#: templates\emails\listing_approved.html
+msgid ""
+"To get more views, you can promote the listing to TOP from your account."
+msgstr ""
+"Чтобы получить больше просмотров, поднимите объявление в ТОП в личном "
+"кабинете."
+
+#: listings\models.py
+msgid "Top (set by admin)"
+msgstr "ТОП (установлен админом)"
+
+#: templates\listings\promote.html templates\wallet\index.html
+msgid "Top up balance"
+msgstr "Пополнить баланс"
+
+#: wallet\models.py
+msgid "Top-up"
+msgstr "Пополнение"
+
+#: studio\forms.py
+msgid "Top-up (credit)"
+msgstr "Пополнение (зачисление)"
+
+#: studio\forms.py
+msgid "Top-ups and refunds must be positive."
+msgstr "Пополнения и возвраты должны быть положительными."
+
+#: templates\wallet\index.html
+msgid "Transaction history"
+msgstr "История операций"
+
+#: templates\listings\_results.html
+msgid ""
+"Try removing some filters or searching with a different spelling. Our AI "
+"assistant can also help you find a phone."
+msgstr ""
+"Попробуйте убрать часть фильтров или изменить написание. Наш ИИ-ассистент "
+"тоже поможет найти телефон."
+
+#: studio\forms.py templates\accounts\official_apply.html
+msgid "Type"
+msgstr "Тип"
+
+#: templates\listings\_combo.html
+msgid "Type to search…"
+msgstr "Начните вводить…"
+
+#: templates\listings\form.html templates\partials\assistant.html
+msgid "UZS"
+msgstr "сум"
+
+#: templates\listings\promote.html
+msgid "UZS / day"
+msgstr "сум / день"
+
+#: templates\emails\store_rejected.html
+#, python-format
+msgid "Unfortunately we couldn't verify %(name)s yet. Reviewer comment:"
+msgstr ""
+"К сожалению, мы пока не смогли подтвердить %(name)s. Комментарий "
+"проверяющего:"
+
+#: accounts\validators.py
+msgid "Unknown operator code. Please check the number."
+msgstr "Неизвестный код оператора. Проверьте номер."
+
+#: wallet\services.py
+msgid "Unknown promotion plan."
+msgstr "Неизвестный тариф продвижения."
+
+#: core\images.py
+#, python-format
+msgid "Unsupported file type: %(name)s"
+msgstr "Неподдерживаемый тип файла: %(name)s"
+
+#: templates\studio\users.html
+msgid "Unverified email"
+msgstr "E-mail не подтверждён"
+
+#: templates\accounts\dashboard.html
+msgid "Updated"
+msgstr "Обновлено"
+
+#: accounts\forms.py
+msgid "Upload a PDF, JPG, PNG or WebP file."
+msgstr "Загрузите файл PDF, JPG, PNG или WebP."
+
+#: studio\forms.py
+msgid "Upload an SVG, PNG or WebP image."
+msgstr "Загрузите изображение SVG, PNG или WebP."
+
+#: templates\studio\listing_review.html templates\studio\user_detail.html
+#: templates\studio\users.html
+msgid "Upload ban"
+msgstr "Запрет публикации"
+
+#: accounts\models.py templates\studio\user_detail.html
+msgid "Upload ban reason"
+msgstr "Причина запрета"
+
+#: accounts\models.py templates\studio\users.html
+msgid "Upload banned"
+msgstr "Запрет публикации"
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Upload the YATT certificate (for individual entrepreneurs) or the MChJ state"
+" registration certificate (Guvohnoma). The file is visible only to Fonix "
+"moderators."
+msgstr ""
+"Загрузите свидетельство ЯТТ (для ИП) или свидетельство о госрегистрации ООО "
+"(Guvohnoma). Файл видят только модераторы Fonix."
+
+#: studio\views.py
+#, python-format
+msgid "Uploads blocked for @%(u)s."
+msgstr "Публикация для @%(u)s запрещена."
+
+#: studio\views.py
+#, python-format
+msgid "Uploads re-enabled for @%(u)s."
+msgstr "Публикация для @%(u)s снова разрешена."
+
+#: studio\forms.py
+msgid "Use a negative number to debit."
+msgstr "Для списания укажите отрицательное число."
+
+#: templates\listings\form.html
+msgid "Use store location"
+msgstr "Использовать адрес магазина"
+
+#: templates\wallet\index.html
+msgid "Use your balance to promote listings to TOP."
+msgstr "Используйте баланс для продвижения объявлений в ТОП."
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\listings\_price_block.html
+msgid "Used"
+msgstr "Б/у"
+
+#: templates\partials\assistant.html
+msgid "Used Samsung S24 in Tashkent"
+msgstr "Б/у Samsung S24 в Ташкенте"
+
+#: templates\partials\footer.html
+msgid "Used phones"
+msgstr "Б/у телефоны"
+
+#: accounts\models.py templates\studio\users.html
+msgid "User"
+msgstr "Пользователь"
+
+#: accounts\forms.py
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: accounts\views.py
+msgid "Username is available."
+msgstr "Имя пользователя свободно."
+
+#: accounts\forms.py
+msgid "Username or email"
+msgstr "Имя пользователя или e-mail"
+
+#: accounts\models.py templates\studio\dashboard.html
+#: templates\studio\user_detail.html
+msgid "Users"
+msgstr "Пользователи"
+
+#: templates\studio\base.html templates\studio\users.html
+msgid "Users & wallets"
+msgstr "Пользователи и кошельки"
+
+#: templates\accounts\settings.html
+msgid "Verified"
+msgstr "Подтверждён"
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Verified businesses get a blue checkmark on every listing, an exact shop pin"
+" on the map, a store page with address, working hours, website and social "
+"links — and more trust from buyers."
+msgstr ""
+"Подтверждённые компании получают синюю галочку на каждом объявлении, точную "
+"метку магазина на карте, страницу с адресом, часами работы, сайтом и "
+"соцсетями — и больше доверия покупателей."
+
+#: templates\core\home.html
+msgid "View all"
+msgstr "Смотреть все"
+
+#: templates\emails\listing_approved.html
+msgid "View listing"
+msgstr "Открыть объявление"
+
+#: templates\studio\listing_review.html
+msgid "View on site"
+msgstr "Открыть на сайте"
+
+#: templates\accounts\store_profile.html
+msgid "View store page"
+msgstr "Открыть страницу магазина"
+
+#: templates\accounts\dashboard.html
+msgid "Waiting for moderation. Usually takes a few hours."
+msgstr "Ожидает модерации. Обычно это занимает несколько часов."
+
+#: templates\accounts\_account_nav.html templates\accounts\dashboard.html
+#: templates\partials\header.html
+msgid "Wallet"
+msgstr "Кошелёк"
+
+#: templates\studio\user_detail.html
+msgid "Wallet balance"
+msgstr "Баланс кошелька"
+
+#: accounts\models.py
+msgid "Wallet balance (UZS)"
+msgstr "Баланс кошелька (сум)"
+
+#: templates\studio\user_detail.html
+msgid "Wallet transactions"
+msgstr "Операции кошелька"
+
+#: templates\core\home.html
+msgid "Want to sell your phone?"
+msgstr "Хотите продать телефон?"
+
+#: accounts\views.py
+msgid "We could not send the email right now. Please try again later."
+msgstr "Не удалось отправить письмо. Попробуйте позже."
+
+#: templates\emails\password_reset.html
+#, python-format
+msgid "We received a request to reset the password for @%(username)s."
+msgstr "Мы получили запрос на сброс пароля для @%(username)s."
+
+#: templates\accounts\official_apply.html
+#, python-format
+msgid ""
+"We received the application for <b>%(name)s</b> on %(date)s. Our team "
+"usually reviews it within 1–2 business days."
+msgstr ""
+"Мы получили заявку для <b>%(name)s</b> %(date)s. Обычно мы рассматриваем её "
+"в течение 1–2 рабочих дней."
+
+#: templates\accounts\verify_notice.html
+#, python-format
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. Open it to unlock posting "
+"listings."
+msgstr ""
+"Мы отправили ссылку для подтверждения на <b>%(email)s</b>. Откройте её, "
+"чтобы размещать объявления."
+
+#: templates\base.html
+#, python-format
+msgid "We sent a link to %(email)s."
+msgstr "Ссылка отправлена на %(email)s."
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Website"
+msgstr "Сайт"
+
+#: templates\accounts\store_profile.html
+msgid "Website & social"
+msgstr "Сайт и соцсети"
+
+#: templates\accounts\login.html
+msgid "Welcome back"
+msgstr "Вход в аккаунт"
+
+#: accounts\views.py
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr "Добро пожаловать, %(name)s!"
+
+#: accounts\views.py
+#, python-format
+msgid "Welcome to Fonix! We sent a confirmation link to %(email)s."
+msgstr ""
+"Регистрация завершена. Ссылка для подтверждения отправлена на %(email)s."
+
+#: templates\partials\assistant.html
+msgid "What should I check before buying it?"
+msgstr "Что проверить перед покупкой?"
+
+#: listings\models.py
+msgid "White"
+msgstr "Белый"
+
+#: templates\core\home.html
+msgid "Why Fonix?"
+msgstr "Почему Fonix?"
+
+#: templates\studio\users.html
+msgid "With balance"
+msgstr "С балансом"
+
+#: templates\listings\list.html
+msgid "With box"
+msgstr "С коробкой"
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Working hours"
+msgstr "Часы работы"
+
+#: accounts\models.py
+msgid "YATT (Individual entrepreneur)"
+msgstr "ЯТТ (Индивидуальный предприниматель)"
+
+#: templates\studio\brand_detail.html
+msgid "Year"
+msgstr "Год"
+
+#: listings\models.py
+msgid "Yellow"
+msgstr "Жёлтый"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "Yes"
+msgstr "Да"
+
+#: listings\views.py
+#, python-format
+msgid "You can bump this listing again at %(time)s."
+msgstr "Снова поднять объявление можно в %(time)s."
+
+#: templates\accounts\official_apply.html
+msgid "You can correct the details and apply again."
+msgstr "Вы можете исправить данные и подать заявку снова."
+
+#: templates\accounts\password_reset_complete.html
+msgid "You can now sign in with your new password."
+msgstr "Теперь можно войти с новым паролем."
+
+#: wallet\services.py
+msgid "You can only promote your own listings."
+msgstr "Продвигать можно только свои объявления."
+
+#: listings\forms.py
+#, python-format
+msgid "You can upload up to %(n)s photos."
+msgstr "Можно загрузить не более %(n)s фото."
+
+#: accounts\views.py
+msgid "You have signed out."
+msgstr "Вы вышли из аккаунта."
+
+#: templates\emails\_base.html
+msgid ""
+"You received this email because you have an account on Fonix — the "
+"smartphone marketplace of Uzbekistan."
+msgstr ""
+"Вы получили это письмо, потому что у вас есть аккаунт на Fonix — "
+"маркетплейсе смартфонов Узбекистана."
+
+#: templates\accounts\verify_notice.html
+msgid "You're all set to post listings."
+msgstr "Теперь вы можете размещать объявления."
+
+#: assistant\views.py
+msgid "You've reached the hourly message limit. Please try again later."
+msgstr "Вы исчерпали лимит сообщений в час. Попробуйте позже."
+
+#: accounts\middleware.py
+msgid "Your account has been suspended."
+msgstr "Ваш аккаунт заблокирован."
+
+#: accounts\views.py
+msgid ""
+"Your account is ready, but we could not send the confirmation email. You can"
+" resend it from your dashboard."
+msgstr ""
+"Аккаунт создан, но письмо с подтверждением отправить не удалось. Его можно "
+"отправить повторно из личного кабинета."
+
+#: templates\accounts\official_apply.html
+msgid "Your application is under review"
+msgstr "Ваша заявка на рассмотрении"
+
+#: accounts\views.py
+msgid ""
+"Your application was submitted. Our team usually reviews it within 1–2 "
+"business days."
+msgstr ""
+"Заявка отправлена. Обычно мы рассматриваем её в течение 1–2 рабочих дней."
+
+#: templates\listings\promote.html
+msgid "Your balance"
+msgstr "Ваш баланс"
+
+#: accounts\views.py
+msgid "Your email is already confirmed."
+msgstr "Ваш e-mail уже подтверждён."
+
+#: templates\accounts\verify_notice.html
+msgid "Your email is confirmed"
+msgstr "E-mail подтверждён"
+
+#: accounts\views.py
+msgid "Your email is confirmed. You can now post listings!"
+msgstr "E-mail подтверждён. Теперь вы можете размещать объявления."
+
+#: templates\emails\listing_approved.html
+msgid "Your listing has been published"
+msgstr "Ваше объявление опубликовано"
+
+#: studio\views.py
+msgid "Your listing is live on Fonix"
+msgstr "Ваше объявление опубликовано на Fonix"
+
+#: listings\views.py
+#, python-format
+msgid "Your listing is now in TOP until %(date)s."
+msgstr "Объявление в ТОПе до %(date)s."
+
+#: templates\emails\listing_rejected.html
+msgid "Your listing needs a few changes"
+msgstr "Объявление нужно немного доработать"
+
+#: studio\views.py
+msgid "Your listing needs changes"
+msgstr "Объявление требует доработки"
+
+#: listings\views.py
+msgid ""
+"Your listing was submitted for review. We usually moderate within a few "
+"hours."
+msgstr ""
+"Объявление отправлено на проверку. Обычно модерация занимает несколько "
+"часов."
+
+#: templates\emails\store_rejected.html
+msgid "Your official store application"
+msgstr "Ваша заявка на официальный магазин"
+
+#: studio\views.py
+msgid "Your official store application was not approved"
+msgstr "Заявка на официальный магазин не одобрена"
+
+#: templates\accounts\official_apply.html
+msgid "Your previous application was not approved"
+msgstr "Предыдущая заявка не одобрена"
+
+#: templates\emails\store_approved.html
+msgid "Your store has been verified"
+msgstr "Ваш магазин подтверждён"
+
+#: studio\views.py
+msgid "Your store is now an Official Store on Fonix"
+msgstr "Ваш магазин подтверждён как официальный на Fonix"
+
+#: templates\listings\form.html
+msgid "account settings"
+msgstr "настройках аккаунта"
+
+#: templates\core\home.html
+msgid "active listings"
+msgstr "активных объявлений"
+
+#: templates\core\home.html
+msgid "ads"
+msgstr "объявл."
+
+#: templates\core\home.html
+msgid "brands in catalog"
+msgstr "брендов в каталоге"
+
+#: accounts\forms.py templates\accounts\register.html
+msgid "e.g. Aziz Karimov"
+msgstr "например, Азиз Каримов"
+
+#: listings\forms.py templates\listings\form.html
+msgid "e.g. Galaxy M55"
+msgstr "например, Galaxy M55"
+
+#: studio\forms.py
+msgid "e.g. Payme transfer #48213"
+msgstr "например, перевод Payme #48213"
+
+#: templates\studio\listing_review.html
+msgid ""
+"e.g. Please mention battery health and upload clearer photos of the back "
+"side."
+msgstr ""
+"например: Укажите состояние батареи и загрузите более чёткие фото задней "
+"панели."
+
+#: templates\studio\verification_detail.html
+msgid "e.g. The certificate is unreadable, please upload a clear scan."
+msgstr "например: Свидетельство нечитаемо, загрузите чёткий скан."
+
+#: accounts\forms.py
+msgid "e.g. “Mobile Line Trade” MChJ"
+msgstr "например, ООО «Mobile Line Trade»"
+
+#: templates\listings\list.html
+msgid "from"
+msgstr "от"
+
+#: templates\listings\list.html
+#, python-format
+msgid "from %(p)s"
+msgstr "от %(p)s"
+
+#: templates\studio\catalog.html
+msgid "homepage"
+msgstr "на главной"
+
+#: templates\studio\catalog.html
+msgid "inactive"
+msgstr "неактивен"
+
+#: templates\studio\user_detail.html
+msgid "joined"
+msgstr "регистрация"
+
+#: core\templatetags\fonix.py
+msgid "just now"
+msgstr "только что"
+
+#: templates\core\home.html templates\core\stores.html
+msgid "listings"
+msgstr "объявлений"
+
+#: templates\listings\list.html
+msgid "matched:"
+msgstr "найдено по:"
+
+#: templates\listings\list.html
+msgid "mln"
+msgstr "млн"
+
+#: templates\studio\listing_review.html
+msgid "negotiable"
+msgstr "торг"
+
+#: templates\core\home.html
+msgid "official stores"
+msgstr "официальных магазинов"
+
+#: templates\accounts\seller.html templates\listings\detail.html
+#, python-format
+msgid "on Fonix since %(date)s"
+msgstr "на Fonix с %(date)s"
+
+#: templates\listings\form.html templates\partials\field.html
+msgid "optional"
+msgstr "необязательно"
+
+#: templates\listings\detail.html
+msgid "photo"
+msgstr "фото"
+
+#: templates\studio\verifications.html
+msgid "reviewed by"
+msgstr "проверил"
+
+#: templates\core\home.html
+msgid "safely and easily."
+msgstr "надёжно и удобно."
+
+#: templates\studio\listings.html
+msgid "selected"
+msgstr "выбрано"
+
+#: templates\listings\detail.html
+msgid "show phone"
+msgstr "показать номер"
+
+#: templates\listings\list.html
+msgid "to"
+msgstr "до"
+
+#: templates\listings\list.html
+#, python-format
+msgid "up to %(p)s"
+msgstr "до %(p)s"
+
+#: templates\accounts\official_apply.html
+msgid "up to 10 MB"
+msgstr "до 10 МБ"
+
+#: templates\accounts\store_profile.html
+#, python-format
+msgid "verified on %(date)s"
+msgstr "подтверждён %(date)s"
+
+#: core\templatetags\fonix.py
+msgid "yesterday"
+msgstr "вчера"
+
+#: templates\emails\listing_approved.html
+#, python-format
+msgid ""
+"“%(title)s” was approved by our moderators and is now visible to buyers."
+msgstr "«%(title)s» одобрено модераторами и теперь видно покупателям."

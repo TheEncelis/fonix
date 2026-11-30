@@ -1,0 +1,14 @@
+{# Generic form field: {% include "partials/field.html" with field=form.x %} #}
+<div class="{{ wrap|default:'' }}{% if field.errors %} has-error{% endif %}">
+  {% if field.field.widget.input_type == "checkbox" %}
+    <label class="flex cursor-pointer items-start gap-3">
+      {{ field }}
+      <span class="text-sm font-semibold text-slate-700">{{ field.label }}{% if field.help_text %}<span class="mt-0.5 block text-[13px] font-medium text-slate-500">{{ field.help_text }}</span>{% endif %}</span>
+    </label>
+  {% else %}
+    <label class="label" for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="label-hint">· {% trans "optional" %}</span>{% endif %}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+  {% endif %}
+  {% for e in field.errors %}<p class="field-error">{% icon "alert" "h-3.5 w-3.5" %}{{ e }}</p>{% endfor %}
+</div>

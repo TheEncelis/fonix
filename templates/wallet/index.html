@@ -1,0 +1,84 @@
+{% extends "accounts/_account_base.html" %}
+{% block title %}{% trans "Wallet" %}{% endblock %}
+{% block account_content %}
+<div x-data="{ topup: {% if request.GET.topup %}true{% else %}false{% endif %} }">
+  <h1 class="text-2xl font-extrabold sm:text-3xl">{% trans "Wallet" %}</h1>
+  <p class="mt-1 text-slate-500">{% trans "Use your balance to promote listings to TOP." %}</p>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+    <div class="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
+      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/40 blur-3xl"></div>
+      <p class="relative text-sm font-semibold text-slate-300">{% trans "Current balance" %}</p>
+      <p class="relative mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{{ user.balance|uzs }}</p>
+      <div class="relative mt-6 flex flex-wrap gap-2">
+        <button type="button" @click="topup=true" class="btn btn-primary">{% icon "plus" "h-4 w-4" "2.4" %} {% trans "Top up balance" %}</button>
+        <a href="{% url 'accounts:dashboard' %}?status=approved" class="btn bg-white/10 text-white hover:bg-white/20">{% icon "rocket" "h-4 w-4" %} {% trans "Promote a listing" %}</a>
+      </div>
+      <p class="relative mt-5 text-xs text-slate-400">{% trans "Account ID" %}: <b class="text-slate-200">#{{ user.pk }}</b> · @{{ user.username }}</p>
+    </div>
+    <div class="card card-pad">
+      <h2 class="font-extrabold">{% trans "TOP promotion prices" %}</h2>
+      <ul class="mt-4 space-y-2">
+        {% for t in tiers %}
+          <li class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm">
+            <span class="flex items-center gap-2 font-semibold">{% icon "zap" "h-4 w-4 text-brand-500" "2" True %}{% blocktrans with d=t.days %}{{ d }} days{% endblocktrans %}{% if t.popular %} <span class="badge badge-top">{% trans "Popular" %}</span>{% endif %}</span>
+            <span class="font-extrabold">{{ t.price|uzs }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="mt-3 text-xs text-slate-500">{% trans "TOP listings are shown in the featured block on the homepage and above regular results in search and filters." %}</p>
+      <p class="mt-2 flex items-start gap-1.5 text-xs font-semibold text-brand-700">{% icon "arrow-up" "mt-px h-3.5 w-3.5 shrink-0" "2.2" %}{% trans "Active TOP lets you bump the listing to the first position once every 12 hours for free." %}</p>
+    </div>
+  </div>
+
+  <section class="card mt-6 overflow-hidden">
+    <h2 class="border-b border-slate-100 px-5 py-4 font-extrabold">{% trans "Transaction history" %}</h2>
+    {% if page.object_list %}
+      <ul class="divide-y divide-slate-100">
+        {% for t in page.object_list %}
+          <li class="flex items-center gap-4 px-5 py-3.5">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl {% if t.amount > 0 %}bg-emerald-50 text-emerald-600{% else %}bg-brand-50 text-brand-600{% endif %}">
+              {% if t.kind == "promotion" %}{% icon "rocket" "h-5 w-5" %}{% elif t.amount > 0 %}{% icon "plus" "h-5 w-5" %}{% else %}{% icon "minus" "h-5 w-5" %}{% endif %}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-bold">{{ t.get_kind_display }}{% if t.description %} · <span class="font-medium text-slate-500">{{ t.description }}</span>{% endif %}</p>
+              <p class="text-xs text-slate-400">{{ t.created_at|date:"d.m.Y H:i" }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-extrabold {% if t.amount > 0 %}text-emerald-600{% endif %}">{{ t.amount|signed_uzs }}</p>
+              <p class="text-xs text-slate-400">{{ t.balance_after|uzs }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="px-5 py-10 text-center text-sm text-slate-500">{% trans "No transactions yet." %}</p>
+    {% endif %}
+  </section>
+  {% include "partials/pagination.html" %}
+
+  {# Top-up instructions modal #}
+  <div x-show="topup" x-cloak class="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/50 p-4 sm:items-center" @keydown.escape.window="topup=false">
+    <div @click.outside="topup=false" x-show="topup" x-transition class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-7" x-trap="topup" role="dialog" aria-modal="true">
+      <div class="flex items-start justify-between">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-[#229ED9]/10 text-[#229ED9]">{% icon "send" "h-6 w-6" %}</span>
+        <button type="button" @click="topup=false" class="btn btn-ghost btn-icon -mr-2 -mt-2" aria-label="{% trans 'Close' %}">{% icon "x" "h-5 w-5" %}</button>
+      </div>
+      <h2 class="mt-4 text-xl font-extrabold">{% trans "How to top up your balance" %}</h2>
+      <p class="mt-1 text-sm text-slate-600">{% trans "Online payments (Payme, Click, Uzum) are coming soon. For now our team credits balances manually:" %}</p>
+      <ol class="mt-5 space-y-3 text-sm">
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">1</span><span>{% blocktrans with tg=telegram %}Message <b>@{{ tg }}</b> on Telegram.{% endblocktrans %}</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">2</span>
+          <span class="flex-1">{% trans "Send your account details and the amount:" %}
+            <span class="mt-2 flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 font-mono text-[13px]">
+              <span>@{{ user.username }} · ID #{{ user.pk }}</span>
+              <button type="button" @click="Fonix.copyText('@{{ user.username }} (ID #{{ user.pk }})').then(() => $store.toast.show('{% trans "Copied" as tcp %}{{ tcp|escapejs }}'))" class="btn btn-outline btn-xs">{% icon "copy" "h-3.5 w-3.5" %}{% trans "Copy" %}</button>
+            </span></span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">3</span><span>{% trans "Pay using the details the operator sends you. The balance appears here right after confirmation." %}</span></li>
+      </ol>
+      <a href="https://t.me/{{ telegram }}" target="_blank" rel="noopener" class="btn btn-lg mt-6 w-full bg-[#229ED9] text-white hover:bg-[#1c8cc2]">{% icon "send" "h-5 w-5" "2" %} {% blocktrans with tg=telegram %}Open @{{ tg }} in Telegram{% endblocktrans %}</a>
+      <p class="mt-3 text-center text-xs text-slate-400">{% trans "Fonix staff will never ask for your password or card PIN." %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

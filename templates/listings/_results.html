@@ -1,0 +1,16 @@
+{% if page.object_list %}
+  <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+    {% for listing in page.object_list %}{% include "partials/listing_card.html" %}{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+{% else %}
+  <div class="card flex flex-col items-center px-6 py-16 text-center">
+    <span class="grid h-16 w-16 place-items-center rounded-2xl bg-slate-100 text-slate-400">{% icon "search" "h-7 w-7" %}</span>
+    <h2 class="mt-5 text-lg font-extrabold">{% trans "Nothing found" %}</h2>
+    <p class="mt-1 max-w-sm text-sm text-slate-500">{% trans "Try removing some filters or searching with a different spelling. Our AI assistant can also help you find a phone." %}</p>
+    <div class="mt-5 flex flex-wrap justify-center gap-2">
+      <a href="{% url 'listings:list' %}" class="btn btn-outline">{% trans "Reset filters" %}</a>
+      <button type="button" @click="$dispatch('open-assistant')" class="btn btn-dark">{% icon "sparkles" "h-4 w-4" %} {% trans "Ask Fonix AI" %}</button>
+    </div>
+  </div>
+{% endif %}

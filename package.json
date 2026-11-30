@@ -1,0 +1,22 @@
+{
+  "name": "fonix-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frontend build tooling for Fonix (Tailwind CSS + vendored JS libraries)",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./static/css/app.css --watch",
+    "build": "npm run vendor && npm run build:css"
+  },
+  "devDependencies": {
+    "@alpinejs/collapse": "^3.17.5",
+    "@alpinejs/focus": "^3.17.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "alpinejs": "^3.17.5",
+    "leaflet": "^1.9.4",
+    "simple-icons": "^13.21.0",
+    "svg-path-bbox": "^2.1.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

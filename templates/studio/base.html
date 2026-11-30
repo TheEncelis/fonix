@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{% block studio_title %}{% trans "Admin Studio" %}{% endblock %} · Studio{% endblock %}
+{% block body_class %}bg-slate-100{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block mobile_nav %}{% endblock %}
+{% block assistant %}{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+{% with p=request.resolver_match.url_name %}
+<div class="min-h-screen lg:grid lg:grid-cols-[256px_1fr]" x-data="{ nav: false }">
+  <aside class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-ink text-slate-300 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" :class="nav && '!translate-x-0'">
+    <div class="flex h-16 items-center gap-2 px-5">
+      {% include "partials/logo.html" with uid="s" text_class="text-white" size="h-8 w-8" %}
+      <span class="rounded-md bg-brand-500/20 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">Studio</span>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold">
+      <a href="{% url 'studio:dashboard' %}" class="flex items-center gap-3 rounded-xl px-3 h-10 {% if p == 'dashboard' %}bg-white/10 text-white{% else %}hover:bg-white/5 hover:text-white{% endif %}">{% icon "dashboard" "h-4 w-4" %}{% trans "Overview" %}</a>
+      <p class="px-3 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">{% trans "Operations" %}</p>
+      <a href="{% url 'studio:listings' %}" class="flex items-center gap-3 rounded-xl px-3 h-10 {% if p == 'listings' or p == 'listing_review' %}bg-white/10 text-white{% else %}hover:bg-white/5 hover:text-white{% endif %}">{% icon "list" "h-4 w-4" %}{% trans "Moderation queue" %}{% if studio_pending %}<span class="ml-auto rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-ink">{{ studio_pending }}</span>{% endif %}</a>
+      <a href="{% url 'studio:verifications' %}" class="flex items-center gap-3 rounded-xl px-3 h-10 {% if 'verification' in p %}bg-white/10 text-white{% else %}hover:bg-white/5 hover:text-white{% endif %}">{% icon "badge-check" "h-4 w-4" %}{% trans "Store verification" %}{% if studio_verif %}<span class="ml-auto rounded-full bg-sky-400 px-1.5 text-[11px] font-bold text-ink">{{ studio_verif }}</span>{% endif %}</a>
+      <a href="{% url 'studio:users' %}" class="flex items-center gap-3 rounded-xl px-3 h-10 {% if p == 'users' or p == 'user_detail' %}bg-white/10 text-white{% else %}hover:bg-white/5 hover:text-white{% endif %}">{% icon "users" "h-4 w-4" %}{% trans "Users & wallets" %}</a>
+      <a href="{% url 'studio:catalog' %}" class="flex items-center gap-3 rounded-xl px-3 h-10 {% if p == 'catalog' or p == 'brand_detail' or p == 'model_edit' %}bg-white/10 text-white{% else %}hover:bg-white/5 hover:text-white{% endif %}">{% icon "book" "h-4 w-4" %}{% trans "Phone catalog" %}</a>
+    </nav>
+    <div class="border-t border-white/10 p-3 text-sm">
+      <a href="{% url 'core:home' %}" target="_blank" class="flex items-center gap-3 rounded-xl px-3 h-10 hover:bg-white/5 hover:text-white">{% icon "external" "h-4 w-4" %}{% trans "Open website" %}</a>
+      <div class="mt-2 flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5">
+        <span class="grid h-8 w-8 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white">{{ user.initials }}</span>
+        <div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-white">{{ user.username }}</p><p class="text-[11px] text-slate-400">{% if user.is_superuser %}Superuser{% else %}Staff{% endif %}</p></div>
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="rounded-lg p-1.5 hover:bg-white/10" aria-label="{% trans 'Sign out' %}">{% icon "log-out" "h-4 w-4" %}</button></form>
+      </div>
+    </div>
+  </aside>
+  <div x-show="nav" x-cloak @click="nav=false" class="fixed inset-0 z-40 bg-black/40 lg:hidden"></div>
+
+  <div class="min-w-0">
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+      <button type="button" @click="nav=true" class="btn btn-ghost btn-icon lg:hidden" aria-label="Menu">{% icon "menu" "h-5 w-5" %}</button>
+      <h1 class="truncate text-lg font-extrabold">{% block page_title %}{% endblock %}</h1>
+      <div class="ml-auto flex items-center gap-2">{% block header_actions %}{% endblock %}
+        {% get_current_language as LANG %}
+        <div class="flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold uppercase">
+          {% for code, name in LANGUAGES %}<a href="{% translated_url code %}" class="rounded-md px-2 py-1 {% if code == LANG %}bg-white shadow-card{% else %}text-slate-500{% endif %}">{{ code }}</a>{% endfor %}
+        </div>
+      </div>
+    </header>
+    <div class="p-4 sm:p-6 lg:p-8">{% block studio_content %}{% endblock %}</div>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

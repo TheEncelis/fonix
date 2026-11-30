@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }} — {{ listing.price|uzs }}{% endblock %}
+{% block meta_description %}{{ listing.title }}, {% if listing.condition == "new" %}{% trans "New" %}{% else %}{% trans "Used" %}{% endif %}, {{ listing.price|uzs }}. {{ listing.region.name }}, {{ listing.district.name }}.{% endblock %}
+{% block extra_head %}
+  <meta property="og:title" content="{{ listing.title }} — {{ listing.price|uzs }}">
+  {% if images %}<meta property="og:image" content="{{ SITE_URL }}{{ images.0.image.url }}">{% endif %}
+{% endblock %}
+{% block main_class %}pb-40 md:pb-0{% endblock %}
+{% block content %}
+{% with seller=listing.seller %}
+<div class="container-page py-6 lg:py-8">
+  <nav class="flex flex-wrap items-center gap-1 text-xs font-semibold text-slate-400">
+    <a href="{% url 'core:home' %}" class="hover:text-ink">{% trans "Home" %}</a> /
+    <a href="{% url 'listings:list' %}" class="hover:text-ink">{% trans "Phones" %}</a> /
+    <a href="{% url 'listings:list' %}?brand={{ listing.brand.slug }}" class="hover:text-ink">{{ listing.brand.name }}</a>
+    {% if listing.phone_model %} / <a href="{% url 'listings:list' %}?model={{ listing.phone_model_id }}" class="hover:text-ink">{{ listing.phone_model.name }}</a>{% endif %}
+  </nav>
+
+  {% if not listing.is_public %}
+    <div class="mt-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+      {% icon "eye" "mt-0.5 h-5 w-5 shrink-0" %}
+      <div>
+        <p class="font-bold">{% trans "Only you can see this page." %} {% include "partials/status_badge.html" with status=listing.status %}</p>
+        {% if listing.status == "pending" %}<p class="mt-0.5">{% trans "The listing is waiting for moderation and is not visible to buyers yet." %}</p>{% endif %}
+        {% if listing.status == "rejected" %}<p class="mt-0.5"><b>{% trans "Moderator:" %}</b> {{ listing.rejection_reason }}</p>{% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mt-4 grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
+    {# LEFT: gallery + details #}
+    <div class="min-w-0 space-y-6">
+      <div class="card overflow-hidden p-0" x-data="gallery({{ images|length|default:1 }})" @keydown.window.escape="lightbox=false">
+        <div class="relative bg-slate-100">
+          <div x-ref="track" @scroll.debounce.60ms="onScroll()" class="scrollbar-none flex aspect-[4/3.4] snap-x snap-mandatory overflow-x-auto sm:aspect-[16/11]">
+            {% for img in images %}
+              <button type="button" @click="lightbox=true" class="relative h-full w-full shrink-0 snap-center">
+                <img src="{{ img.image.url }}" alt="{{ listing.title }} — {% trans 'photo' %} {{ forloop.counter }}" class="h-full w-full object-contain" {% if not forloop.first %}loading="lazy"{% endif %}>
+              </button>
+            {% empty %}
+              <div class="grid h-full w-full place-items-center text-slate-300">{% icon "image" "h-14 w-14" %}</div>
+            {% endfor %}
+          </div>
+          {% if images|length > 1 %}
+            <button type="button" @click="prev()" class="absolute left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-card hover:bg-white sm:grid" aria-label="{% trans 'Previous photo' %}">{% icon "chevron-left" "h-5 w-5" %}</button>
+            <button type="button" @click="next()" class="absolute right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-card hover:bg-white sm:grid" aria-label="{% trans 'Next photo' %}">{% icon "chevron-right" "h-5 w-5" %}</button>
+            <span class="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-white" x-text="(index+1) + ' / ' + count"></span>
+          {% endif %}
+          <div class="absolute left-3 top-3 flex gap-1.5">
+            {% if listing.is_promoted %}<span class="badge badge-top">{% icon "zap" "h-3 w-3" "2" True %} TOP</span>{% endif %}
+          </div>
+        </div>
+        {% if images|length > 1 %}
+          <div class="scrollbar-none flex gap-2 overflow-x-auto p-3">
+            {% for img in images %}
+              <button type="button" @click="go({{ forloop.counter0 }})" class="h-16 w-16 shrink-0 overflow-hidden rounded-xl ring-2 transition" :class="index === {{ forloop.counter0 }} ? 'ring-brand-500' : 'ring-transparent opacity-70 hover:opacity-100'">
+                <img src="{{ img.thumbnail.url }}" alt="" class="h-full w-full object-cover" loading="lazy">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {# Lightbox #}
+        <div x-show="lightbox" x-cloak x-transition.opacity class="fixed inset-0 z-[70] flex items-center justify-center bg-black/95" @click.self="lightbox=false">
+          {% for img in images %}<img x-show="index === {{ forloop.counter0 }}" src="{{ img.image.url }}" alt="" class="max-h-[90vh] max-w-[94vw] object-contain">{% endfor %}
+          <button type="button" @click="lightbox=false" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="{% trans 'Close' %}">{% icon "x" "h-6 w-6" %}</button>
+          {% if images|length > 1 %}
+            <button type="button" @click="prev()" class="absolute left-4 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">{% icon "chevron-left" "h-6 w-6" %}</button>
+            <button type="button" @click="next()" class="absolute right-4 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">{% icon "chevron-right" "h-6 w-6" %}</button>
+          {% endif %}
+        </div>
+      </div>
+
+      {# Mobile title/price block #}
+      <div class="lg:hidden">{% include "listings/_price_block.html" %}</div>
+
+      <section class="card card-pad">
+        <h2 class="text-lg font-extrabold">{% trans "Specifications" %}</h2>
+        <dl class="mt-4 grid gap-x-8 sm:grid-cols-2">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "smartphone" "h-4 w-4" %}{% trans "Brand" %}</dt><dd class="text-sm font-bold">{{ listing.brand.name }}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "tag" "h-4 w-4" %}{% trans "Model" %}</dt><dd class="text-right text-sm font-bold">{{ listing.model_name }}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "shield-check" "h-4 w-4" %}{% trans "Condition" %}</dt><dd>{% if listing.condition == "new" %}<span class="badge badge-new">{% trans "New" %}</span>{% else %}<span class="badge badge-used">{% trans "Used" %}</span>{% endif %}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "cpu" "h-4 w-4" %}{% trans "Memory (RAM/Storage)" %}</dt><dd class="text-sm font-bold">{{ listing.memory_label }}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "palette" "h-4 w-4" %}{% trans "Color" %}</dt><dd class="flex items-center gap-2 text-sm font-bold"><span class="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style="background: {{ listing.color_hex }}"></span>{{ listing.get_color_display }}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "battery" "h-4 w-4" %}{% trans "Battery health" %}</dt>
+            <dd class="text-sm font-bold">{% if listing.battery_health %}<span class="{% if listing.battery_health >= 90 %}text-emerald-600{% elif listing.battery_health >= 80 %}text-amber-600{% else %}text-red-600{% endif %}">{{ listing.battery_health }}%</span>{% else %}<span class="font-medium text-slate-400">{% trans "Not specified" %}</span>{% endif %}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "package" "h-4 w-4" %}{% trans "Box & documents" %}</dt><dd class="text-sm font-bold">{% if listing.has_box %}<span class="text-emerald-600">{% trans "Yes" %}</span>{% else %}<span class="text-slate-500">{% trans "No" %}</span>{% endif %}</dd></div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3"><dt class="flex items-center gap-2 text-sm text-slate-500">{% icon "hash" "h-4 w-4" %}UzIMEI</dt>
+            <dd class="text-sm font-bold">{% if listing.imei_status == "registered" %}<span class="text-emerald-600">{% trans "Registered" %}</span>{% elif listing.imei_status == "not_registered" %}<span class="text-red-600">{% trans "Not registered" %}</span>{% else %}<span class="font-medium text-slate-400">{% trans "Not specified" %}</span>{% endif %}</dd></div>
+        </dl>
+      </section>
+
+      {% if listing.description %}
+        <section class="card card-pad">
+          <h2 class="text-lg font-extrabold">{% trans "Description" %}</h2>
+          <div class="mt-3 text-[15px] leading-7 text-slate-700 [&_p]:my-2">{{ listing.description|linebreaks_safe }}</div>
+        </section>
+      {% endif %}
+
+      <section class="card card-pad">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold">{% trans "Location" %}</h2>
+          <p class="flex items-center gap-1.5 text-sm font-semibold text-slate-600">{% icon "map-pin" "h-4 w-4 text-brand-500" %}{{ listing.region.name }}, {{ listing.district.name }}</p>
+        </div>
+        {% if listing.latitude %}
+          <div class="mt-4 h-72 overflow-hidden rounded-2xl" data-area-map data-lat="{{ listing.latitude|stringformat:'s' }}" data-lng="{{ listing.longitude|stringformat:'s' }}" data-exact="{% if listing.exact_location %}1{% else %}0{% endif %}" data-label="{{ seller.display_name }}"></div>
+          <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">{% icon "info" "h-3.5 w-3.5" %}
+            {% if listing.exact_location %}{% trans "Exact store location provided by a verified official store." %}{% else %}{% trans "Approximate area (~500 m) — the exact address is shared by the seller." %}{% endif %}
+          </p>
+        {% endif %}
+      </section>
+
+      <section class="rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sm text-sky-900">
+        <p class="flex items-center gap-2 font-bold">{% icon "shield-check" "h-5 w-5" %}{% trans "Stay safe when buying" %}</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sky-900/90">
+          <li>{% trans "Meet in a public place and check the phone before paying." %}</li>
+          <li>{% trans "Check the IMEI (*#06#) and UzIMEI registration status." %}</li>
+          <li>{% trans "Never send prepayment to people you don't know." %}</li>
+        </ul>
+        <a href="{% url 'core:page' 'safety' %}" class="mt-2 inline-block font-semibold underline underline-offset-2">{% trans "All safety tips" %}</a>
+      </section>
+    </div>
+
+    {# RIGHT: sticky purchase panel #}
+    <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <div class="hidden lg:block">{% include "listings/_price_block.html" %}</div>
+
+      <div class="card card-pad scroll-mt-24" id="seller-card">
+        <a href="{{ seller.get_absolute_url }}" class="flex items-center gap-3">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style="background: hsl({{ seller.username|avatar_hue }} 60% 45%)">{{ seller.initials }}</span>
+          <div class="min-w-0">
+            <p class="flex items-center gap-1.5 truncate font-bold">{{ seller.display_name }}{% if seller.is_official %}<span class="text-sky-600">{% icon "badge-check" "h-4 w-4 shrink-0" "2" %}</span>{% endif %}</p>
+            <p class="text-xs text-slate-500">{% if seller.is_official %}{% trans "Official store" %}{% else %}{% trans "Private seller" %}{% endif %} · {% blocktrans with date=seller.date_joined|date:"M Y" %}on Fonix since {{ date }}{% endblocktrans %}</p>
+          </div>
+        </a>
+        {% if seller.is_official %}
+          <div class="mt-3 rounded-xl bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800">{% icon "shield-check" "mr-1 inline h-3.5 w-3.5" %}{% trans "Official store — business documents verified by Fonix" %}</div>
+        {% endif %}
+
+        {% if not is_owner %}
+        <div class="mt-4 space-y-2" x-data="contactReveal('{% url 'listings:contact' listing.pk %}')" @reveal-contact.window="reveal()" data-copied="{% trans 'Number copied' %}">
+          <button type="button" x-show="!data" @click="reveal()" :disabled="loading" class="btn btn-primary btn-lg w-full">
+            <span x-show="!loading">{% icon "phone" "h-5 w-5" "2" %}</span>
+            <svg x-show="loading" x-cloak class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            {% trans "Contact" %} <span class="font-medium opacity-80">· {% trans "show phone" %}</span>
+          </button>
+          <template x-if="data">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <a :href="'tel:' + data.phone" class="btn btn-dark btn-lg flex-1 text-base tracking-wide">{% icon "phone" "h-5 w-5" "2" %}<span x-text="data.phone_display"></span></a>
+                <button type="button" @click="copy()" class="btn btn-outline btn-lg btn-icon h-12 w-12" aria-label="{% trans 'Copy' %}">{% icon "copy" "h-5 w-5" %}</button>
+              </div>
+              <template x-if="data.telegram_url">
+                <a :href="data.telegram_url" target="_blank" rel="noopener" class="btn btn-lg w-full bg-[#229ED9] text-white hover:bg-[#1c8cc2]">{% icon "send" "h-5 w-5" "2" %} Telegram <span class="font-medium opacity-80" x-text="'@' + data.telegram"></span></a>
+              </template>
+            </div>
+          </template>
+          <p x-show="error" x-cloak class="field-error">{% trans "Could not load contacts. Please try again." %}</p>
+          <p class="text-center text-xs text-slate-400">{% trans "Tell the seller you found it on Fonix" %}</p>
+        </div>
+        {% else %}
+          <div class="mt-4 grid gap-2">
+            <a href="{% url 'listings:edit' listing.pk %}" class="btn btn-outline w-full">{% icon "edit" "h-4 w-4" %} {% trans "Edit listing" %}</a>
+            {% if listing.status == "approved" and listing.is_promoted %}
+              {% if listing.can_bump %}
+                <form method="post" action="{% url 'listings:bump' listing.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <button class="btn btn-primary w-full">{% icon "arrow-up" "h-4 w-4" "2.2" %} {% trans "Bump up" %}</button></form>
+              {% else %}
+                <p class="rounded-xl bg-slate-50 px-3 py-2.5 text-center text-sm font-semibold text-slate-500">{% icon "clock" "mr-1 inline h-4 w-4" %}{% blocktrans with time=listing.next_bump_at|date:"d.m H:i" %}Next bump: {{ time }}{% endblocktrans %}</p>
+              {% endif %}
+            {% endif %}
+            {% if listing.status == "approved" %}<a href="{% url 'listings:promote' listing.pk %}" class="btn btn-soft w-full">{% icon "rocket" "h-4 w-4" %} {% if listing.is_promoted %}{% trans "Extend TOP" %}{% else %}{% trans "Promote to TOP" %}{% endif %}</a>{% endif %}
+          </div>
+        {% endif %}
+
+        <div class="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4">
+          <button type="button" x-data="favorite('{% url 'listings:favorite' listing.pk %}', {% if is_favorite %}true{% else %}false{% endif %}, {% if user.is_authenticated %}true{% else %}false{% endif %}, '{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}')" @click="toggle()" class="btn btn-outline btn-sm" :class="on && 'border-brand-200 bg-brand-50 text-brand-700'">
+            <span x-show="!on">{% icon "heart" "h-4 w-4" %}</span><span x-show="on" x-cloak>{% icon "heart" "h-4 w-4" "2" True %}</span>
+            <span x-text="on ? '{% trans "Saved" as ts %}{{ ts|escapejs }}' : '{% trans "Save" as tsv %}{{ tsv|escapejs }}'"></span>
+          </button>
+          <button type="button" x-data @click="Fonix.copyText(location.href.split('?')[0]).then(() => $store.toast.show('{% trans "Link copied" as tl %}{{ tl|escapejs }}'))" class="btn btn-outline btn-sm">{% icon "share" "h-4 w-4" %} {% trans "Share" %}</button>
+        </div>
+      </div>
+
+      <button type="button" @click="$dispatch('open-assistant')" class="card flex w-full items-center gap-3 p-4 text-left transition hover:border-brand-200 hover:shadow-lift">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-400 to-brand-600 text-white">{% icon "sparkles" "h-5 w-5" "2" %}</span>
+        <span class="flex-1"><span class="block text-sm font-bold">{% trans "Is the price reasonable?" %}</span><span class="block text-xs text-slate-500">{% trans "Ask Fonix AI about this phone's price and specs" %}</span></span>
+        {% icon "chevron-right" "h-5 w-5 text-slate-300" %}
+      </button>
+
+      <p class="flex items-center justify-center gap-4 text-xs text-slate-400">
+        <span class="flex items-center gap-1">{% icon "eye" "h-3.5 w-3.5" %}{{ listing.views_count }}</span>
+        <span>ID {{ listing.pk }}</span>
+        <span>{{ listing.published_at|default:listing.created_at|date:"d.m.Y" }}</span>
+      </p>
+    </aside>
+  </div>
+
+  {% if similar %}
+    <section class="mt-14">
+      <h2 class="text-xl font-extrabold">{% blocktrans with brand=listing.brand.name %}More {{ brand }} phones{% endblocktrans %}</h2>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        {% for listing in similar %}{% include "partials/listing_card.html" %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% if not is_owner and listing.is_public %}
+  {# Mobile sticky contact bar #}
+  <div class="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 border-t border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur md:hidden">
+    <div class="flex items-center gap-3">
+      <div class="min-w-0 flex-1"><p class="truncate text-[15px] font-extrabold">{{ listing.price|uzs }}</p><p class="truncate text-xs text-slate-500">{{ seller.display_name }}</p></div>
+      <button type="button" @click="$dispatch('reveal-contact'); document.getElementById('seller-card').scrollIntoView({behavior: 'smooth'})" class="btn btn-primary">{% icon "phone" "h-4 w-4" "2" %}{% trans "Contact" %}</button>
+    </div>
+  </div>
+{% endif %}
+{% endwith %}
+{% endblock %}
+
+{% block assistant %}{% with ai_listing_id=listing.pk %}{% include "partials/assistant.html" %}{% endwith %}{% endblock %}

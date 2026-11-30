@@ -1,0 +1,107 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}#{{ listing.pk }} {{ listing.title }}{% endblock %}
+{% block page_title %}<span class="text-slate-400">#{{ listing.pk }}</span> {{ listing.title }}{% endblock %}
+{% block header_actions %}<a href="{% url 'studio:listings' %}" class="btn btn-ghost btn-sm hidden sm:inline-flex">{% icon "arrow-left" "h-4 w-4" %}{% trans "Queue" %}</a>{% endblock %}
+{% block studio_content %}
+{% with seller=listing.seller %}
+<div class="grid gap-6 xl:grid-cols-[1fr_380px]">
+  <div class="min-w-0 space-y-6">
+    <section class="card card-pad">
+      <div class="flex flex-wrap items-center gap-2">
+        {% include "partials/status_badge.html" with status=listing.status %}
+        {% if listing.condition == "new" %}<span class="badge badge-new">{% trans "New" %}</span>{% else %}<span class="badge badge-used">{% trans "Used" %}</span>{% endif %}
+        {% if listing.is_promoted %}<span class="badge badge-top">TOP{% if listing.top_until %} → {{ listing.top_until|date:"d.m H:i" }}{% endif %}{% if listing.is_top_manual %} · manual{% endif %}</span>{% endif %}
+        <span class="ml-auto text-xs text-slate-500">{% trans "Submitted" %} {{ listing.submitted_at|date:"d.m.Y H:i" }}</span>
+      </div>
+      <h2 class="mt-3 text-2xl font-extrabold">{{ listing.title }}</h2>
+      <p class="mt-1 text-2xl font-extrabold text-brand-600">{{ listing.price|uzs }}{% if listing.is_negotiable %} <span class="text-sm font-semibold text-emerald-600">· {% trans "negotiable" %}</span>{% endif %}</p>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {% for img in images %}
+          <a href="{{ img.image.url }}" target="_blank" class="group relative aspect-square overflow-hidden rounded-xl bg-slate-100">
+            <img src="{{ img.thumbnail.url }}" alt="" class="h-full w-full object-cover">
+            <span class="absolute bottom-1 right-1 rounded bg-black/60 px-1.5 text-[10px] font-semibold text-white">{{ img.width }}×{{ img.height }}</span>
+          </a>
+        {% empty %}<p class="text-sm text-red-600">{% trans "No photos" %}</p>{% endfor %}
+      </div>
+    </section>
+    <section class="card card-pad">
+      <h3 class="font-extrabold">{% trans "Specifications" %}</h3>
+      <dl class="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Brand" %}</dt><dd class="font-bold">{{ listing.brand.name }}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Model" %}</dt><dd class="font-bold">{{ listing.model_name }}{% if not listing.phone_model_id %} <span class="badge badge-neutral">{% trans "Other" %}</span>{% endif %}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Memory" %}</dt><dd class="font-bold">{{ listing.memory_label }}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Color" %}</dt><dd class="font-bold">{{ listing.get_color_display }}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Battery health" %}</dt><dd class="font-bold">{{ listing.battery_health|default:"—" }}{% if listing.battery_health %}%{% endif %}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Box & documents" %}</dt><dd class="font-bold">{% if listing.has_box %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">UzIMEI</dt><dd class="font-bold">{{ listing.get_imei_status_display }}</dd></div>
+        <div class="flex justify-between border-b border-slate-100 py-2"><dt class="text-slate-500">{% trans "Location" %}</dt><dd class="text-right font-bold">{{ listing.region.name }}, {{ listing.district.name }}</dd></div>
+      </dl>
+      {% if listing.description %}<h3 class="mt-5 font-extrabold">{% trans "Description" %}</h3><div class="mt-2 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700">{{ listing.description|linebreaks_safe }}</div>{% endif %}
+      {% if listing.rejection_reason %}<div class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"><p class="font-bold">{% trans "Previous rejection reason" %}</p><p class="mt-1">{{ listing.rejection_reason }}</p>{% if listing.moderated_by %}<p class="mt-1 text-xs text-red-700/70">— @{{ listing.moderated_by.username }}, {{ listing.moderated_at|date:"d.m.Y H:i" }}</p>{% endif %}</div>{% endif %}
+    </section>
+  </div>
+
+  <aside class="space-y-4 xl:sticky xl:top-24 xl:self-start">
+    <section class="card card-pad space-y-3" x-data="{ reject: false }">
+      <h3 class="font-extrabold">{% trans "Moderation" %}</h3>
+      {% if listing.status != "approved" %}
+        <form method="post" action="{% url 'studio:listing_action' listing.pk %}" class="grid gap-2">{% csrf_token %}<input type="hidden" name="action" value="approve">
+          <button class="btn btn-success w-full">{% icon "check" "h-4 w-4" "2.6" %}{% trans "Approve" %}</button>
+          {% if listing.status == "pending" %}<button name="go_next" value="1" class="btn btn-outline btn-sm w-full">{% trans "Approve & open next" %} {% icon "arrow-right" "h-4 w-4" %}</button>{% endif %}
+        </form>
+      {% endif %}
+      <button type="button" @click="reject=!reject" class="btn btn-danger-soft w-full" x-show="!reject">{% icon "x" "h-4 w-4" "2.4" %}{% trans "Reject with feedback" %}</button>
+      <form method="post" action="{% url 'studio:listing_action' listing.pk %}" x-show="reject" x-cloak x-collapse class="space-y-2" x-data="{ reason: '' }">{% csrf_token %}<input type="hidden" name="action" value="reject">
+        <label class="label" for="reason">{% trans "Reason shown to the seller" %}</label>
+        <textarea id="reason" name="reason" x-model="reason" rows="4" class="input textarea text-sm" minlength="10" required placeholder="{% trans 'e.g. Please mention battery health and upload clearer photos of the back side.' %}"></textarea>
+        <div class="flex flex-wrap gap-1.5">
+          {% trans "Please upload clearer, real photos of the device (front, back and sides)." as r1 %}
+          {% trans "Please mention the battery health percentage." as r2 %}
+          {% trans "The price looks unrealistic. Please check it." as r3 %}
+          {% trans "Contacts or links are not allowed in the description." as r4 %}
+          <button type="button" @click="reason = (reason ? reason + ' ' : '') + '{{ r1|escapejs }}'" class="chip h-7 px-2.5 text-xs">{% trans "Photos" %}</button>
+          <button type="button" @click="reason = (reason ? reason + ' ' : '') + '{{ r2|escapejs }}'" class="chip h-7 px-2.5 text-xs">{% trans "Battery" %}</button>
+          <button type="button" @click="reason = (reason ? reason + ' ' : '') + '{{ r3|escapejs }}'" class="chip h-7 px-2.5 text-xs">{% trans "Price" %}</button>
+          <button type="button" @click="reason = (reason ? reason + ' ' : '') + '{{ r4|escapejs }}'" class="chip h-7 px-2.5 text-xs">{% trans "Contacts" %}</button>
+        </div>
+        <button class="btn btn-danger w-full" :disabled="reason.trim().length < 10">{% trans "Reject listing" %}</button>
+      </form>
+      <div class="divider"></div>
+      <form method="post" action="{% url 'studio:listing_action' listing.pk %}">{% csrf_token %}<input type="hidden" name="action" value="toggle_top">
+        <button class="btn btn-soft w-full">{% icon "zap" "h-4 w-4" %}{% if listing.is_top_manual %}{% trans "Remove manual TOP" %}{% else %}{% trans "Set TOP manually" %}{% endif %}</button></form>
+      {% if listing.top_until %}<form method="post" action="{% url 'studio:listing_action' listing.pk %}">{% csrf_token %}<input type="hidden" name="action" value="clear_paid_top"><button class="btn btn-ghost btn-sm w-full">{% trans "Clear paid TOP period" %}</button></form>{% endif %}
+      <form method="post" action="{% url 'studio:listing_action' listing.pk %}" data-confirm="{% trans 'Delete this listing permanently?' %}">{% csrf_token %}<input type="hidden" name="action" value="delete">
+        <button class="btn btn-ghost btn-sm w-full text-red-600 hover:bg-red-50">{% icon "trash" "h-4 w-4" %}{% trans "Delete listing" %}</button></form>
+      {% if listing.is_public %}<a href="{{ listing.get_absolute_url }}" target="_blank" class="btn btn-ghost btn-sm w-full">{% icon "external" "h-4 w-4" %}{% trans "View on site" %}</a>{% endif %}
+    </section>
+
+    {% if models_for_brand %}
+      <section class="card card-pad">
+        <h3 class="font-extrabold">{% trans "Map to catalog model" %}</h3>
+        <p class="mt-1 text-xs text-slate-500">{% blocktrans with m=listing.custom_model %}Seller typed “{{ m }}”. Link it to a standardized model, or add the model in the catalog first.{% endblocktrans %}</p>
+        <form method="post" action="{% url 'studio:listing_action' listing.pk %}" class="mt-3 flex gap-2">{% csrf_token %}<input type="hidden" name="action" value="map_model">
+          <select name="phone_model" class="input select h-10 text-sm">{% for m in models_for_brand %}<option value="{{ m.pk }}">{{ m.name }}</option>{% endfor %}</select>
+          <button class="btn btn-dark btn-sm h-10">{% trans "Link" %}</button>
+        </form>
+        <a href="{% url 'studio:brand_detail' listing.brand_id %}" class="mt-2 inline-block text-xs font-semibold text-brand-600 hover:underline">{% trans "Add model to catalog" %} →</a>
+      </section>
+    {% endif %}
+
+    <section class="card card-pad">
+      <h3 class="font-extrabold">{% trans "Seller" %}</h3>
+      <a href="{% url 'studio:user_detail' seller.pk %}" class="mt-3 flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full text-xs font-bold text-white" style="background: hsl({{ seller.username|avatar_hue }} 60% 45%)">{{ seller.initials }}</span>
+        <div class="min-w-0"><p class="truncate font-bold">{{ seller.display_name }}{% if seller.is_official %} <span class="text-sky-600">{% icon "badge-check" "inline h-4 w-4" "2" %}</span>{% endif %}</p><p class="text-xs text-slate-500">@{{ seller.username }} · {{ seller.phone_display }}</p></div>
+      </a>
+      <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+        {% if seller.email_verified %}<span class="badge badge-approved">{% trans "Email verified" %}</span>{% else %}<span class="badge badge-pending">{% trans "Email not verified" %}</span>{% endif %}
+        {% if seller.upload_banned %}<span class="badge badge-rejected">{% trans "Upload ban" %}</span>{% endif %}
+        <span class="badge badge-neutral">{% trans "Approved" %}: {{ seller_stats.approved|default:0 }}</span>
+        <span class="badge badge-neutral">{% trans "Rejected" %}: {{ seller_stats.rejected|default:0 }}</span>
+      </div>
+    </section>
+    {% if next_pending %}<a href="{% url 'studio:listing_review' next_pending.pk %}" class="btn btn-outline w-full">{% trans "Next in queue" %} {% icon "arrow-right" "h-4 w-4" %}</a>{% endif %}
+  </aside>
+</div>
+{% endwith %}
+{% endblock %}

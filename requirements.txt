@@ -1,0 +1,7 @@
+Django>=5.2,<7
+Pillow>=10.4
+pillow-heif>=0.18
+python-dotenv>=1.0
+requests>=2.32
+polib>=1.2
+gunicorn>=23.0; sys_platform != "win32"

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Confirm your email" %}{% endblock %}
+{% block content %}
+<div class="container-page max-w-xl py-14">
+  <div class="card card-pad text-center sm:p-10">
+    {% if user.email_verified %}
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">{% icon "circle-check" "h-8 w-8" %}</span>
+      <h1 class="mt-5 text-2xl font-extrabold">{% trans "Your email is confirmed" %}</h1>
+      <p class="mt-2 text-slate-600">{% trans "You're all set to post listings." %}</p>
+      <a href="{% url 'listings:create' %}" class="btn btn-primary btn-lg mt-6">{% icon "plus" "h-5 w-5" "2.4" %} {% trans "Post a listing" %}</a>
+    {% else %}
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-600">{% icon "mail" "h-8 w-8" %}</span>
+      <h1 class="mt-5 text-2xl font-extrabold">{% trans "Check your inbox" %}</h1>
+      <p class="mt-2 text-slate-600">{% blocktrans with email=user.email %}We sent a confirmation link to <b>{{ email }}</b>. Open it to unlock posting listings.{% endblocktrans %}</p>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Didn't get it? Check the spam folder or request a new link." %}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        <form method="post" action="{% url 'accounts:resend_verification' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.GET.next|default:request.path }}">
+          <button class="btn btn-dark">{% icon "refresh" "h-4 w-4" %} {% trans "Resend email" %}</button></form>
+        <a href="{% url 'accounts:settings' %}" class="btn btn-outline">{% trans "Change email" %}</a>
+      </div>
+      <a href="{% url 'listings:list' %}" class="mt-6 inline-block text-sm font-semibold text-slate-500 hover:text-ink">{% trans "Continue browsing" %} →</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

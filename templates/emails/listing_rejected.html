@@ -1,0 +1,7 @@
+{% extends "emails/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px 0;font-size:22px;line-height:30px;color:#0f172a;">{% trans "Your listing needs a few changes" %}</h1>
+<p style="margin:0 0 12px 0;">{% blocktrans with title=listing.title %}Our moderator reviewed “{{ title }}” and asked for changes before it can be published:{% endblocktrans %}</p>
+<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:14px 16px;color:#991b1b;">{{ listing.rejection_reason }}</div>
+{% url 'listings:edit' listing.pk as edit_path %}{% trans "Edit & Resubmit" as label %}{% include "emails/_button.html" with href=SITE_URL|add:edit_path label=label %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% if page.has_other_pages %}
+<nav class="mt-10 flex items-center justify-center gap-1.5" aria-label="{% trans 'Pagination' %}">
+  {% if page.has_previous %}
+    <a class="btn btn-outline btn-icon" href="?{% query_transform page=page.previous_page_number %}" aria-label="{% trans 'Previous page' %}">{% icon "chevron-left" "h-4 w-4" %}</a>
+  {% endif %}
+  {% for n in page.paginator.page_range %}
+    {% if n == page.number %}
+      <span class="btn btn-dark btn-icon" aria-current="page">{{ n }}</span>
+    {% elif n == 1 or n == page.paginator.num_pages or n|add:"-2" <= page.number and n|add:"2" >= page.number %}
+      <a class="btn btn-outline btn-icon" href="?{% query_transform page=n %}">{{ n }}</a>
+    {% elif n == 2 or n == page.paginator.num_pages|add:"-1" %}
+      <span class="px-1 text-slate-400">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if page.has_next %}
+    <a class="btn btn-outline btn-icon" href="?{% query_transform page=page.next_page_number %}" aria-label="{% trans 'Next page' %}">{% icon "chevron-right" "h-4 w-4" %}</a>
+  {% endif %}
+</nav>
+{% endif %}

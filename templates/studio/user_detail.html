@@ -1,0 +1,118 @@
+{% extends "studio/base.html" %}
+{% block studio_title %}@{{ member.username }}{% endblock %}
+{% block page_title %}@{{ member.username }}{% endblock %}
+{% block header_actions %}<a href="{% url 'studio:users' %}" class="btn btn-ghost btn-sm hidden sm:inline-flex">{% icon "arrow-left" "h-4 w-4" %}{% trans "Users" %}</a>{% endblock %}
+{% block studio_content %}
+<div class="grid gap-6 xl:grid-cols-[1fr_400px]">
+  <div class="min-w-0 space-y-6">
+    <section class="card card-pad">
+      <div class="flex flex-wrap items-start gap-4">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl text-xl font-extrabold text-white" style="background: hsl({{ member.username|avatar_hue }} 60% 45%)">{{ member.initials }}</span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-xl font-extrabold">{{ member.full_name|default:member.username }}{% if member.is_official %} <span class="text-sky-600">{% icon "badge-check" "inline h-5 w-5" "2" %}</span>{% endif %}</h2>
+          <p class="text-sm text-slate-500">@{{ member.username }} · ID #{{ member.pk }} · {% trans "joined" %} {{ member.date_joined|date:"d.m.Y" }}</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {% if member.email_verified %}<span class="badge badge-approved">{% trans "Email verified" %}</span>{% else %}<span class="badge badge-pending">{% trans "Email not verified" %}</span>{% endif %}
+            {% if member.is_official %}<span class="badge badge-official">{% trans "Official store" %}</span>{% endif %}
+            {% if member.upload_banned %}<span class="badge badge-rejected">{% trans "Upload ban" %}</span>{% endif %}
+            {% if member.is_suspended %}<span class="badge bg-red-600 text-white">{% trans "Suspended" %}</span>{% endif %}
+            {% if member.is_staff %}<span class="badge bg-ink text-white">staff</span>{% endif %}
+          </div>
+        </div>
+        <a href="{{ member.get_absolute_url }}" target="_blank" class="btn btn-outline btn-sm">{% icon "external" "h-4 w-4" %}{% trans "Public profile" %}</a>
+      </div>
+      <dl class="mt-5 grid gap-3 text-sm sm:grid-cols-3">
+        <div class="rounded-xl bg-slate-50 p-3"><dt class="text-xs text-slate-500">Email</dt><dd class="truncate font-bold">{{ member.email }}</dd></div>
+        <div class="rounded-xl bg-slate-50 p-3"><dt class="text-xs text-slate-500">{% trans "Phone" %}</dt><dd class="font-bold">{{ member.phone_display }}</dd></div>
+        <div class="rounded-xl bg-slate-50 p-3"><dt class="text-xs text-slate-500">Telegram</dt><dd class="font-bold">{% if member.telegram %}@{{ member.telegram }}{% else %}—{% endif %}</dd></div>
+      </dl>
+      {% if member.upload_banned and member.upload_ban_reason %}<p class="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800"><b>{% trans "Upload ban reason" %}:</b> {{ member.upload_ban_reason }}</p>{% endif %}
+      {% if member.is_suspended and member.suspension_reason %}<p class="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-800"><b>{% trans "Suspension reason" %}:</b> {{ member.suspension_reason }}</p>{% endif %}
+    </section>
+
+    <section class="card overflow-hidden">
+      <h3 class="border-b border-slate-100 px-5 py-4 font-extrabold">{% trans "Listings" %}</h3>
+      <ul class="divide-y divide-slate-100">
+        {% for l in member_listings %}
+          <li><a href="{% url 'studio:listing_review' l.pk %}" class="flex items-center gap-3 px-5 py-3 text-sm hover:bg-slate-50">
+            <span class="min-w-0 flex-1 truncate font-semibold">{{ l.title }}</span>
+            <span class="font-extrabold">{{ l.price|short_price }}</span>
+            {% include "partials/status_badge.html" with status=l.status %}
+          </a></li>
+        {% empty %}<li class="px-5 py-8 text-center text-sm text-slate-500">{% trans "No listings." %}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="card overflow-hidden">
+      <h3 class="border-b border-slate-100 px-5 py-4 font-extrabold">{% trans "Wallet transactions" %}</h3>
+      <ul class="divide-y divide-slate-100">
+        {% for t in transactions %}
+          <li class="flex items-center gap-3 px-5 py-3 text-sm">
+            <span class="badge {% if t.amount > 0 %}badge-approved{% else %}badge-neutral{% endif %}">{{ t.get_kind_display }}</span>
+            <span class="min-w-0 flex-1 truncate text-slate-600">{{ t.description }}{% if t.created_by %} <span class="text-xs text-slate-400">· @{{ t.created_by.username }}</span>{% endif %}</span>
+            <span class="font-extrabold {% if t.amount > 0 %}text-emerald-600{% endif %}">{{ t.amount|signed_uzs }}</span>
+            <span class="hidden text-xs text-slate-400 sm:block">{{ t.created_at|date:"d.m.Y H:i" }}</span>
+          </li>
+        {% empty %}<li class="px-5 py-8 text-center text-sm text-slate-500">{% trans "No transactions yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="space-y-4">
+    <section class="card card-pad">
+      <p class="text-sm font-semibold text-slate-500">{% trans "Wallet balance" %}</p>
+      <p class="mt-1 text-3xl font-extrabold">{{ member.balance|uzs }}</p>
+      <form method="post" class="mt-5 space-y-3" novalidate>{% csrf_token %}
+        {% include "partials/field.html" with field=wallet_form.kind %}
+        <div class="{% if wallet_form.amount.errors %}has-error{% endif %}">
+          <label class="label" for="{{ wallet_form.amount.id_for_label }}">{{ wallet_form.amount.label }}</label>
+          {{ wallet_form.amount }}
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="document.getElementById('{{ wallet_form.amount.id_for_label }}').value=50000" class="chip h-7 px-2.5 text-xs">+50 000</button>
+            <button type="button" onclick="document.getElementById('{{ wallet_form.amount.id_for_label }}').value=100000" class="chip h-7 px-2.5 text-xs">+100 000</button>
+            <button type="button" onclick="document.getElementById('{{ wallet_form.amount.id_for_label }}').value=200000" class="chip h-7 px-2.5 text-xs">+200 000</button>
+            <button type="button" onclick="document.getElementById('{{ wallet_form.amount.id_for_label }}').value=500000" class="chip h-7 px-2.5 text-xs">+500 000</button>
+          </div>
+          <p class="help">{{ wallet_form.amount.help_text }}</p>
+          {% for e in wallet_form.amount.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+        {% include "partials/field.html" with field=wallet_form.description %}
+        <button class="btn btn-dark w-full">{% icon "wallet" "h-4 w-4" %}{% trans "Apply to balance" %}</button>
+      </form>
+    </section>
+
+    <section class="card card-pad space-y-3">
+      <h3 class="font-extrabold">{% trans "Account controls" %}</h3>
+      {% if member.upload_banned %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}">{% csrf_token %}<input type="hidden" name="action" value="unban"><button class="btn btn-success w-full">{% trans "Lift upload ban" %}</button></form>
+      {% else %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}" class="space-y-2" x-data="{o:false}">{% csrf_token %}<input type="hidden" name="action" value="ban">
+          <button type="button" @click="o=!o" x-show="!o" class="btn btn-danger-soft w-full">{% icon "ban" "h-4 w-4" %}{% trans "Ban uploads" %}</button>
+          <div x-show="o" x-cloak class="space-y-2"><input name="reason" class="input text-sm" placeholder="{% trans 'Reason (shown to the user)' %}"><button class="btn btn-danger w-full">{% trans "Confirm upload ban" %}</button></div>
+        </form>
+      {% endif %}
+      {% if member.is_suspended %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}">{% csrf_token %}<input type="hidden" name="action" value="unsuspend"><button class="btn btn-success w-full">{% trans "Restore account" %}</button></form>
+      {% else %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}" class="space-y-2" x-data="{o:false}">{% csrf_token %}<input type="hidden" name="action" value="suspend">
+          <button type="button" @click="o=!o" x-show="!o" class="btn btn-outline w-full text-red-600">{% icon "lock" "h-4 w-4" %}{% trans "Suspend account" %}</button>
+          <div x-show="o" x-cloak class="space-y-2"><input name="reason" class="input text-sm" placeholder="{% trans 'Reason (shown to the user)' %}"><button class="btn btn-danger w-full">{% trans "Confirm suspension" %}</button></div>
+        </form>
+      {% endif %}
+      {% if not member.email_verified %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}">{% csrf_token %}<input type="hidden" name="action" value="verify_email"><button class="btn btn-ghost btn-sm w-full">{% trans "Mark email as verified" %}</button></form>
+      {% endif %}
+      {% if member.is_official %}
+        <form method="post" action="{% url 'studio:user_action' member.pk %}" data-confirm="{% trans 'Revoke official store status?' %}">{% csrf_token %}<input type="hidden" name="action" value="revoke_official"><button class="btn btn-ghost btn-sm w-full text-red-600">{% trans "Revoke official status" %}</button></form>
+      {% endif %}
+    </section>
+
+    {% if requests %}
+      <section class="card card-pad">
+        <h3 class="font-extrabold">{% trans "Store applications" %}</h3>
+        <ul class="mt-3 space-y-2 text-sm">{% for r in requests %}<li><a href="{% url 'studio:verification_detail' r.pk %}" class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 hover:bg-slate-100"><span class="truncate font-semibold">{{ r.legal_name }}</span>{% include "partials/status_badge.html" with status=r.status %}</a></li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

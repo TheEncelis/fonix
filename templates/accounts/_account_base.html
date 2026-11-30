@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-page py-6 lg:py-10">
+  <div class="grid gap-6 lg:grid-cols-[240px_1fr] lg:gap-8">
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <div class="mb-4 hidden items-center gap-3 lg:flex">
+        <span class="grid h-11 w-11 place-items-center rounded-full text-sm font-bold text-white" style="background: hsl({{ user.username|avatar_hue }} 60% 45%)">{{ user.initials }}</span>
+        <div class="min-w-0"><p class="flex items-center gap-1 truncate font-bold">{{ user.display_name }}{% if user.is_official %}<span class="text-sky-600">{% icon "badge-check" "h-4 w-4" "2" %}</span>{% endif %}</p><p class="truncate text-xs text-slate-500">@{{ user.username }}</p></div>
+      </div>
+      {% include "accounts/_account_nav.html" %}
+    </aside>
+    <div class="min-w-0">{% block account_content %}{% endblock %}</div>
+  </div>
+</div>
+{% endblock %}

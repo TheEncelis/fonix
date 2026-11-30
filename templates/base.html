@@ -1,0 +1,57 @@
+<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% trans "Smartphone marketplace in Uzbekistan" %}{% endblock %} · Fonix</title>
+  <meta name="description" content="{% block meta_description %}{% trans "Buy and sell new and used smartphones in Uzbekistan. Official stores, private sellers and moderated listings." %}{% endblock %}">
+  <meta name="theme-color" content="#ff5a1f">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_VERSION }}">
+  {% for code, name in LANGUAGES %}<link rel="alternate" hreflang="{{ code }}" href="{{ SITE_URL }}{% translated_url code %}">{% endfor %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="flex min-h-full flex-col {% block body_class %}{% endblock %}" x-data>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-dark">{% trans "Skip to content" %}</a>
+
+  {% block header %}{% include "partials/header.html" %}{% endblock %}
+
+  {% if user.is_authenticated and not user.email_verified %}
+    <div class="border-b border-amber-200 bg-amber-50">
+      <div class="container-page flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm text-amber-900">
+        <span class="flex items-center gap-2 font-semibold">{% icon "mail" "h-4 w-4" %} {% trans "Confirm your email to start selling." %}</span>
+        <span class="text-amber-800/80">{% blocktrans with email=user.email %}We sent a link to {{ email }}.{% endblocktrans %}</span>
+        <form method="post" action="{% url 'accounts:resend_verification' %}" class="ml-auto">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-xs border border-amber-300 bg-white text-amber-900 hover:bg-amber-100">{% trans "Resend link" %}</button>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+
+  {% include "partials/messages.html" %}
+
+  <main id="main" class="flex-1 {% block main_class %}pb-24 md:pb-0{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}{% include "partials/footer.html" %}{% endblock %}
+  {% block mobile_nav %}{% include "partials/mobile_nav.html" %}{% endblock %}
+  {% block assistant %}{% include "partials/assistant.html" %}{% endblock %}
+
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+  <script src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
+  {% block extra_js %}{% endblock %}
+  <script defer src="{% static 'vendor/alpine/collapse.min.js' %}"></script>
+  <script defer src="{% static 'vendor/alpine/focus.min.js' %}"></script>
+  <script defer src="{% static 'vendor/alpine/alpine.min.js' %}"></script>
+</body>
+</html>

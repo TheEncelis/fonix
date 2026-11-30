@@ -1,0 +1,8 @@
+{% extends "emails/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px 0;font-size:22px;line-height:30px;color:#0f172a;">{% blocktrans with name=user.full_name %}Hi {{ name }}, confirm your email{% endblocktrans %}</h1>
+<p style="margin:0;">{% trans "Thanks for joining Fonix! Please confirm your email address so you can start posting listings." %}</p>
+{% trans "Confirm email" as label %}{% include "emails/_button.html" with href=link label=label %}
+<p style="margin:0;font-size:13px;color:#64748b;">{% trans "The link is valid for 3 days. If you didn't create an account, just ignore this email." %}</p>
+<p style="margin:16px 0 0 0;font-size:12px;color:#94a3b8;word-break:break-all;">{{ link }}</p>
+{% endblock %}

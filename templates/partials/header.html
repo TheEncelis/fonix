@@ -1,0 +1,107 @@
+{% get_current_language as LANG %}{% trans "Brand" as t_brand %}{% trans "Model" as t_model %}
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
+  <div class="container-page flex h-16 items-center gap-3 lg:gap-6">
+    <a href="{% url 'core:home' %}" class="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100" aria-label="Fonix">
+      {% include "partials/logo.html" with uid="h" %}
+    </a>
+
+    {# Desktop search #}
+    <form action="{% url 'listings:list' %}" method="get" class="relative hidden flex-1 md:block" role="search"
+          x-data="searchBox('{{ request.GET.q|escapejs }}')" data-url="{% url 'listings:suggest' %}" data-list="{% url 'listings:list' %}"
+          @submit="submit($event)" @click.outside="open=false">
+      <label class="sr-only" for="hdr-q">{% trans "Search phones" %}</label>
+      <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">{% icon "search" "h-5 w-5" %}</span>
+      <input id="hdr-q" name="q" x-model="q" @input="fetch()" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.escape="open=false"
+             autocomplete="off" class="input h-11 rounded-full border-slate-200 bg-slate-50 pl-11 pr-28 focus:bg-white"
+             placeholder="{% trans 'Search by brand or model' %}">
+      <button class="btn btn-dark btn-sm absolute right-1 top-1/2 -translate-y-1/2 rounded-full">{% trans "Search" %}</button>
+      <div x-show="open" x-cloak x-transition.opacity class="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift">
+        <template x-for="(item, i) in results" :key="item.type + item.id">
+          <button type="button" @click="choose(item)" @mouseenter="active=i"
+                  class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm"
+                  :class="active===i ? 'bg-slate-100' : ''">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-500">{% icon "smartphone" "h-4 w-4" %}</span>
+            <span class="flex-1 font-semibold" x-text="item.label"></span>
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-400" x-text="item.type === 'brand' ? '{{ t_brand|escapejs }}' : '{{ t_model|escapejs }}'"></span>
+          </button>
+        </template>
+      </div>
+    </form>
+
+    <div class="ml-auto flex items-center gap-1 sm:gap-2">
+      {# Language switcher #}
+      <div class="relative" x-data="{open:false}" @click.outside="open=false" @keydown.escape="open=false">
+        <button type="button" @click="open=!open" class="btn btn-ghost btn-sm gap-1.5 px-2.5 uppercase" :aria-expanded="open" aria-haspopup="true" aria-label="{% trans 'Language' %}">
+          {% icon "globe" "h-4 w-4" %}<span>{{ LANG }}</span>{% icon "chevron-down" "h-3.5 w-3.5 text-slate-400" %}
+        </button>
+        <div x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 z-50 mt-2 w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift">
+          {% for code, name in LANGUAGES %}
+            <a href="{% translated_url code %}" hreflang="{{ code }}" lang="{{ code }}"
+               class="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold hover:bg-slate-100 {% if code == LANG %}text-brand-600{% else %}text-slate-700{% endif %}">
+              {{ name }} {% if code == LANG %}{% icon "check" "h-4 w-4" %}{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'listings:favorites' %}" class="btn btn-ghost btn-icon relative hidden sm:inline-flex" aria-label="{% trans 'Saved' %}"
+           x-data="{n: {{ favorite_count|default:0 }}}" @favorites-changed.window="n=$event.detail">
+          {% icon "heart" "h-5 w-5" %}
+          <span x-show="n>0" x-text="n" class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white"></span>
+        </a>
+        <div class="relative" x-data="{open:false}" @click.outside="open=false" @keydown.escape="open=false">
+          <button type="button" @click="open=!open" class="flex items-center gap-2 rounded-full p-1 pr-2 hover:bg-slate-100" :aria-expanded="open" aria-haspopup="true">
+            <span class="grid h-8 w-8 place-items-center rounded-full text-xs font-bold text-white" style="background: hsl({{ user.username|avatar_hue }} 65% 45%)">{{ user.initials }}</span>
+            <span class="hidden max-w-[120px] truncate text-sm font-semibold lg:block">{{ user.full_name|default:user.username }}</span>
+            {% icon "chevron-down" "hidden h-4 w-4 text-slate-400 lg:block" %}
+          </button>
+          <div x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift">
+            <div class="px-3 py-2.5">
+              <p class="truncate text-sm font-bold">{{ user.display_name }}</p>
+              <p class="truncate text-xs text-slate-500">@{{ user.username }}</p>
+            </div>
+            <div class="divider my-1"></div>
+            <a href="{% url 'accounts:dashboard' %}" class="nav-link">{% icon "list" "h-4 w-4" %} {% trans "My listings" %}</a>
+            <a href="{% url 'wallet:index' %}" class="nav-link justify-between"><span class="flex items-center gap-3">{% icon "wallet" "h-4 w-4" %} {% trans "Wallet" %}</span><span class="text-xs font-bold text-slate-500">{{ user.balance|short_price }}</span></a>
+            <a href="{% url 'listings:favorites' %}" class="nav-link">{% icon "heart" "h-4 w-4" %} {% trans "Saved" %}</a>
+            {% if user.is_official %}
+              <a href="{% url 'accounts:store_profile' %}" class="nav-link">{% icon "store" "h-4 w-4" %} {% trans "Store profile" %}</a>
+            {% else %}
+              <a href="{% url 'accounts:apply_official' %}" class="nav-link">{% icon "badge-check" "h-4 w-4" %} {% trans "Become an official store" %}</a>
+            {% endif %}
+            <a href="{% url 'accounts:settings' %}" class="nav-link">{% icon "settings" "h-4 w-4" %} {% trans "Settings" %}</a>
+            {% if user.is_staff %}
+              <a href="{% url 'studio:dashboard' %}" class="nav-link text-brand-700">{% icon "dashboard" "h-4 w-4" %} {% trans "Admin Studio" %}</a>
+            {% endif %}
+            <div class="divider my-1"></div>
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+              <button class="nav-link w-full text-red-600 hover:bg-red-50 hover:text-red-700">{% icon "log-out" "h-4 w-4" %} {% trans "Sign out" %}</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-ghost btn-sm hidden sm:inline-flex">{% trans "Sign in" %}</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-outline btn-sm hidden sm:inline-flex">{% trans "Register" %}</a>
+      {% endif %}
+
+      <a href="{% url 'listings:create' %}" class="btn btn-primary btn-sm hidden md:inline-flex">{% icon "plus" "h-4 w-4" "2.4" %} {% trans "Sell phone" %}</a>
+    </div>
+  </div>
+
+  {# Mobile search row #}
+  <div class="container-page pb-3 md:hidden">
+    <form action="{% url 'listings:list' %}" method="get" class="relative" role="search"
+          x-data="searchBox('{{ request.GET.q|escapejs }}')" data-url="{% url 'listings:suggest' %}" data-list="{% url 'listings:list' %}"
+          @submit="submit($event)" @click.outside="open=false">
+      <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">{% icon "search" "h-5 w-5" %}</span>
+      <input name="q" x-model="q" @input="fetch()" autocomplete="off" aria-label="{% trans 'Search phones' %}"
+             class="input h-11 rounded-full bg-slate-50 pl-11" placeholder="{% trans 'Search phones…' %}">
+      <div x-show="open" x-cloak class="absolute inset-x-0 top-full z-50 mt-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift">
+        <template x-for="item in results" :key="item.type + item.id">
+          <button type="button" @click="choose(item)" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-slate-100" x-text="item.label"></button>
+        </template>
+      </div>
+    </form>
+  </div>
+</header>

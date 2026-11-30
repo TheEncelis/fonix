@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}{% if listing %}{% trans "Edit listing" %}{% else %}{% trans "Sell your phone" %}{% endif %}{% endblock %}
+{% block content %}
+{{ catalog_json|json_script:"catalog-data" }}
+{{ regions_json|json_script:"regions-data" }}
+<script id="existing-data" type="application/json">[{% for img in existing_images %}{"id":{{ img.id }},"url":"{{ img.thumbnail.url }}"}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+{% trans "Other model" as t_other %}
+
+<div class="container-page max-w-4xl py-6 lg:py-10"
+     x-data="listingForm({
+        catalog: JSON.parse(document.getElementById('catalog-data').textContent),
+        regions: JSON.parse(document.getElementById('regions-data').textContent),
+        existing: JSON.parse(document.getElementById('existing-data').textContent),
+        isOfficial: {% if is_official %}true{% else %}false{% endif %},
+        storeLocation: {% if store_location %}{ lat: {{ store_location.lat }}, lng: {{ store_location.lng }} }{% else %}null{% endif %},
+        maxPhotos: {{ max_photos }},
+        otherLabel: '{{ t_other|escapejs }}',
+        initial: {
+          brand: '{{ form.brand.value|default_if_none:''|escapejs }}',
+          model: '{{ form.phone_model.value|default_if_none:''|escapejs }}',
+          custom: {% if form.custom_model.value %}true{% else %}false{% endif %},
+          region: '{{ form.region.value|default_if_none:''|escapejs }}',
+          district: '{{ form.district.value|default_if_none:''|escapejs }}',
+          ram: '{{ form.ram_gb.value|default_if_none:''|escapejs }}',
+          storage: '{{ form.storage_gb.value|default_if_none:''|escapejs }}',
+          condition: '{{ form.condition.value|default_if_none:''|escapejs }}',
+          lat: '{{ form.latitude.value|default_if_none:''|stringformat:'s'|escapejs }}',
+          lng: '{{ form.longitude.value|default_if_none:''|stringformat:'s'|escapejs }}'
+        }
+     })">
+
+  <div class="mb-6">
+    <a href="{% if listing %}{% url 'accounts:dashboard' %}{% else %}{% url 'core:home' %}{% endif %}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-ink">{% icon "arrow-left" "h-4 w-4" %} {% trans "Back" %}</a>
+    <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">{% if listing %}{% trans "Edit listing" %}{% else %}{% trans "Sell your phone" %}{% endif %}</h1>
+    <p class="mt-1 text-slate-500">{% trans "Fill in the details — accurate listings sell faster. A moderator checks every listing before publishing." %}</p>
+  </div>
+
+  {% if listing and listing.status == "rejected" %}
+    <div class="mb-6 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+      {% icon "alert" "mt-0.5 h-5 w-5 shrink-0" %}
+      <div><p class="font-bold">{% trans "Moderator feedback" %}</p><p class="mt-1">{{ listing.rejection_reason }}</p><p class="mt-2 text-red-700/80">{% trans "Fix the issues below and press “Resubmit for review”." %}</p></div>
+    </div>
+  {% elif listing and listing.status == "approved" %}
+    <div class="mb-6 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+      {% icon "info" "mt-0.5 h-5 w-5 shrink-0" %}<p>{% trans "After saving, the listing will be hidden until a moderator re-approves the changes." %}</p>
+    </div>
+  {% endif %}
+
+  {% if form.non_field_errors %}<div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{{ form.non_field_errors }}</div>{% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-5" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="brand" :value="brand">
+    <input type="hidden" name="phone_model" :value="custom ? '' : model">
+    <input type="hidden" name="region" :value="region">
+    <input type="hidden" name="district" :value="district">
+    <input type="hidden" name="latitude" :value="lat">
+    <input type="hidden" name="longitude" :value="lng">
+    <input type="hidden" name="remove_images" :value="removed.join(',')">
+    <input type="hidden" name="cover_image" :value="cover">
+
+    {# 1. Phone #}
+    <section class="card card-pad">
+      <h2 class="flex items-center gap-3 text-lg font-extrabold"><span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-white">1</span>{% trans "Phone" %}</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label">{% trans "Brand" %}</label>
+          {% trans "Select brand" as ph_brand %}{% include "listings/_combo.html" with name="brand" placeholder=ph_brand error=form.brand.errors %}
+          {% for e in form.brand.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div>
+          <label class="label">{% trans "Model" %}</label>
+          {% trans "Select model" as ph_model %}{% include "listings/_combo.html" with name="model" placeholder=ph_model error=form.phone_model.errors %}
+          {% for e in form.phone_model.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div x-show="custom" x-cloak x-collapse class="sm:col-span-2">
+          <label class="label" for="id_custom_model">{% trans "Model name" %}</label>
+          <input x-ref="customModel" type="text" name="custom_model" id="id_custom_model" value="{{ form.custom_model.value|default_if_none:'' }}" maxlength="80" class="input" placeholder="{% trans 'e.g. Galaxy M55' %}">
+          <p class="help">{% trans "Our team will add the model to the catalog after review." %}</p>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <p class="label">{% trans "Condition" %}</p>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="condition" value="new" x-model="condition" class="peer sr-only">
+            <span class="flex items-center gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 hover:border-slate-300">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-100 text-emerald-700">{% icon "sparkles" "h-5 w-5" %}</span>
+              <span><span class="block font-bold">{% trans "New" %}</span><span class="block text-xs text-slate-500">{% trans "Sealed or never used" %}</span></span>
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="condition" value="used" x-model="condition" class="peer sr-only">
+            <span class="flex items-center gap-3 rounded-2xl border-2 border-slate-200 p-4 transition peer-checked:border-amber-500 peer-checked:bg-amber-50/60 hover:border-slate-300">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-100 text-amber-700">{% icon "refresh" "h-5 w-5" %}</span>
+              <span><span class="block font-bold">{% trans "Used" %}</span><span class="block text-xs text-slate-500">{% trans "Has been in use" %}</span></span>
+            </span>
+          </label>
+        </div>
+        {% for e in form.condition.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </div>
+    </section>
+
+    {# 2. Specs #}
+    <section class="card card-pad">
+      <h2 class="flex items-center gap-3 text-lg font-extrabold"><span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-white">2</span>{% trans "Specifications" %}</h2>
+      <div class="mt-5">
+        <p class="label">{% trans "Memory (RAM / Storage)" %}</p>
+        <div class="mb-3 flex flex-wrap gap-2" x-show="memoryOptions.length">
+          <template x-for="pair in memoryOptions" :key="pair">
+            <button type="button" @click="pickMemory(pair)" class="chip" :class="isMemory(pair) && 'chip-active'" x-text="memLabel(pair)"></button>
+          </template>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select name="ram_gb" x-model="ram" class="input select" aria-label="RAM">
+            <option value="">{% trans "RAM" %}</option>
+            {% for value, label in form.fields.ram_gb.choices %}{% if value %}<option value="{{ value }}">{{ label }}</option>{% endif %}{% endfor %}
+          </select>
+          <select name="storage_gb" x-model="storage" class="input select" aria-label="{% trans 'Storage' %}">
+            <option value="">{% trans "Storage" %}</option>
+            {% for value, label in form.fields.storage_gb.choices %}{% if value %}<option value="{{ value }}">{{ label }}</option>{% endif %}{% endfor %}
+          </select>
+        </div>
+        {% for e in form.ram_gb.errors %}<p class="field-error">RAM: {{ e }}</p>{% endfor %}
+        {% for e in form.storage_gb.errors %}<p class="field-error">{% trans "Storage" %}: {{ e }}</p>{% endfor %}
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {% include "partials/field.html" with field=form.color %}
+        <div x-show="condition !== 'new'" x-collapse>{% include "partials/field.html" with field=form.battery_health %}</div>
+        {% include "partials/field.html" with field=form.imei_status %}
+        <div class="flex items-end pb-2">{% include "partials/field.html" with field=form.has_box %}</div>
+      </div>
+    </section>
+
+    {# 3. Photos #}
+    <section class="card card-pad">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="flex items-center gap-3 text-lg font-extrabold"><span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-white">3</span>{% trans "Photos" %}</h2>
+        <span class="text-sm font-semibold text-slate-500"><span x-text="photoCount"></span> / {{ max_photos }}</span>
+      </div>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Any format works, including iPhone HEIC. We optimise photos automatically. The first photo is the cover." %}</p>
+
+      <label @dragover.prevent="dragging=true" @dragleave.prevent="dragging=false" @drop.prevent="onDrop($event)"
+             class="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition"
+             :class="dragging ? 'border-brand-400 bg-brand-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300'" x-show="photoCount < maxPhotos">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-card">{% icon "camera" "h-6 w-6" %}</span>
+        <span class="font-bold">{% trans "Add photos" %}</span>
+        <span class="text-xs text-slate-500">{% trans "Drag & drop or click · JPG, PNG, WebP, HEIC" %}</span>
+        <input x-ref="photos" type="file" name="photos" multiple accept="image/*,.heic,.heif" class="sr-only" @change="addFiles($event.target.files)">
+      </label>
+      {% for e in form.photos.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+      <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5" x-show="photoCount">
+        <template x-for="img in existing" :key="'e'+img.id">
+          <div class="group relative aspect-square overflow-hidden rounded-xl bg-slate-100 ring-2" :class="removed.includes(img.id) ? 'ring-red-300 opacity-40' : (cover === String(img.id) ? 'ring-brand-500' : 'ring-transparent')">
+            <img :src="img.url" alt="" class="h-full w-full object-cover">
+            <div class="absolute inset-x-1 bottom-1 flex gap-1">
+              <button type="button" @click="makeCover(img.id)" x-show="!removed.includes(img.id)" class="flex-1 rounded-lg bg-white/90 py-1 text-[10px] font-bold text-slate-700 hover:bg-white" x-text="cover === String(img.id) ? '★' : '{% trans "Cover" as tc %}{{ tc|escapejs }}'"></button>
+              <button type="button" @click="toggleRemove(img.id)" class="rounded-lg bg-white/90 px-2 py-1 text-red-600 hover:bg-white" :aria-label="removed.includes(img.id) ? 'undo' : 'remove'">
+                <span x-show="!removed.includes(img.id)">{% icon "trash" "h-3.5 w-3.5" %}</span><span x-show="removed.includes(img.id)">{% icon "refresh" "h-3.5 w-3.5" %}</span>
+              </button>
+            </div>
+          </div>
+        </template>
+        <template x-for="(f, i) in newFiles" :key="'n'+i+f.name">
+          <div class="relative aspect-square overflow-hidden rounded-xl bg-slate-100 ring-2 ring-emerald-300">
+            <template x-if="f.url"><img :src="f.url" alt="" class="h-full w-full object-cover"></template>
+            <template x-if="!f.url"><div class="flex h-full flex-col items-center justify-center gap-1 p-2 text-center text-slate-500">{% icon "image" "h-6 w-6" %}<span class="line-clamp-2 break-all text-[10px] font-semibold" x-text="f.name"></span></div></template>
+            <span class="absolute left-1 top-1 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white" x-text="humanSize(f.size)"></span>
+            <button type="button" @click="removeNew(i)" class="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-white/95 text-slate-700 shadow hover:text-red-600" aria-label="remove">{% icon "x" "h-3.5 w-3.5" "2.4" %}</button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    {# 4. Price & description #}
+    <section class="card card-pad">
+      <h2 class="flex items-center gap-3 text-lg font-extrabold"><span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-white">4</span>{% trans "Price & description" %}</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="{% if form.price.errors %}has-error{% endif %}">
+          <label class="label" for="{{ form.price.id_for_label }}">{% trans "Price (UZS)" %}</label>
+          <div class="relative">{{ form.price }}<span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">{% trans "UZS" %}</span></div>
+          {% for e in form.price.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div class="flex items-end pb-2">{% include "partials/field.html" with field=form.is_negotiable %}</div>
+        {% include "partials/field.html" with field=form.description wrap="sm:col-span-2" %}
+      </div>
+      <p class="help">{% trans "Mention scratches, repairs, replaced parts, warranty and what's included. No phone numbers or links in the description." %}</p>
+    </section>
+
+    {# 5. Location & contacts #}
+    <section class="card card-pad">
+      <h2 class="flex items-center gap-3 text-lg font-extrabold"><span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-white">5</span>{% trans "Location & contacts" %}</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label">{% trans "Region" %}</label>
+          {% trans "Select region" as ph_region %}{% include "listings/_combo.html" with name="region" placeholder=ph_region error=form.region.errors %}
+          {% for e in form.region.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div>
+          <label class="label">{% trans "District" %}</label>
+          {% trans "Select district" as ph_district %}{% include "listings/_combo.html" with name="district" placeholder=ph_district error=form.district.errors %}
+          {% for e in form.district.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div x-ref="map" class="h-72 overflow-hidden rounded-2xl bg-slate-100"></div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          {% if is_official %}
+            <p class="flex items-center gap-1.5">{% icon "badge-check" "h-4 w-4 text-sky-600" %}{% trans "Official store: click the map or drag the pin to show the exact shop location." %}</p>
+            {% if store_location %}<button type="button" @click="useStore()" class="btn btn-outline btn-xs">{% icon "store" "h-3.5 w-3.5" %}{% trans "Use store location" %}</button>{% endif %}
+          {% else %}
+            <p class="flex items-center gap-1.5">{% icon "shield-check" "h-4 w-4 text-emerald-600" %}{% trans "For your privacy buyers see only an approximate ~500 m area, never your exact address." %}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label">{% trans "Phone for buyers" %}</label>
+          <div class="input flex items-center gap-2 bg-slate-50 text-slate-600">{% icon "phone" "h-4 w-4" %}{{ user.phone_display }}</div>
+          <p class="help">{% trans "Change it in" %} <a href="{% url 'accounts:settings' %}" class="link">{% trans "account settings" %}</a>.</p>
+        </div>
+        <div class="{% if form.telegram.errors %}has-error{% endif %}">
+          <label class="label" for="{{ form.telegram.id_for_label }}">Telegram <span class="label-hint">· {% trans "optional" %}</span></label>
+          <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">t.me/</span>
+            <input type="text" name="telegram" id="{{ form.telegram.id_for_label }}" value="{{ form.telegram.value|default_if_none:'' }}" class="input pl-14" placeholder="username"></div>
+          {% for e in form.telegram.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <div class="sticky bottom-20 z-20 flex flex-col-reverse items-stretch gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-lift backdrop-blur sm:flex-row sm:items-center sm:justify-between md:bottom-4">
+      <p class="px-2 text-xs text-slate-500">{% url 'core:page' 'terms' as terms_url %}{% blocktrans %}By publishing you agree to the <a href="{{ terms_url }}" class="link">Terms of Use</a>.{% endblocktrans %}</p>
+      <button class="btn btn-primary btn-lg">{% icon "send" "h-4 w-4" "2" %}{% if listing and listing.status == "rejected" %}{% trans "Resubmit for review" %}{% elif listing %}{% trans "Save and send for review" %}{% else %}{% trans "Submit for review" %}{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block assistant %}{% with ai_raise=True %}{% include "partials/assistant.html" %}{% endwith %}{% endblock %}

@@ -1,0 +1,3281 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Fonix 1.0\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates\listings\promote.html templates\wallet\index.html
+#, python-format
+msgid "%(d)s days"
+msgstr "%(d)s kun"
+
+#: templates\accounts\seller.html
+#, python-format
+msgid "%(n)s active listings"
+msgstr "%(n)s ta faol e’lon"
+
+#: core\templatetags\fonix.py
+#, python-format
+msgid "%(n)s h ago"
+msgstr "%(n)s soat oldin"
+
+#: studio\views.py
+#, python-format
+msgid "%(n)s listings approved."
+msgstr "%(n)s ta e’lon tasdiqlandi."
+
+#: studio\views.py
+#, python-format
+msgid "%(n)s listings deleted."
+msgstr "%(n)s ta e’lon o‘chirildi."
+
+#: templates\studio\dashboard.html
+#, python-format
+msgid "%(n)s listings use a custom “Other” model."
+msgstr "%(n)s ta e’londa katalogda yo‘q «Boshqa» model ko‘rsatilgan."
+
+#: core\templatetags\fonix.py
+#, python-format
+msgid "%(n)s min ago"
+msgstr "%(n)s daqiqa oldin"
+
+#: templates\studio\dashboard.html
+#, python-format
+msgid "%(n)s with upload ban"
+msgstr "%(n)s ta foydalanuvchida e’lon cheklovi"
+
+#: core\images.py
+#, python-format
+msgid "%(name)s could not be read as an image."
+msgstr "%(name)s faylini rasm sifatida o‘qib bo‘lmadi."
+
+#: templates\emails\store_approved.html
+#, python-format
+msgid ""
+"%(name)s is now verified on Fonix. Your listings show the “Official store” "
+"badge, and you can complete your store page with the address, map pin, "
+"working hours and social links."
+msgstr ""
+"%(name)s endi Fonix’da tasdiqlangan. E’lonlaringizda «Rasmiy do‘kon» belgisi"
+" ko‘rinadi. Endi do‘kon sahifangizni manzil, xaritadagi belgi, ish vaqti va "
+"ijtimoiy tarmoqlar bilan to‘ldirishingiz mumkin."
+
+#: core\images.py
+#, python-format
+msgid "%(name)s is too large (max %(mb)s MB)."
+msgstr "%(name)s juda katta (maks. %(mb)s MB)."
+
+#: studio\views.py
+#, python-format
+msgid "%(s)s is now an official store."
+msgstr "%(s)s endi rasmiy do‘kon."
+
+#: accounts\forms.py accounts\views.py
+msgid ""
+"3–30 characters: lowercase Latin letters, digits, dots and underscores."
+msgstr "3–30 belgi: kichik lotin harflari, raqamlar, nuqta va pastki chiziq."
+
+#: accounts\forms.py
+msgid "9-digit taxpayer identification number (STIR / INN)."
+msgstr "9 xonali soliq to‘lovchining identifikatsiya raqami (STIR)."
+
+#: accounts\validators.py
+msgid "A company STIR must contain 9 digits and start with 2 or 3."
+msgstr ""
+"Yuridik shaxs STIR raqami 9 xonali bo‘lib, 2 yoki 3 bilan boshlanishi kerak."
+
+#: accounts\views.py
+#, python-format
+msgid "A new confirmation link was sent to %(email)s."
+msgstr "Yangi tasdiqlash havolasi %(email)s manziliga yuborildi."
+
+#: templates\core\home.html
+msgid "A platform designed specifically for buying and selling smartphones."
+msgstr "Platforma aynan smartfonlar savdosi uchun ishlab chiqilgan."
+
+#: templates\partials\assistant.html
+msgid "AI can make mistakes. Check important details with the seller."
+msgstr ""
+"Yordamchi xatoga yo‘l qo‘yishi mumkin. Muhim ma’lumotlarni sotuvchidan "
+"aniqlang."
+
+#: templates\core\home.html
+msgid "AI shopping assistant"
+msgstr "AI yordamchisi"
+
+#: templates\accounts\store_profile.html
+msgid "About"
+msgstr "Do‘kon haqida"
+
+#: accounts\models.py
+msgid "About the store"
+msgstr "Do‘kon haqida"
+
+#: templates\accounts\_account_nav.html
+msgid "Account"
+msgstr "Hisob"
+
+#: studio\views.py
+#, python-format
+msgid "Account @%(u)s restored."
+msgstr "@%(u)s hisobi tiklandi."
+
+#: studio\views.py
+#, python-format
+msgid "Account @%(u)s suspended."
+msgstr "@%(u)s hisobi to‘xtatildi."
+
+#: templates\wallet\index.html
+msgid "Account ID"
+msgstr "Hisob ID"
+
+#: templates\studio\user_detail.html
+msgid "Account controls"
+msgstr "Hisobni boshqarish"
+
+#: templates\studio\listings.html
+msgid "Actions"
+msgstr "Amallar"
+
+#: catalog\models.py
+msgid "Active"
+msgstr "Faol"
+
+#: templates\accounts\dashboard.html templates\listings\promote.html
+#: templates\wallet\index.html
+msgid ""
+"Active TOP lets you bump the listing to the first position once every 12 "
+"hours for free."
+msgstr ""
+"TOP xizmati faol bo‘lgan davrda e’lonni har 12 soatda bir marta bepul "
+"ravishda birinchi o‘ringa ko‘tarish mumkin."
+
+#: listings\forms.py
+msgid "Add at least one photo of the phone."
+msgstr "Telefonning kamida bitta rasmini qo‘shing."
+
+#: templates\studio\catalog.html
+msgid "Add brand"
+msgstr "Brend qo‘shish"
+
+#: templates\studio\brand_detail.html
+msgid "Add model"
+msgstr "Model qo‘shish"
+
+#: templates\studio\listing_review.html
+msgid "Add model to catalog"
+msgstr "Modelni katalogga qo‘shish"
+
+#: templates\listings\form.html
+msgid "Add photos"
+msgstr "Rasm qo‘shish"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Additional information"
+msgstr "Qo‘shimcha ma’lumot"
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Address"
+msgstr "Manzil"
+
+#: wallet\models.py
+msgid "Adjustment"
+msgstr "Tuzatish"
+
+#: studio\forms.py
+msgid "Adjustment (+/−)"
+msgstr "Tuzatish (+/−)"
+
+#: templates\partials\header.html templates\studio\base.html
+msgid "Admin Studio"
+msgstr "Admin Studio"
+
+#: templates\accounts\settings.html
+msgid ""
+"After changing the email you'll need to confirm it again before posting."
+msgstr ""
+"Elektron pochta o‘zgartirilgach, e’lon joylashtirishdan oldin uni qayta "
+"tasdiqlash talab etiladi."
+
+#: templates\listings\form.html
+msgid ""
+"After saving, the listing will be hidden until a moderator re-approves the "
+"changes."
+msgstr ""
+"Saqlangandan so‘ng, moderator o‘zgarishlarni qayta tasdiqlaguncha e’lon "
+"yashiriladi."
+
+#: templates\studio\catalog.html
+msgid "Alias tester"
+msgstr "Aliaslarni tekshirish"
+
+#: templates\studio\brand_detail.html
+msgid "Aliases"
+msgstr "Aliaslar"
+
+#: templates\accounts\dashboard.html templates\listings\list.html
+#: templates\studio\dashboard.html
+msgid "All"
+msgstr "Barchasi"
+
+#: templates\listings\list.html
+msgid "All Uzbekistan"
+msgstr "Butun O‘zbekiston"
+
+#: templates\listings\list.html
+msgid "All districts"
+msgstr "Barcha tumanlar"
+
+#: templates\listings\list.html
+msgid "All models"
+msgstr "Barcha modellar"
+
+#: templates\core\home.html templates\partials\footer.html
+msgid "All phones"
+msgstr "Barcha telefonlar"
+
+#: templates\partials\footer.html
+msgid "All rights reserved."
+msgstr "Barcha huquqlar himoyalangan."
+
+#: templates\listings\detail.html
+msgid "All safety tips"
+msgstr "Barcha tavsiyalar"
+
+#: templates\listings\list.html
+msgid "All smartphones"
+msgstr "Barcha smartfonlar"
+
+#: templates\core\home.html
+msgid "All stores"
+msgstr "Barcha do‘konlar"
+
+#: templates\accounts\register.html
+msgid "Already have an account?"
+msgstr "Hisobingiz bormi?"
+
+#: studio\forms.py
+msgid "Amount (UZS)"
+msgstr "Summa (so‘m)"
+
+#: studio\forms.py
+msgid "Amount cannot be zero."
+msgstr "Summa nol bo‘lishi mumkin emas."
+
+#: studio\forms.py
+msgid "Amount is too large."
+msgstr "Summa juda katta."
+
+#: accounts\forms.py
+msgid "An account with this email already exists."
+msgstr "Bu elektron pochta bilan hisob allaqachon mavjud."
+
+#: templates\listings\restricted.html
+msgid ""
+"An administrator has temporarily disabled uploads for this account. You can "
+"still browse and contact sellers."
+msgstr ""
+"Administrator ushbu hisob uchun e’lon joylashtirishni vaqtincha cheklagan. "
+"Siz e’lonlarni ko‘rishingiz va sotuvchilar bilan bog‘lanishingiz mumkin."
+
+#: templates\listings\form.html
+msgid ""
+"Any format works, including iPhone HEIC. We optimise photos automatically. "
+"The first photo is the cover."
+msgstr ""
+"Istalgan formatdagi rasmlar, jumladan iPhone HEIC qabul qilinadi. Rasmlar "
+"avtomatik ravishda optimallashtiriladi. Birinchi rasm muqova sifatida "
+"ko‘rsatiladi."
+
+#: templates\studio\verification_detail.html
+#: templates\studio\verifications.html
+msgid "Applicant"
+msgstr "Ariza beruvchi"
+
+#: templates\studio\verification_detail.html
+msgid "Application"
+msgstr "Ariza"
+
+#: templates\studio\verification_detail.html
+msgid "Applications"
+msgstr "Arizalar"
+
+#: templates\emails\store_rejected.html
+msgid "Apply again"
+msgstr "Qayta ariza berish"
+
+#: templates\core\stores.html
+msgid "Apply now"
+msgstr "Ariza berish"
+
+#: templates\studio\user_detail.html
+msgid "Apply to balance"
+msgstr "Balansga qo‘llash"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Approve"
+msgstr "Tasdiqlash"
+
+#: templates\studio\listing_review.html
+msgid "Approve & open next"
+msgstr "Tasdiqlash va keyingisi"
+
+#: templates\studio\verification_detail.html
+msgid "Approve — grant official badge"
+msgstr "Tasdiqlash — rasmiy belgini berish"
+
+#: accounts\models.py listings\models.py templates\accounts\dashboard.html
+msgid "Approved"
+msgstr "Tasdiqlangan"
+
+#: templates\listings\detail.html
+msgid "Approximate area (~500 m) — the exact address is shared by the seller."
+msgstr "Taxminiy hudud (~500 m) — aniq manzilni sotuvchi aytadi."
+
+#: templates\listings\_results.html templates\partials\assistant.html
+msgid "Ask Fonix AI"
+msgstr "Fonix AI yordamchisi"
+
+#: templates\listings\detail.html
+msgid "Ask Fonix AI about this phone's price and specs"
+msgstr "Fonix AI yordamchisidan narx va xususiyatlar haqida so‘rang"
+
+#: templates\partials\assistant.html
+msgid "Ask about phones, prices, specs…"
+msgstr "Savolingizni yozing…"
+
+#: templates\partials\assistant.html
+msgid "Ask about this phone or compare prices"
+msgstr "Ushbu telefon haqida so‘rang yoki narxlarni solishtiring"
+
+#: accounts\views.py templates\accounts\register.html
+msgid "At least 8 characters, not only digits."
+msgstr "Kamida 8 ta belgi, faqat raqamlardan iborat bo‘lmasligi kerak."
+
+#: templates\studio\dashboard.html
+msgid "Awaiting moderation"
+msgstr "Moderatsiyani kutmoqda"
+
+#: templates\listings\form.html
+msgid "Back"
+msgstr "Orqaga"
+
+#: templates\errors\404.html templates\listings\restricted.html
+msgid "Back to home"
+msgstr "Bosh sahifaga"
+
+#: templates\accounts\password_reset.html
+#: templates\accounts\password_reset_done.html
+msgid "Back to sign in"
+msgstr "Kirish sahifasiga qaytish"
+
+#: templates\studio\users.html
+msgid "Balance"
+msgstr "Balans"
+
+#: studio\views.py
+#, python-format
+msgid "Balance updated. New balance: %(b)s UZS"
+msgstr "Balans yangilandi. Yangi balans: %(b)s so‘m"
+
+#: templates\studio\user_detail.html
+msgid "Ban uploads"
+msgstr "E’lon joylashtirishni taqiqlash"
+
+#: templates\studio\listing_review.html
+msgid "Battery"
+msgstr "Batareya"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "Battery health"
+msgstr "Batareya holati"
+
+#: listings\models.py
+msgid "Battery health (%)"
+msgstr "Batareya holati (%)"
+
+#: listings\forms.py
+msgid "Battery health must be between 1 and 100%."
+msgstr "Batareya holati 1 dan 100% gacha bo‘lishi kerak."
+
+#: templates\core\home.html
+msgid ""
+"Battery health, box and documents, and UzIMEI registration status are shown "
+"in every listing."
+msgstr ""
+"Har bir e’londa batareya holati, quti va hujjatlar mavjudligi hamda UzIMEI "
+"ro‘yxatidan o‘tganligi ko‘rsatiladi."
+
+#: templates\accounts\official_apply.html templates\partials\footer.html
+#: templates\partials\header.html
+msgid "Become an official store"
+msgstr "Rasmiy do‘kon bo‘lish"
+
+#: templates\accounts\official_apply.html
+msgid "Become an official store on Fonix"
+msgstr "Fonix’da rasmiy do‘konga aylaning"
+
+#: templates\partials\assistant.html
+msgid "Best iPhone under 8 million UZS"
+msgstr "8 mln so‘mgacha bo‘lgan eng yaxshi iPhone"
+
+#: listings\models.py
+msgid "Black"
+msgstr "Qora"
+
+#: listings\models.py
+msgid "Blue"
+msgstr "Ko‘k"
+
+#: templates\partials\listing_card.html
+msgid "Box"
+msgstr "Quti"
+
+#: templates\listings\_price_block.html templates\listings\detail.html
+#: templates\listings\list.html
+msgid "Box & documents"
+msgstr "Quti va hujjatlar"
+
+#: listings\models.py
+msgid "Box & documents included"
+msgstr "Quti va hujjatlar bor"
+
+#: catalog\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Brand"
+msgstr "Brend"
+
+#: studio\views.py
+#, python-format
+msgid "Brand %(b)s added."
+msgstr "%(b)s brendi qo‘shildi."
+
+#: templates\pages\credits.html
+msgid "Brand logos"
+msgstr "Brend logotiplari"
+
+#: templates\pages\credits.html
+msgid ""
+"Brand names and logos are trademarks of their respective owners and are used"
+" only to identify products."
+msgstr ""
+"Brend nomlari va logotiplari tegishli egalarining savdo belgilari "
+"hisoblanadi va faqat mahsulotlarni ko‘rsatish uchun ishlatiladi."
+
+#: studio\views.py
+msgid "Brand saved."
+msgstr "Brend saqlandi."
+
+#: templates\studio\brand_detail.html
+msgid "Brand settings"
+msgstr "Brend sozlamalari"
+
+#: templates\studio\catalog.html
+msgid "Brands"
+msgstr "Brendlar"
+
+#: templates\errors\404.html templates\listings\favorites.html
+msgid "Browse phones"
+msgstr "Telefonlarni ko‘rish"
+
+#: templates\accounts\register.html
+msgid "Browse right away. Confirm your email to start selling."
+msgstr ""
+"Ro‘yxatdan o‘tgach, e’lonlarni darhol ko‘rishingiz mumkin. Sotish uchun "
+"elektron pochtangizni tasdiqlang."
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Bump up"
+msgstr "Ko‘tarish"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Business legal name"
+msgstr "Tadbirkorlik subyektining yuridik nomi"
+
+#: templates\accounts\official_apply.html
+msgid "Business registration"
+msgstr "Tadbirkorlik ro‘yxati"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Business type"
+msgstr "Tadbirkorlik shakli"
+
+#: templates\core\stores.html
+msgid ""
+"Businesses verified by Fonix with their STIR and state registration "
+"certificate (YATT / MChJ)."
+msgstr ""
+"STIR va davlat ro‘yxatidan o‘tganlik guvohnomasi (YaTT / MChJ) orqali Fonix "
+"tomonidan tasdiqlangan tadbirkorlar."
+
+#: templates\core\home.html
+msgid "Businesses verified with STIR and state registration certificate"
+msgstr ""
+"STIR va davlat ro‘yxatidan o‘tganlik guvohnomasi asosida tasdiqlangan "
+"tadbirkorlar"
+
+#: templates\base.html
+msgid ""
+"Buy and sell new and used smartphones in Uzbekistan. Official stores, "
+"private sellers and moderated listings."
+msgstr ""
+"O‘zbekistonda yangi va ishlatilgan smartfonlar savdosi. Rasmiy do‘konlar, "
+"xususiy sotuvchilar va moderatsiyadan o‘tgan e’lonlar."
+
+#: templates\core\home.html
+msgid "Buy and sell smartphones"
+msgstr "Smartfonlar savdosi —"
+
+#: templates\core\home.html
+msgid "Buy and sell smartphones in Uzbekistan"
+msgstr "O‘zbekistonda smartfonlar savdosi"
+
+#: templates\accounts\register.html
+msgid "Buyers will see this number when they press “Contact”."
+msgstr "Xaridorlar «Bog‘lanish» tugmasini bosganda ushbu raqamni ko‘radi."
+
+#: templates\listings\form.html
+#, python-format
+msgid ""
+"By publishing you agree to the <a href=\"%(terms_url)s\" "
+"class=\"link\">Terms of Use</a>."
+msgstr ""
+"E’lon joylashtirish orqali siz <a href=\"%(terms_url)s\" "
+"class=\"link\">Foydalanish shartlari</a>ga rozilik bildirasiz."
+
+#: templates\partials\mobile_nav.html templates\studio\brand_detail.html
+msgid "Catalog"
+msgstr "Katalog"
+
+#: templates\studio\dashboard.html
+msgid "Catalog health"
+msgstr "Katalog holati"
+
+#: templates\accounts\settings.html templates\accounts\verify_notice.html
+msgid "Change email"
+msgstr "Elektron pochtani o‘zgartirish"
+
+#: templates\listings\form.html
+msgid "Change it in"
+msgstr "Uni o‘zgartirish:"
+
+#: templates\accounts\settings.html
+msgid "Change password"
+msgstr "Parolni o‘zgartirish"
+
+#: listings\views.py
+msgid "Changes saved. The listing was sent for review again."
+msgstr "O‘zgarishlar saqlandi. E’lon qayta tekshiruvga yuborildi."
+
+#: templates\listings\list.html
+msgid "Cheapest first"
+msgstr "Avval arzonlari"
+
+#: templates\studio\verification_detail.html
+msgid "Check STIR in public registry"
+msgstr "STIR’ni ochiq reyestrda tekshirish"
+
+#: templates\studio\catalog.html
+msgid "Check how a buyer's query is resolved to the standardized catalog."
+msgstr "Xaridor so‘rovi standart katalogga qanday moslashishini tekshiring."
+
+#: templates\listings\detail.html
+msgid "Check the IMEI (*#06#) and UzIMEI registration status."
+msgstr "IMEI (*#06#) va UzIMEI ro‘yxatdan o‘tganini tekshiring."
+
+#: templates\accounts\password_reset_done.html
+msgid "Check your email"
+msgstr "Elektron pochtangizni tekshiring"
+
+#: templates\accounts\verify_notice.html
+msgid "Check your inbox"
+msgstr "Elektron pochtangizni tekshiring"
+
+#: templates\emails\password_reset.html
+msgid "Choose a new password"
+msgstr "Yangi parol tanlash"
+
+#: templates\accounts\official_apply.html
+msgid "Choose file"
+msgstr "Faylni tanlang"
+
+#: templates\listings\list.html
+msgid "Clear all"
+msgstr "Hammasini tozalash"
+
+#: templates\partials\assistant.html
+msgid "Clear chat"
+msgstr "Suhbatni tozalash"
+
+#: templates\studio\listing_review.html
+msgid "Clear paid TOP period"
+msgstr "Pullik TOP muddatini bekor qilish"
+
+#: templates\accounts\store_profile.html
+msgid ""
+"Click on the map to place the exact pin of your shop. You can drag it to "
+"adjust."
+msgstr ""
+"Do‘koningizning aniq joyini belgilash uchun xaritani bosing. Belgini sudrab "
+"to‘g‘rilash mumkin."
+
+#: templates\listings\detail.html templates\listings\list.html
+#: templates\partials\assistant.html
+msgid "Close"
+msgstr "Yopish"
+
+#: listings\models.py templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Color"
+msgstr "Rang"
+
+#: catalog\models.py
+msgid "Comma-separated RAM/Storage pairs, e.g. 8/128, 8/256"
+msgstr "Vergul bilan ajratilgan RAM/Xotira juftliklari, masalan 8/128, 8/256"
+
+#: catalog\models.py
+msgid "Comma-separated alternative spellings, e.g. ayfon, айфон, iphone"
+msgstr ""
+"Vergul bilan ajratilgan muqobil yozilishlar, masalan ayfon, айфон, iphone"
+
+#: templates\studio\verification_detail.html
+msgid "Comment (required for rejection)"
+msgstr "Izoh (rad etish uchun majburiy)"
+
+#: templates\partials\assistant.html
+msgid "Compare Redmi Note 14 Pro and Poco X7"
+msgstr "Redmi Note 14 Pro va Poco X7 ni solishtiring"
+
+#: templates\emails\store_approved.html
+msgid "Complete store profile"
+msgstr "Do‘kon profilini to‘ldirish"
+
+#: listings\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Condition"
+msgstr "Holati"
+
+#: templates\emails\verify_email.html
+msgid "Confirm email"
+msgstr "Elektron pochtani tasdiqlash"
+
+#: accounts\views.py
+msgid "Confirm new password"
+msgstr "Yangi parolni takrorlang"
+
+#: templates\studio\user_detail.html
+msgid "Confirm suspension"
+msgstr "To‘xtatishni tasdiqlash"
+
+#: templates\studio\user_detail.html
+msgid "Confirm upload ban"
+msgstr "Cheklovni tasdiqlash"
+
+#: templates\accounts\verify_notice.html
+msgid "Confirm your email"
+msgstr "Elektron pochtangizni tasdiqlang"
+
+#: accounts\utils.py
+msgid "Confirm your email on Fonix"
+msgstr "Fonix’da elektron pochtangizni tasdiqlang"
+
+#: templates\accounts\dashboard.html
+msgid "Confirm your email to publish listings."
+msgstr "E’lon joylashtirish uchun elektron pochtangizni tasdiqlang."
+
+#: templates\base.html
+msgid "Confirm your email to start selling."
+msgstr "Sotishni boshlash uchun elektron pochtangizni tasdiqlang."
+
+#: templates\listings\detail.html
+msgid "Contact"
+msgstr "Bog‘lanish"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Contact phone"
+msgstr "Aloqa telefoni"
+
+#: templates\listings\restricted.html
+msgid "Contact support"
+msgstr "Qo‘llab-quvvatlash xizmati"
+
+#: templates\studio\listing_review.html templates\studio\users.html
+msgid "Contacts"
+msgstr "Kontaktlar"
+
+#: templates\studio\listing_review.html
+msgid "Contacts or links are not allowed in the description."
+msgstr "Tavsifda kontaktlar yoki havolalar ko‘rsatish mumkin emas."
+
+#: templates\accounts\verify_notice.html
+msgid "Continue browsing"
+msgstr "Ko‘rishda davom etish"
+
+#: templates\wallet\index.html
+msgid "Copied"
+msgstr "Nusxalandi"
+
+#: templates\listings\detail.html templates\wallet\index.html
+msgid "Copy"
+msgstr "Nusxalash"
+
+#: templates\listings\detail.html
+msgid "Could not load contacts. Please try again."
+msgstr "Kontaktlarni yuklab bo‘lmadi. Qayta urinib ko‘ring."
+
+#: templates\listings\form.html
+msgid "Cover"
+msgstr "Muqova"
+
+#: templates\accounts\register.html
+msgid "Create account"
+msgstr "Hisob yaratish"
+
+#: templates\accounts\login.html templates\accounts\register.html
+msgid "Create an account"
+msgstr "Ro‘yxatdan o‘tish"
+
+#: templates\accounts\register.html
+msgid "Create your Fonix account"
+msgstr "Fonix’da ro‘yxatdan o‘tish"
+
+#: templates\wallet\index.html
+msgid "Current balance"
+msgstr "Joriy balans"
+
+#: accounts\views.py
+msgid "Current password"
+msgstr "Joriy parol"
+
+#: templates\accounts\settings.html
+msgid "Current:"
+msgstr "Joriy:"
+
+#: templates\studio\verification_detail.html
+msgid "Decision"
+msgstr "Qaror"
+
+#: templates\accounts\dashboard.html templates\studio\listings.html
+msgid "Delete"
+msgstr "O‘chirish"
+
+#: templates\studio\listing_review.html
+msgid "Delete listing"
+msgstr "E’lonni o‘chirish"
+
+#: templates\studio\model_edit.html
+msgid "Delete model"
+msgstr "Modelni o‘chirish"
+
+#: templates\studio\listings.html
+msgid "Delete selected listings?"
+msgstr "Tanlangan e’lonlar o‘chirilsinmi?"
+
+#: templates\accounts\dashboard.html templates\studio\listing_review.html
+msgid "Delete this listing permanently?"
+msgstr "E’lon butunlay o‘chirilsinmi?"
+
+#: templates\studio\model_edit.html
+msgid "Delete this model?"
+msgstr "Model o‘chirilsinmi?"
+
+#: templates\pages\credits.html
+msgid ""
+"Demo listings on this site use real smartphone photos published under free "
+"licences on Wikimedia Commons. The images were resized and cropped. Their "
+"authors and licences are listed below."
+msgstr ""
+"Saytdagi namunaviy e’lonlarda Wikimedia Commons’da erkin litsenziyalar "
+"asosida e’lon qilingan haqiqiy smartfon rasmlaridan foydalanilgan. "
+"Rasmlarning o‘lchami o‘zgartirilgan va qirqilgan. Ularning mualliflari va "
+"litsenziyalari quyida keltirilgan."
+
+#: listings\models.py templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Description"
+msgstr "Tavsif"
+
+#: templates\accounts\verify_notice.html
+msgid "Didn't get it? Check the spam folder or request a new link."
+msgstr ""
+"Xat kelmagan bo‘lsa, «Spam» papkasini tekshiring yoki yangi havola so‘rang."
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Director / owner full name"
+msgstr "Rahbar / egasi F.I.Sh."
+
+#: catalog\models.py templates\listings\form.html templates\listings\list.html
+msgid "District"
+msgstr "Tuman"
+
+#: templates\core\stores.html
+msgid "Do you run a phone business?"
+msgstr "Telefon savdosi bilan shug‘ullanasizmi?"
+
+#: templates\accounts\official_apply.html
+msgid "Documents are stored privately and never shown publicly."
+msgstr "Hujjatlar yopiq saqlanadi va hech qachon ommaga ko‘rsatilmaydi."
+
+#: templates\accounts\login.html
+msgid "Don't have an account?"
+msgstr "Hisobingiz yo‘qmi?"
+
+#: templates\listings\form.html
+msgid "Drag & drop or click · JPG, PNG, WebP, HEIC"
+msgstr "Faylni shu yerga torting yoki tanlang · JPG, PNG, WebP, HEIC"
+
+#: templates\accounts\dashboard.html templates\accounts\seller.html
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#: templates\accounts\dashboard.html templates\emails\listing_rejected.html
+msgid "Edit & Resubmit"
+msgstr "Tahrirlash va qayta yuborish"
+
+#: templates\listings\detail.html templates\listings\form.html
+msgid "Edit listing"
+msgstr "E’lonni tahrirlash"
+
+#: templates\accounts\settings.html
+msgid "Email"
+msgstr "Elektron pochta"
+
+#: accounts\forms.py accounts\models.py accounts\views.py
+msgid "Email address"
+msgstr "Elektron pochta"
+
+#: accounts\views.py
+msgid "Email changed. Please confirm the new address."
+msgstr "Elektron pochta o‘zgartirildi. Yangi manzilni tasdiqlang."
+
+#: studio\views.py
+msgid "Email marked as verified."
+msgstr "Elektron pochta tasdiqlangan deb belgilandi."
+
+#: templates\studio\listing_review.html templates\studio\user_detail.html
+msgid "Email not verified"
+msgstr "Elektron pochta tasdiqlanmagan"
+
+#: accounts\models.py templates\studio\listing_review.html
+#: templates\studio\user_detail.html
+msgid "Email verified"
+msgstr "Elektron pochta tasdiqlangan"
+
+#: accounts\validators.py
+msgid "Enter a 9-digit STIR or a 14-digit JShShIR (PINFL)."
+msgstr "9 xonali STIR yoki 14 xonali JShShIR raqamini kiriting."
+
+#: templates\core\home.html
+msgid "Enter a brand or model, e.g. iPhone 15 Pro"
+msgstr "Brend yoki model nomini kiriting, masalan: iPhone 15 Pro"
+
+msgid "Enter a valid URL."
+msgstr "Havolani to‘g‘ri kiriting."
+
+#: accounts\validators.py
+msgid "Enter a valid Uzbekistan phone number in the format +998 XX XXX-XX-XX."
+msgstr "O‘zbekiston telefon raqamini +998 XX XXX-XX-XX formatida kiriting."
+
+msgid "Enter a valid email address."
+msgstr "Elektron pochta manzilini to‘g‘ri kiriting."
+
+msgid "Enter a whole number."
+msgstr "Butun son kiriting."
+
+#: listings\forms.py
+msgid "Enter the price in UZS."
+msgstr "Narxni so‘mda kiriting."
+
+#: templates\accounts\password_reset.html
+msgid "Enter your email and we'll send you a link to set a new password."
+msgstr ""
+"Elektron pochtangizni kiriting. Yangi parol o‘rnatish uchun havola "
+"yuboriladi."
+
+#: templates\core\home.html
+msgid "Every ad is reviewed before it goes live."
+msgstr ""
+"Har bir e’lon nashr etilishidan oldin moderator tomonidan tekshiriladi."
+
+#: templates\core\home.html
+msgid "Every listing is checked by moderators"
+msgstr "Barcha e’lonlar moderatsiyadan o‘tkaziladi"
+
+#: templates\listings\detail.html
+msgid "Exact store location provided by a verified official store."
+msgstr "Aniq manzil tasdiqlangan rasmiy do‘kon tomonidan ko‘rsatilgan."
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Extend TOP"
+msgstr "TOP muddatini uzaytirish"
+
+#: accounts\views.py
+msgid "Extended store profiles are available to verified official stores."
+msgstr ""
+"Kengaytirilgan do‘kon profili faqat tasdiqlangan rasmiy do‘konlar uchun."
+
+#: templates\core\home.html
+msgid "Featured listings"
+msgstr "TOP e’lonlar"
+
+#: templates\listings\form.html
+msgid ""
+"Fill in the details — accurate listings sell faster. A moderator checks "
+"every listing before publishing."
+msgstr ""
+"Ma’lumotlarni to‘liq kiriting: aniq e’lonlar tezroq sotiladi. Har bir e’lon "
+"nashr etilishidan oldin moderator tomonidan tekshiriladi."
+
+#: templates\listings\list.html
+msgid "Filters"
+msgstr "Filtrlar"
+
+#: templates\core\home.html
+msgid "Find phones"
+msgstr "Qidirish"
+
+#: templates\partials\assistant.html
+msgid "Find the right phone, check specs and prices"
+msgstr "Telefon tanlash, xususiyat va narxlarni tekshirish"
+
+#: templates\listings\form.html
+msgid "Fix the issues below and press “Resubmit for review”."
+msgstr ""
+"Quyidagi kamchiliklarni tuzating va «Qayta tekshiruvga yuborish» tugmasini "
+"bosing."
+
+#: assistant\views.py
+msgid "Fonix AI is temporarily unavailable. Please try again in a moment."
+msgstr ""
+"Yordamchi vaqtincha ishlamayapti. Birozdan so‘ng qayta urinib ko‘ring."
+
+#: templates\partials\footer.html
+msgid ""
+"Fonix is a smartphone marketplace in Uzbekistan that brings together "
+"official stores and private sellers. All listings pass moderation before "
+"publication."
+msgstr ""
+"Fonix — rasmiy do‘konlar va xususiy sotuvchilarni birlashtiruvchi "
+"O‘zbekistondagi smartfonlar savdo platformasi. Barcha e’lonlar nashr "
+"etilishidan oldin moderatsiyadan o‘tkaziladi."
+
+#: templates\emails\password_reset_subject.txt
+msgid "Fonix password reset"
+msgstr "Fonix parolini tiklash"
+
+#: templates\wallet\index.html
+msgid "Fonix staff will never ask for your password or card PIN."
+msgstr ""
+"Fonix xodimlari hech qachon parolingiz yoki karta PIN-kodini so‘ramaydi."
+
+#: templates\partials\footer.html
+msgid "For sellers"
+msgstr "Sotuvchilar uchun"
+
+#: templates\listings\form.html
+msgid ""
+"For your privacy buyers see only an approximate ~500 m area, never your "
+"exact address."
+msgstr ""
+"Maxfiyligingiz uchun xaridorlar aniq manzilingizni emas, faqat ~500 m "
+"taxminiy hududni ko‘radi."
+
+#: templates\accounts\login.html
+msgid "Forgot password?"
+msgstr "Parolni unutdingizmi?"
+
+#: templates\accounts\password_reset.html
+msgid "Forgot your password?"
+msgstr "Parolni tiklash"
+
+#: accounts\forms.py accounts\models.py
+msgid "Full name"
+msgstr "To‘liq ism"
+
+#: templates\accounts\_auth_base.html
+msgid "Get advice from the AI assistant"
+msgstr "AI yordamchisidan maslahat olish"
+
+#: templates\core\stores.html
+msgid "Get the official badge, a store page and an exact map pin."
+msgstr "Rasmiy belgi, do‘kon sahifasi va xaritada aniq belgi oling."
+
+#: listings\models.py
+msgid "Gold"
+msgstr "Oltin rang"
+
+#: listings\models.py
+msgid "Gray / Graphite"
+msgstr "Kulrang / Grafit"
+
+#: listings\models.py
+msgid "Green"
+msgstr "Yashil"
+
+#: templates\listings\form.html
+msgid "Has been in use"
+msgstr "Avval foydalanilgan"
+
+#: templates\partials\assistant.html
+msgid ""
+"Hello! I am the Fonix AI assistant. I can help you choose a phone within "
+"your budget, explain specifications and assess whether a price is "
+"reasonable."
+msgstr ""
+"Assalomu alaykum! Men Fonix AI yordamchisiman. Byudjetingizga mos telefon "
+"tanlash, texnik xususiyatlarni tushuntirish va narxni baholashda yordam "
+"beraman."
+
+#: templates\partials\footer.html
+msgid "Help"
+msgstr "Yordam"
+
+#: templates\emails\verify_email.html
+#, python-format
+msgid "Hi %(name)s, confirm your email"
+msgstr "Hurmatli %(name)s, elektron pochtangizni tasdiqlang"
+
+#: templates\listings\detail.html templates\listings\list.html
+#: templates\partials\mobile_nav.html
+msgid "Home"
+msgstr "Bosh sahifa"
+
+#: templates\partials\assistant.html
+msgid "How good is the camera on this phone?"
+msgstr "Ushbu telefonning kamerasi qanday?"
+
+#: templates\wallet\index.html
+msgid "How to top up your balance"
+msgstr "Balansni qanday to‘ldirish mumkin"
+
+#: templates\accounts\register.html
+#, python-format
+msgid ""
+"I accept the <a href=\"%(terms_url)s\" class=\"link\" "
+"target=\"_blank\">Terms of Use</a> and <a href=\"%(privacy_url)s\" "
+"class=\"link\" target=\"_blank\">Privacy Policy</a>"
+msgstr ""
+"<a href=\"%(terms_url)s\" class=\"link\" target=\"_blank\">Foydalanish "
+"shartlari</a> va <a href=\"%(privacy_url)s\" class=\"link\" "
+"target=\"_blank\">Maxfiylik siyosati</a>ga roziman"
+
+#: accounts\forms.py
+msgid "I accept the Terms of Use and Privacy Policy"
+msgstr "Foydalanish shartlari va Maxfiylik siyosatiga roziman"
+
+#: listings\models.py
+msgid "IMEI registration (UzIMEI)"
+msgstr "IMEI ro‘yxati (UzIMEI)"
+
+#: templates\accounts\password_reset_done.html
+msgid ""
+"If an account exists for that email, we've sent instructions to reset the "
+"password. The link is valid for 24 hours."
+msgstr ""
+"Agar ushbu elektron pochta bilan ro‘yxatdan o‘tilgan bo‘lsa, parolni tiklash"
+" bo‘yicha ko‘rsatma yuborildi. Havola 24 soat amal qiladi."
+
+#: templates\emails\password_reset.html templates\emails\password_reset.txt
+msgid ""
+"If you didn't request this, you can safely ignore this email — your password"
+" won't change."
+msgstr ""
+"Agar buni siz so‘ramagan bo‘lsangiz, xatga e’tibor bermang — parolingiz "
+"o‘zgarmaydi."
+
+#: templates\listings\promote.html
+#, python-format
+msgid "In TOP until %(date)s — new days will be added on top."
+msgstr "%(date)s gacha TOP’da — yangi kunlar ustiga qo‘shiladi."
+
+#: accounts\forms.py
+msgid "Incorrect username/email or password."
+msgstr "Foydalanuvchi nomi, elektron pochta yoki parol noto‘g‘ri."
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Information as stated in your state registration certificate (Uzbekistan)."
+msgstr "Davlat ro‘yxatidan o‘tganlik guvohnomasida ko‘rsatilgan ma’lumotlar."
+
+#: accounts\models.py
+msgid "Instagram"
+msgstr "Instagram"
+
+#: templates\listings\detail.html
+msgid "Is the price reasonable?"
+msgstr "Narx maqbulmi?"
+
+#: templates\partials\assistant.html
+msgid "Is this price fair?"
+msgstr "Ushbu narx maqbulmi?"
+
+#: templates\studio\users.html
+msgid "Joined"
+msgstr "Ro‘yxatdan o‘tgan"
+
+#: accounts\forms.py
+msgid "Keep me signed in"
+msgstr "Tizimda qolish"
+
+#: templates\partials\header.html
+msgid "Language"
+msgstr "Til"
+
+#: templates\core\home.html
+msgid "Latest listings"
+msgstr "So‘nggi e’lonlar"
+
+#: templates\studio\catalog.html
+msgid "Leftover words"
+msgstr "Qolgan so‘zlar"
+
+#: accounts\models.py
+msgid "Legal name"
+msgstr "Yuridik nomi"
+
+#: templates\studio\user_detail.html
+msgid "Lift upload ban"
+msgstr "Cheklovni olib tashlash"
+
+#: templates\studio\listing_review.html
+msgid "Link"
+msgstr "Bog‘lash"
+
+#: templates\listings\detail.html
+msgid "Link copied"
+msgstr "Havola nusxalandi"
+
+#: listings\models.py templates\studio\listings.html
+msgid "Listing"
+msgstr "E’lon"
+
+#: studio\views.py
+#, python-format
+msgid "Listing #%(id)s approved."
+msgstr "#%(id)s e’lon tasdiqlandi."
+
+#: studio\views.py
+#, python-format
+msgid "Listing #%(id)s rejected. The seller will see your message."
+msgstr "#%(id)s e’lon rad etildi. Sotuvchi xabaringizni ko‘radi."
+
+#: listings\views.py studio\views.py
+msgid "Listing deleted."
+msgstr "E’lon o‘chirildi."
+
+#: studio\views.py
+#, python-format
+msgid "Listing linked to catalog model %(m)s."
+msgstr "E’lon katalogdagi %(m)s modeliga bog‘landi."
+
+#: templates\accounts\seller.html templates\studio\brand_detail.html
+#: templates\studio\catalog.html
+msgid "Listings"
+msgstr "E’lonlar"
+
+#: templates\listings\list.html
+#, python-format
+msgid "Listings found: %(n)s"
+msgstr "Topilgan e’lonlar: %(n)s"
+
+#: templates\listings\favorites.html
+msgid "Listings you have saved."
+msgstr "Siz saqlagan e’lonlar."
+
+#: templates\studio\dashboard.html
+msgid "Live listings"
+msgstr "Faol e’lonlar"
+
+#: templates\accounts\store_profile.html templates\listings\detail.html
+#: templates\studio\listing_review.html
+msgid "Location"
+msgstr "Joylashuv"
+
+#: templates\listings\form.html
+msgid "Location & contacts"
+msgstr "Joylashuv va kontaktlar"
+
+#: templates\core\home.html
+msgid "Location privacy"
+msgstr "Joylashuv maxfiyligi"
+
+#: catalog\models.py
+msgid "Logo"
+msgstr "Logotip"
+
+#: accounts\models.py
+msgid "MCHJ (Limited liability company)"
+msgstr "MChJ (Mas’uliyati cheklangan jamiyat)"
+
+#: templates\partials\footer.html
+msgid "Made in Uzbekistan"
+msgstr "O‘zbekistonda ishlab chiqilgan"
+
+#: templates\partials\mobile_nav.html
+msgid "Main navigation"
+msgstr "Asosiy navigatsiya"
+
+#: templates\studio\catalog.html
+msgid "Manage"
+msgstr "Boshqarish"
+
+#: templates\accounts\dashboard.html
+msgid "Manage your phones, track moderation and promote listings."
+msgstr ""
+"E’lonlaringizni boshqaring, moderatsiya holatini kuzating va e’lonlarni "
+"TOP’ga chiqaring."
+
+#: studio\views.py
+msgid "Manual operation via Admin Studio"
+msgstr "Admin Studio orqali qo‘lda amal"
+
+#: templates\studio\listing_review.html
+msgid "Map to catalog model"
+msgstr "Katalog modeliga bog‘lash"
+
+#: templates\accounts\dashboard.html
+msgid "Mark as sold"
+msgstr "Sotildi deb belgilash"
+
+#: templates\studio\user_detail.html
+msgid "Mark email as verified"
+msgstr "Elektron pochtani tasdiqlangan deb belgilash"
+
+#: templates\accounts\dashboard.html
+msgid "Mark this phone as sold? It will be removed from search."
+msgstr ""
+"E’lon sotilgan deb belgilansinmi? U qidiruv natijalaridan olib tashlanadi."
+
+#: templates\partials\footer.html
+msgid "Marketplace"
+msgstr "Katalog"
+
+#: templates\listings\list.html
+msgid "Maximum price"
+msgstr "Maksimal narx"
+
+#: templates\listings\detail.html
+msgid "Meet in a public place and check the phone before paying."
+msgstr "Gavjum joyda uchrashing va to‘lovdan oldin telefonni tekshiring."
+
+#: templates\studio\listing_review.html
+msgid "Memory"
+msgstr "Xotira"
+
+#: templates\listings\form.html
+msgid "Memory (RAM / Storage)"
+msgstr "Xotira (RAM / Ichki xotira)"
+
+#: templates\listings\detail.html
+msgid "Memory (RAM/Storage)"
+msgstr "Xotira (RAM/Ichki)"
+
+#: catalog\models.py templates\studio\brand_detail.html
+msgid "Memory configurations"
+msgstr "Xotira konfiguratsiyalari"
+
+#: templates\listings\form.html
+msgid ""
+"Mention scratches, repairs, replaced parts, warranty and what's included. No"
+" phone numbers or links in the description."
+msgstr ""
+"Chiziqlar, ta’mirlar, almashtirilgan qismlar, kafolat va komplekt haqida "
+"yozing. Tavsifda telefon raqami va havolalar ko‘rsatilmasligi kerak."
+
+#: templates\wallet\index.html
+#, python-format
+msgid "Message <b>@%(tg)s</b> on Telegram."
+msgstr "Telegram’da <b>@%(tg)s</b> ga yozing."
+
+#: templates\listings\list.html
+msgid "Minimum price"
+msgstr "Minimal narx"
+
+#: catalog\models.py templates\listings\detail.html
+#: templates\listings\form.html
+msgid "Model"
+msgstr "Model"
+
+#: studio\views.py
+#, python-format
+msgid "Model %(m)s added."
+msgstr "%(m)s modeli qo‘shildi."
+
+#: studio\views.py
+msgid "Model deleted."
+msgstr "Model o‘chirildi."
+
+#: templates\listings\form.html
+msgid "Model name"
+msgstr "Model nomi"
+
+#: listings\models.py
+msgid "Model name (if not in list)"
+msgstr "Model nomi (ro‘yxatda bo‘lmasa)"
+
+#: studio\views.py
+msgid "Model saved."
+msgstr "Model saqlandi."
+
+#: templates\studio\brand_detail.html templates\studio\catalog.html
+msgid "Models"
+msgstr "Modellar"
+
+#: templates\core\home.html
+msgid "Moderated listings"
+msgstr "Moderatsiya"
+
+#: templates\studio\listing_review.html
+msgid "Moderation"
+msgstr "Moderatsiya"
+
+#: templates\studio\base.html templates\studio\listings.html
+msgid "Moderation queue"
+msgstr "Moderatsiya navbati"
+
+#: templates\listings\form.html
+msgid "Moderator feedback"
+msgstr "Moderator izohi"
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+msgid "Moderator:"
+msgstr "Moderator:"
+
+#: accounts\forms.py
+msgid "Mon–Sat 09:00–20:00"
+msgstr "Du–Sha 09:00–20:00"
+
+#: templates\accounts\dashboard.html
+msgid "More"
+msgstr "Yana"
+
+#: templates\listings\detail.html
+#, python-format
+msgid "More %(brand)s phones"
+msgstr "Boshqa %(brand)s telefonlari"
+
+#: templates\listings\list.html
+msgid "Most expensive first"
+msgstr "Avval qimmatlari"
+
+#: templates\listings\list.html
+msgid "Most viewed"
+msgstr "Ko‘p ko‘rilgan"
+
+#: templates\accounts\_account_nav.html templates\accounts\dashboard.html
+#: templates\listings\promote.html
+msgid "My listings"
+msgstr "Mening e’lonlarim"
+
+#: templates\accounts\store_profile.html
+msgid "My location"
+msgstr "Mening joylashuvim"
+
+#: catalog\models.py
+msgid "Name (English)"
+msgstr "Nomi (inglizcha)"
+
+#: catalog\models.py
+msgid "Name (Russian)"
+msgstr "Nomi (ruscha)"
+
+#: catalog\models.py
+msgid "Name (Uzbek)"
+msgstr "Nomi (o‘zbekcha)"
+
+#: templates\studio\users.html
+msgid "Name, @username, email, phone or ID"
+msgstr "Ism, foydalanuvchi nomi, elektron pochta, telefon yoki ID"
+
+#: listings\models.py
+msgid "Natural titanium"
+msgstr "Tabiiy titan"
+
+#: templates\listings\detail.html
+msgid "Never send prepayment to people you don't know."
+msgstr "Notanish shaxslarga oldindan to‘lov qilmang."
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\listings\_price_block.html
+msgid "New"
+msgstr "Yangi"
+
+#: templates\core\home.html
+msgid ""
+"New and used phones from official stores and private sellers across "
+"Uzbekistan. Compare prices, check condition and contact the seller directly."
+msgstr ""
+"O‘zbekiston bo‘ylab rasmiy do‘konlar va xususiy sotuvchilarning yangi hamda "
+"ishlatilgan smartfonlari. Narxlarni solishtiring, qurilma holatini "
+"tekshiring va sotuvchi bilan bevosita bog‘laning."
+
+#: accounts\forms.py
+msgid "New email address"
+msgstr "Yangi elektron pochta"
+
+#: templates\accounts\dashboard.html
+msgid "New listing"
+msgstr "Yangi e’lon"
+
+#: accounts\views.py
+msgid "New password"
+msgstr "Yangi parol"
+
+#: templates\partials\footer.html
+msgid "New phones"
+msgstr "Yangi telefonlar"
+
+#: templates\listings\list.html
+msgid "Newest first"
+msgstr "Avval yangilari"
+
+#: templates\accounts\dashboard.html templates\listings\detail.html
+#, python-format
+msgid "Next bump: %(time)s"
+msgstr "Keyingi ko‘tarish: %(time)s"
+
+#: templates\studio\listing_review.html
+msgid "Next in queue"
+msgstr "Navbatdagi"
+
+#: templates\partials\pagination.html
+msgid "Next page"
+msgstr "Keyingi sahifa"
+
+#: templates\listings\detail.html
+msgid "Next photo"
+msgstr "Keyingi rasm"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "No"
+msgstr "Yo‘q"
+
+#: templates\studio\verifications.html
+msgid "No applications in this status."
+msgstr "Bu holatda arizalar yo‘q."
+
+#: templates\pages\credits.html
+msgid "No demo photos are installed."
+msgstr "Namunaviy rasmlar o‘rnatilmagan."
+
+#: templates\accounts\dashboard.html
+msgid "No listings here yet"
+msgstr "Bu yerda hali e’lonlar yo‘q"
+
+#: templates\core\home.html
+msgid "No listings yet. Be the first to sell your phone!"
+msgstr "Hozircha e’lonlar mavjud emas."
+
+#: templates\studio\user_detail.html
+msgid "No listings."
+msgstr "E’lonlar yo‘q."
+
+#: templates\studio\brand_detail.html
+msgid "No models yet."
+msgstr "Hali modellar yo‘q."
+
+#: templates\core\stores.html
+msgid "No official stores yet."
+msgstr "Hali rasmiy do‘konlar yo‘q."
+
+#: templates\studio\dashboard.html
+msgid "No pending applications."
+msgstr "Kutilayotgan arizalar yo‘q."
+
+#: templates\studio\listing_review.html
+msgid "No photos"
+msgstr "Rasmlar yo‘q"
+
+#: templates\listings\favorites.html
+msgid "No saved listings yet"
+msgstr "Saqlangan e’lonlar hali yo‘q"
+
+#: templates\accounts\seller.html
+msgid "No social links yet"
+msgstr "Ijtimoiy tarmoqlar ko‘rsatilmagan"
+
+#: templates\studio\user_detail.html templates\wallet\index.html
+msgid "No transactions yet."
+msgstr "Hali tranzaksiyalar yo‘q."
+
+#: templates\studio\users.html
+msgid "No users found."
+msgstr "Foydalanuvchilar topilmadi."
+
+#: templates\studio\catalog.html
+msgid "Normalized"
+msgstr "Normallashtirilgan"
+
+#: listings\views.py
+msgid "Not enough funds in your wallet. Please top up your balance."
+msgstr "Hamyoningizda mablag‘ yetarli emas. Balansni to‘ldiring."
+
+#: listings\models.py templates\listings\detail.html
+msgid "Not registered"
+msgstr "Ro‘yxatdan o‘tmagan"
+
+#: listings\models.py templates\listings\detail.html
+msgid "Not specified"
+msgstr "Ko‘rsatilmagan"
+
+#: templates\accounts\settings.html
+msgid "Not verified"
+msgstr "Tasdiqlanmagan"
+
+#: studio\forms.py
+msgid "Note"
+msgstr "Izoh"
+
+#: templates\listings\_combo.html templates\listings\_results.html
+msgid "Nothing found"
+msgstr "Hech narsa topilmadi"
+
+#: templates\studio\listings.html
+msgid "Nothing here."
+msgstr "Bu yerda hech narsa yo‘q."
+
+#: templates\listings\detail.html
+msgid "Number copied"
+msgstr "Raqam nusxalandi"
+
+#: templates\partials\listing_card.html templates\studio\users.html
+msgid "Official"
+msgstr "Rasmiy"
+
+#: accounts\models.py templates\accounts\_account_nav.html
+#: templates\accounts\official_apply.html
+msgid "Official store"
+msgstr "Rasmiy do‘kon"
+
+#: studio\views.py
+msgid "Official store status revoked."
+msgstr "Rasmiy do‘kon maqomi bekor qilindi."
+
+#: templates\listings\detail.html
+msgid "Official store — business documents verified by Fonix"
+msgstr "Rasmiy do‘kon — hujjatlari Fonix tomonidan tekshirilgan"
+
+#: templates\listings\form.html
+msgid ""
+"Official store: click the map or drag the pin to show the exact shop "
+"location."
+msgstr ""
+"Rasmiy do‘kon: do‘konning aniq joyini ko‘rsatish uchun xaritani bosing yoki "
+"belgini suring."
+
+#: templates\core\home.html templates\core\stores.html
+#: templates\listings\list.html
+msgid "Official stores"
+msgstr "Rasmiy do‘konlar"
+
+#: templates\listings\list.html
+msgid "Official stores only"
+msgstr "Faqat rasmiy do‘konlar"
+
+#: templates\studio\dashboard.html
+msgid "Oldest pending listings"
+msgstr "Eng uzoq kutayotgan e’lonlar"
+
+#: templates\accounts\_auth_base.html
+msgid "One account to buy and sell."
+msgstr "Xarid va savdo uchun yagona hisob."
+
+#: templates\wallet\index.html
+msgid ""
+"Online payments (Payme, Click, Uzum) are coming soon. For now our team "
+"credits balances manually:"
+msgstr ""
+"Onlayn to‘lovlar (Payme, Click, Uzum) tez orada qo‘shiladi. Hozircha "
+"balansni jamoamiz qo‘lda to‘ldiradi:"
+
+#: wallet\services.py
+msgid "Only approved listings can be promoted."
+msgstr "Faqat tasdiqlangan e’lonlarni TOP’ga chiqarish mumkin."
+
+#: templates\listings\promote.html
+msgid "Only approved listings can be promoted. Please wait for moderation."
+msgstr ""
+"Faqat tasdiqlangan e’lonlarni TOP’ga chiqarish mumkin. Moderatsiyani kuting."
+
+#: listings\views.py
+msgid "Only listings with an active TOP can be bumped."
+msgstr "Faqat TOP xizmati faol bo‘lgan e’lonlarni ko‘tarish mumkin."
+
+#: templates\listings\detail.html
+msgid "Only you can see this page."
+msgstr "Bu sahifani faqat siz ko‘rasiz."
+
+#: templates\wallet\index.html
+#, python-format
+msgid "Open @%(tg)s in Telegram"
+msgstr "Telegram’da @%(tg)s ni ochish"
+
+#: templates\partials\assistant.html
+msgid "Open Fonix AI assistant"
+msgstr "Fonix AI yordamchisini ochish"
+
+#: templates\core\home.html
+msgid "Open assistant"
+msgstr "Yordamchini ochish"
+
+#: templates\studio\verification_detail.html
+msgid "Open file"
+msgstr "Faylni ochish"
+
+#: templates\studio\dashboard.html
+msgid "Open queue"
+msgstr "Navbatni ochish"
+
+#: templates\studio\base.html
+msgid "Open website"
+msgstr "Saytni ochish"
+
+#: templates\studio\base.html
+msgid "Operations"
+msgstr "Operatsiyalar"
+
+#: accounts\forms.py
+msgid "Optional. Buyers will see a t.me/ link."
+msgstr "Ixtiyoriy. Xaridorlar t.me/ havolasini ko‘radi."
+
+#: listings\models.py
+msgid "Orange"
+msgstr "To‘q sariq"
+
+#: listings\models.py templates\studio\listing_review.html
+msgid "Other"
+msgstr "Boshqa"
+
+#: templates\listings\form.html templates\studio\listings.html
+msgid "Other model"
+msgstr "Boshqa model"
+
+#: templates\listings\_combo.html
+msgid "Other — my model is not in the list"
+msgstr "Boshqa — modelim ro‘yxatda yo‘q"
+
+#: templates\emails\listing_rejected.html
+#, python-format
+msgid ""
+"Our moderator reviewed “%(title)s” and asked for changes before it can be "
+"published:"
+msgstr ""
+"Moderatorimiz «%(title)s» e’loningizni ko‘rib chiqdi va nashrdan oldin "
+"quyidagilarni tuzatishni so‘radi:"
+
+#: templates\listings\form.html
+msgid "Our team will add the model to the catalog after review."
+msgstr "Ko‘rib chiqilgach, jamoamiz modelni katalogga qo‘shadi."
+
+#: templates\studio\base.html templates\studio\dashboard.html
+msgid "Overview"
+msgstr "Umumiy ko‘rinish"
+
+#: accounts\forms.py
+msgid "PDF, JPG or PNG, up to 10 MB."
+msgstr "PDF, JPG yoki PNG, 10 MB gacha."
+
+#: templates\errors\404.html
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+#: templates\partials\pagination.html
+msgid "Pagination"
+msgstr "Sahifalash"
+
+#: studio\views.py
+msgid "Paid TOP period cleared."
+msgstr "Pullik TOP muddati bekor qilindi."
+
+#: accounts\forms.py templates\accounts\settings.html
+msgid "Password"
+msgstr "Parol"
+
+#: accounts\views.py
+msgid "Password changed."
+msgstr "Parol o‘zgartirildi."
+
+#: templates\accounts\password_reset_complete.html
+msgid "Password updated"
+msgstr "Parol yangilandi"
+
+#: templates\listings\promote.html
+msgid "Pay & promote"
+msgstr "To‘lash va TOP’ga chiqarish"
+
+#: templates\wallet\index.html
+msgid ""
+"Pay using the details the operator sends you. The balance appears here right"
+" after confirmation."
+msgstr ""
+"Operator yuborgan rekvizitlar bo‘yicha to‘lang. Tasdiqlangandan so‘ng balans"
+" shu yerda paydo bo‘ladi."
+
+#: accounts\models.py templates\accounts\dashboard.html
+#: templates\partials\status_badge.html
+msgid "Pending"
+msgstr "Kutilmoqda"
+
+#: listings\models.py
+msgid "Pending review"
+msgstr "Tekshiruvni kutmoqda"
+
+#: templates\listings\form.html templates\studio\user_detail.html
+msgid "Phone"
+msgstr "Telefon"
+
+#: templates\studio\base.html templates\studio\catalog.html
+msgid "Phone catalog"
+msgstr "Telefonlar katalogi"
+
+#: templates\listings\form.html
+msgid "Phone for buyers"
+msgstr "Xaridorlar uchun telefon"
+
+#: catalog\models.py
+msgid "Phone model"
+msgstr "Telefon modeli"
+
+#: accounts\forms.py accounts\models.py
+msgid "Phone number"
+msgstr "Telefon raqami"
+
+#: templates\core\home.html
+msgid "Phone-specific details"
+msgstr "Batafsil ma’lumot"
+
+#: templates\listings\detail.html templates\listings\list.html
+msgid "Phones"
+msgstr "Telefonlar"
+
+#: templates\pages\credits.html templates\partials\footer.html
+msgid "Photo and logo credits"
+msgstr "Rasm va logotip mualliflari"
+
+#: listings\forms.py templates\listings\form.html
+#: templates\studio\listing_review.html
+msgid "Photos"
+msgstr "Rasmlar"
+
+#: listings\models.py
+msgid "Pink"
+msgstr "Pushti"
+
+#: listings\views.py
+msgid "Please confirm your email address before posting a listing."
+msgstr "E’lon joylashtirishdan oldin elektron pochtangizni tasdiqlang."
+
+#: accounts\views.py
+msgid "Please confirm your email before applying."
+msgstr "Ariza berishdan oldin elektron pochtangizni tasdiqlang."
+
+#: studio\views.py
+msgid "Please enter a rejection reason (at least 10 characters)."
+msgstr "Rad etish sababini kiriting (kamida 10 belgi)."
+
+#: studio\views.py
+msgid "Please explain why the request is rejected."
+msgstr "Ariza nega rad etilayotganini tushuntiring."
+
+#: templates\studio\listing_review.html
+msgid "Please mention the battery health percentage."
+msgstr "Iltimos, batareya holatini foizda ko‘rsating."
+
+#: assistant\views.py
+msgid "Please sign in to chat with Fonix AI."
+msgstr "Yordamchidan foydalanish uchun tizimga kiring."
+
+#: templates\studio\listing_review.html
+msgid ""
+"Please upload clearer, real photos of the device (front, back and sides)."
+msgstr ""
+"Iltimos, qurilmaning aniqroq, haqiqiy rasmlarini yuklang (old, orqa va yon "
+"tomonlari)."
+
+#: accounts\views.py
+msgid "Please wait a minute before requesting another email."
+msgstr "Yana xat so‘rashdan oldin bir daqiqa kuting."
+
+#: templates\listings\promote.html templates\wallet\index.html
+msgid "Popular"
+msgstr "Ommabop"
+
+#: templates\core\home.html
+msgid "Popular searches:"
+msgstr "Ko‘p qidirilganlar:"
+
+#: templates\accounts\dashboard.html templates\accounts\verify_notice.html
+#: templates\core\home.html
+msgid "Post a listing"
+msgstr "E’lon joylashtirish"
+
+#: templates\accounts\_auth_base.html
+msgid "Post listings for free"
+msgstr "E’lonlarni bepul joylashtirish"
+
+#: templates\core\home.html
+msgid ""
+"Posting a listing is free and takes only a few minutes. To reach more "
+"buyers, promote it to TOP."
+msgstr ""
+"E’lon joylashtirish bepul va bir necha daqiqa vaqt oladi. Ko‘proq "
+"xaridorlarga ko‘rsatish uchun e’lonni TOP’ga chiqarishingiz mumkin."
+
+#: templates\accounts\dashboard.html
+msgid "Posting a listing takes only a few minutes."
+msgstr "E’lon joylashtirish bir necha daqiqa vaqt oladi."
+
+#: templates\listings\restricted.html
+msgid "Posting is restricted"
+msgstr "E’lon joylashtirish cheklangan"
+
+#: templates\accounts\dashboard.html
+msgid "Posting is restricted for your account"
+msgstr "Hisobingiz uchun e’lon joylashtirish cheklangan"
+
+#: templates\listings\restricted.html
+msgid "Posting listings is restricted for your account"
+msgstr "Hisobingiz uchun e’lon joylashtirish cheklangan"
+
+#: accounts\models.py
+msgid "Preferred language"
+msgstr "Afzal til"
+
+#: templates\studio\verification_detail.html
+msgid "Previous applications"
+msgstr "Oldingi arizalar"
+
+#: templates\partials\pagination.html
+msgid "Previous page"
+msgstr "Oldingi sahifa"
+
+#: templates\listings\detail.html
+msgid "Previous photo"
+msgstr "Oldingi rasm"
+
+#: templates\studio\listing_review.html
+msgid "Previous rejection reason"
+msgstr "Oldingi rad etish sababi"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Price"
+msgstr "Narx"
+
+#: templates\listings\form.html
+msgid "Price & description"
+msgstr "Narx va tavsif"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "Price (UZS)"
+msgstr "Narx (so‘m)"
+
+#: listings\models.py templates\listings\_price_block.html
+msgid "Price is negotiable"
+msgstr "Narxi kelishiladi"
+
+#: templates\listings\list.html
+msgid "Price, UZS"
+msgstr "Narx, so‘m"
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Privacy Policy"
+msgstr "Maxfiylik siyosati"
+
+#: templates\listings\detail.html
+msgid "Private seller"
+msgstr "Xususiy sotuvchi"
+
+#: templates\core\home.html
+msgid "Private sellers show only an approximate area, stores show exact pins."
+msgstr ""
+"Xususiy sotuvchilarning faqat taxminiy hududi, rasmiy do‘konlarning esa aniq"
+" manzili ko‘rsatiladi."
+
+#: templates\accounts\settings.html templates\partials\mobile_nav.html
+msgid "Profile"
+msgstr "Profil"
+
+#: accounts\views.py
+msgid "Profile updated."
+msgstr "Profil yangilandi."
+
+#: templates\accounts\dashboard.html
+msgid "Promote"
+msgstr "TOP’ga chiqarish"
+
+#: templates\wallet\index.html
+msgid "Promote a listing"
+msgstr "E’lonni TOP’ga chiqarish"
+
+#: templates\listings\detail.html templates\listings\promote.html
+msgid "Promote to TOP"
+msgstr "TOP’ga chiqarish"
+
+#: templates\core\home.html
+msgid "Promoted listings. All of them have passed moderation."
+msgstr "Reklama qilinayotgan e’lonlar. Barchasi moderatsiyadan o‘tgan."
+
+#: wallet\models.py
+msgid "Promotion"
+msgstr "Reklama"
+
+#: templates\accounts\_account_nav.html templates\studio\user_detail.html
+msgid "Public profile"
+msgstr "Ommaviy profil"
+
+#: listings\models.py
+msgid "Purple"
+msgstr "Binafsha"
+
+#: templates\studio\listing_review.html
+msgid "Queue"
+msgstr "Navbat"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "RAM"
+msgstr "RAM"
+
+#: accounts\middleware.py templates\listings\restricted.html
+msgid "Reason"
+msgstr "Sabab"
+
+#: templates\studio\user_detail.html
+msgid "Reason (shown to the user)"
+msgstr "Sabab (foydalanuvchiga ko‘rsatiladi)"
+
+#: studio\forms.py templates\studio\listing_review.html
+msgid "Reason shown to the seller"
+msgstr "Sotuvchiga ko‘rsatiladigan sabab"
+
+#: templates\core\home.html
+msgid "Recently approved listings"
+msgstr "Yaqinda moderatsiyadan o‘tgan e’lonlar"
+
+#: listings\models.py
+msgid "Red"
+msgstr "Qizil"
+
+#: studio\forms.py wallet\models.py
+msgid "Refund"
+msgstr "Qaytarish"
+
+#: catalog\models.py templates\listings\form.html templates\listings\list.html
+msgid "Region"
+msgstr "Viloyat"
+
+#: templates\partials\assistant.html templates\partials\header.html
+msgid "Register"
+msgstr "Ro‘yxatdan o‘tish"
+
+#: templates\listings\detail.html
+msgid "Registered"
+msgstr "Ro‘yxatdan o‘tgan"
+
+#: listings\models.py
+msgid "Registered (UzIMEI)"
+msgstr "Ro‘yxatdan o‘tgan (UzIMEI)"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Registered address"
+msgstr "Ro‘yxatdagi manzil"
+
+#: templates\listings\list.html
+msgid "Registered in UzIMEI"
+msgstr "UzIMEI’da ro‘yxatdan o‘tgan"
+
+#: templates\studio\verification_detail.html
+msgid "Reject"
+msgstr "Rad etish"
+
+#: templates\studio\listing_review.html
+msgid "Reject listing"
+msgstr "E’lonni rad etish"
+
+#: templates\studio\listing_review.html
+msgid "Reject with feedback"
+msgstr "Izoh bilan rad etish"
+
+#: accounts\models.py listings\models.py templates\accounts\dashboard.html
+msgid "Rejected"
+msgstr "Rad etilgan"
+
+#: listings\models.py
+msgid "Rejection reason"
+msgstr "Rad etish sababi"
+
+#: catalog\models.py
+msgid "Release year"
+msgstr "Chiqarilgan yil"
+
+#: templates\studio\listing_review.html
+msgid "Remove manual TOP"
+msgstr "Qo‘lda qo‘yilgan TOP’ni olib tashlash"
+
+#: templates\accounts\store_profile.html
+msgid "Remove pin"
+msgstr "Belgini olib tashlash"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Request new link"
+msgstr "Yangi havola so‘rash"
+
+#: studio\views.py
+msgid "Request rejected."
+msgstr "Ariza rad etildi."
+
+#: templates\accounts\verify_notice.html
+msgid "Resend email"
+msgstr "Xatni qayta yuborish"
+
+#: templates\accounts\dashboard.html templates\base.html
+msgid "Resend link"
+msgstr "Havolani qayta yuborish"
+
+#: templates\listings\list.html
+msgid "Reset"
+msgstr "Tozalash"
+
+#: templates\listings\_results.html
+msgid "Reset filters"
+msgstr "Filtrlarni tozalash"
+
+#: templates\accounts\password_reset.html
+msgid "Reset password"
+msgstr "Parolni tiklash"
+
+#: templates\emails\password_reset.html templates\emails\password_reset.txt
+msgid "Reset your password"
+msgstr "Parolingizni tiklang"
+
+#: templates\studio\user_detail.html
+msgid "Restore account"
+msgstr "Hisobni tiklash"
+
+#: templates\listings\form.html
+msgid "Resubmit for review"
+msgstr "Qayta tekshiruvga yuborish"
+
+#: templates\studio\listings.html
+msgid "Review"
+msgstr "Ko‘rib chiqish"
+
+#: templates\studio\dashboard.html
+msgid "Review and map models"
+msgstr "Modellarni ko‘rib chiqish va bog‘lash"
+
+#: templates\studio\verification_detail.html
+msgid "Reviewed"
+msgstr "Ko‘rib chiqilgan"
+
+#: accounts\models.py
+msgid "Reviewer comment"
+msgstr "Tekshiruvchi izohi"
+
+#: templates\studio\user_detail.html
+msgid "Revoke official status"
+msgstr "Rasmiy maqomni bekor qilish"
+
+#: templates\studio\user_detail.html
+msgid "Revoke official store status?"
+msgstr "Rasmiy do‘kon maqomi bekor qilinsinmi?"
+
+#: accounts\models.py
+msgid "STIR (INN)"
+msgstr "STIR"
+
+#: catalog\models.py
+msgid "SVG, PNG or WebP on a transparent background, up to 500 KB."
+msgstr "Shaffof fonli SVG, PNG yoki WebP, 500 KB gacha."
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Safety tips for buyers"
+msgstr "Xaridorlar uchun xavfsizlik maslahatlari"
+
+#: templates\listings\detail.html templates\partials\listing_card.html
+msgid "Save"
+msgstr "Saqlash"
+
+#: templates\listings\form.html
+msgid "Save and send for review"
+msgstr "Saqlash va tekshiruvga yuborish"
+
+#: templates\studio\brand_detail.html
+msgid "Save brand"
+msgstr "Brendni saqlash"
+
+#: templates\studio\model_edit.html
+msgid "Save model"
+msgstr "Modelni saqlash"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Save password"
+msgstr "Parolni saqlash"
+
+#: templates\accounts\_auth_base.html
+msgid "Save phones you like"
+msgstr "Yoqqan e’lonlarni saqlash"
+
+#: templates\accounts\settings.html
+msgid "Save profile"
+msgstr "Profilni saqlash"
+
+#: templates\accounts\store_profile.html
+msgid "Save store profile"
+msgstr "Do‘kon profilini saqlash"
+
+#: templates\accounts\_account_nav.html templates\listings\detail.html
+#: templates\partials\header.html
+msgid "Saved"
+msgstr "Saqlanganlar"
+
+#: templates\listings\favorites.html
+msgid "Saved listings"
+msgstr "Saqlangan e’lonlar"
+
+#: templates\listings\form.html
+msgid "Sealed or never used"
+msgstr "Qadoqlangan yoki foydalanilmagan"
+
+#: templates\partials\header.html templates\studio\users.html
+msgid "Search"
+msgstr "Qidirish"
+
+#: catalog\models.py templates\studio\catalog.html
+msgid "Search aliases"
+msgstr "Qidiruv aliaslari"
+
+#: templates\partials\header.html
+msgid "Search by brand or model"
+msgstr "Brend yoki model bo‘yicha qidiruv"
+
+#: templates\studio\listings.html
+msgid "Search by title, seller, #ID…"
+msgstr "Nomi, sotuvchi, #ID bo‘yicha qidirish…"
+
+#: templates\core\home.html templates\partials\header.html
+msgid "Search phones"
+msgstr "Telefon qidirish"
+
+#: templates\partials\header.html
+msgid "Search phones…"
+msgstr "Telefon qidirish…"
+
+#: listings\forms.py
+msgid "Select a district in the chosen region."
+msgstr "Tanlangan viloyatdagi tumanni tanlang."
+
+#: listings\forms.py
+msgid "Select a district."
+msgstr "Tumanni tanlang."
+
+#: listings\forms.py
+msgid "Select a model or choose “Other” and type its name."
+msgstr "Modelni tanlang yoki «Boshqa»ni tanlab nomini yozing."
+
+#: listings\forms.py
+msgid "Select a region."
+msgstr "Viloyatni tanlang."
+
+#: templates\listings\form.html
+msgid "Select brand"
+msgstr "Brendni tanlang"
+
+#: listings\forms.py
+msgid "Select color"
+msgstr "Rangni tanlang"
+
+#: templates\listings\form.html
+msgid "Select district"
+msgstr "Tumanni tanlang"
+
+#: templates\listings\form.html
+msgid "Select model"
+msgstr "Modelni tanlang"
+
+#: accounts\forms.py templates\listings\form.html
+msgid "Select region"
+msgstr "Viloyatni tanlang"
+
+#: templates\partials\mobile_nav.html
+msgid "Sell"
+msgstr "Sotish"
+
+#: templates\accounts\_auth_base.html
+msgid "Sell as an official store"
+msgstr "Rasmiy do‘kon sifatida savdo qilish"
+
+#: templates\partials\header.html
+msgid "Sell phone"
+msgstr "Telefon sotish"
+
+#: templates\listings\form.html
+msgid "Sell your phone"
+msgstr "Telefon sotish"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Seller"
+msgstr "Sotuvchi"
+
+#: templates\studio\listing_review.html
+#, python-format
+msgid ""
+"Seller typed “%(m)s”. Link it to a standardized model, or add the model in "
+"the catalog first."
+msgstr ""
+"Sotuvchi «%(m)s» deb yozgan. Uni standart modelga bog‘lang yoki avval "
+"modelni katalogga qo‘shing."
+
+#: templates\partials\assistant.html
+msgid "Send"
+msgstr "Yuborish"
+
+#: templates\accounts\password_reset.html
+msgid "Send reset link"
+msgstr "Tiklash havolasini yuborish"
+
+#: templates\wallet\index.html
+msgid "Send your account details and the amount:"
+msgstr "Hisob ma’lumotlaringiz va summani yuboring:"
+
+#: templates\studio\listing_review.html
+msgid "Set TOP manually"
+msgstr "TOP’ni qo‘lda qo‘yish"
+
+#: templates\accounts\password_reset_confirm.html
+msgid "Set a new password"
+msgstr "Yangi parol o‘rnating"
+
+#: templates\accounts\_account_nav.html templates\accounts\settings.html
+#: templates\partials\header.html
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: templates\listings\detail.html
+msgid "Share"
+msgstr "Ulashish"
+
+#: templates\core\home.html
+msgid "Shop by brand"
+msgstr "Brendlar"
+
+#: templates\listings\list.html
+msgid "Show all brands"
+msgstr "Barcha brendlar"
+
+#: templates\listings\list.html
+msgid "Show less"
+msgstr "Kamroq ko‘rsatish"
+
+#: catalog\models.py
+msgid "Show on homepage"
+msgstr "Bosh sahifada ko‘rsatish"
+
+#: templates\accounts\login.html templates\accounts\register.html
+msgid "Show password"
+msgstr "Parolni ko‘rsatish"
+
+#: templates\listings\list.html
+msgid "Show results"
+msgstr "Natijalarni ko‘rsatish"
+
+#: templates\accounts\login.html
+#: templates\accounts\password_reset_complete.html
+#: templates\accounts\register.html
+msgid "Sign in"
+msgstr "Kirish"
+
+#: templates\partials\assistant.html
+msgid "Sign in to chat with Fonix AI"
+msgstr "Yordamchidan foydalanish uchun tizimga kiring"
+
+#: templates\accounts\login.html
+msgid "Sign in with your username or email."
+msgstr "Foydalanuvchi nomi yoki elektron pochta orqali kiring."
+
+#: templates\partials\header.html templates\studio\base.html
+msgid "Sign out"
+msgstr "Chiqish"
+
+#: listings\models.py
+msgid "Silver"
+msgstr "Kumushrang"
+
+#: templates\base.html
+msgid "Skip to content"
+msgstr "Asosiy kontentga o‘tish"
+
+#: templates\base.html
+msgid "Smartphone marketplace in Uzbekistan"
+msgstr "O‘zbekistondagi smartfonlar savdo platformasi"
+
+#: templates\pages\credits.html
+msgid "Smartphone photos"
+msgstr "Smartfon rasmlari"
+
+#: templates\listings\list.html
+msgid "Smartphones for sale"
+msgstr "Sotuvdagi smartfonlar"
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\partials\status_badge.html
+msgid "Sold"
+msgstr "Sotilgan"
+
+#: listings\views.py
+msgid "Sold listings cannot be edited."
+msgstr "Sotilgan e’lonni tahrirlab bo‘lmaydi."
+
+#: templates\partials\assistant.html
+msgid "Something went wrong. Please try again."
+msgstr "Nimadir xato ketdi. Qayta urinib ko‘ring."
+
+#: assistant\views.py
+msgid "Sorry, I couldn't come up with an answer. Could you rephrase?"
+msgstr ""
+"Kechirasiz, javob tayyorlay olmadim. Savolni boshqacha ifodalab ko‘ring."
+
+#: templates\listings\list.html
+msgid "Sort"
+msgstr "Saralash"
+
+#: templates\listings\detail.html templates\listings\form.html
+#: templates\studio\listing_review.html
+msgid "Specifications"
+msgstr "Xususiyatlari"
+
+#: templates\studio\users.html
+msgid "Staff"
+msgstr "Xodimlar"
+
+#: accounts\models.py templates\accounts\official_apply.html
+#: templates\studio\verification_detail.html
+msgid "State registration certificate"
+msgstr "Davlat ro‘yxatidan o‘tganlik guvohnomasi"
+
+#: templates\studio\listings.html templates\studio\users.html
+msgid "Status"
+msgstr "Holat"
+
+#: templates\listings\detail.html
+msgid "Stay safe when buying"
+msgstr "Xavfsiz xarid qilish bo‘yicha tavsiyalar"
+
+#: listings\forms.py listings\models.py templates\listings\form.html
+msgid "Storage"
+msgstr "Ichki xotira"
+
+#: templates\studio\dashboard.html templates\studio\user_detail.html
+msgid "Store applications"
+msgstr "Do‘kon arizalari"
+
+#: accounts\models.py templates\accounts\official_apply.html
+msgid "Store name"
+msgstr "Do‘kon nomi"
+
+#: accounts\models.py templates\studio\verification_detail.html
+msgid "Store name (public)"
+msgstr "Do‘kon nomi (ommaviy)"
+
+#: templates\accounts\official_apply.html
+msgid "Store on Fonix"
+msgstr "Fonix’dagi do‘kon"
+
+#: accounts\models.py templates\accounts\_account_nav.html
+#: templates\accounts\store_profile.html
+msgid "Store profile"
+msgstr "Do‘kon profili"
+
+#: accounts\views.py
+msgid "Store profile saved."
+msgstr "Do‘kon profili saqlandi."
+
+#: templates\studio\base.html templates\studio\verifications.html
+msgid "Store verification"
+msgstr "Do‘konlarni tasdiqlash"
+
+#: accounts\models.py
+msgid "Store verification request"
+msgstr "Do‘konni tasdiqlash arizasi"
+
+#: templates\accounts\official_apply.html
+msgid "Submit application"
+msgstr "Arizani yuborish"
+
+#: templates\listings\form.html
+msgid "Submit for review"
+msgstr "Tekshiruvga yuborish"
+
+#: templates\studio\listing_review.html templates\studio\listings.html
+msgid "Submitted"
+msgstr "Yuborilgan"
+
+#: templates\accounts\register.html
+msgid "Suggest again"
+msgstr "Boshqa variant"
+
+#: templates\accounts\register.html
+msgid "Suggested based on your name. You can change it."
+msgstr ""
+"Foydalanuvchi nomi ismingiz asosida taklif qilindi. Uni o‘zgartirishingiz "
+"mumkin."
+
+#: studio\views.py
+msgid "Superuser accounts cannot be restricted."
+msgstr "Superfoydalanuvchi hisoblarini cheklab bo‘lmaydi."
+
+#: templates\partials\footer.html
+msgid "Support"
+msgstr "Qo‘llab-quvvatlash"
+
+#: templates\studio\user_detail.html
+msgid "Suspend account"
+msgstr "Hisobni to‘xtatish"
+
+#: accounts\models.py templates\studio\user_detail.html
+#: templates\studio\users.html
+msgid "Suspended"
+msgstr "To‘xtatilgan"
+
+#: accounts\models.py templates\studio\user_detail.html
+msgid "Suspension reason"
+msgstr "To‘xtatish sababi"
+
+#: templates\listings\promote.html
+msgid ""
+"TOP listings appear in the featured block on the homepage and above regular "
+"results in search."
+msgstr ""
+"TOP e’lonlar bosh sahifadagi tavsiya blokida va qidiruvda oddiy natijalardan"
+" yuqorida ko‘rsatiladi."
+
+#: templates\wallet\index.html
+msgid ""
+"TOP listings are shown in the featured block on the homepage and above "
+"regular results in search and filters."
+msgstr ""
+"TOP e’lonlar bosh sahifadagi tavsiya blokida hamda qidiruv va filtrlarda "
+"oddiy natijalardan yuqorida ko‘rsatiladi."
+
+#: studio\views.py
+msgid "TOP placement enabled."
+msgstr "TOP joylashuvi yoqildi."
+
+#: studio\views.py
+msgid "TOP placement removed."
+msgstr "TOP joylashuvi olib tashlandi."
+
+#: templates\partials\footer.html
+msgid "TOP promotion"
+msgstr "TOP xizmati"
+
+#: templates\wallet\index.html
+msgid "TOP promotion prices"
+msgstr "TOP narxlari"
+
+#: templates\listings\favorites.html
+msgid "Tap the heart on any listing to save it."
+msgstr "E’lonni saqlash uchun yurakcha belgisini bosing."
+
+#: accounts\models.py
+msgid "Telegram"
+msgstr "Telegram"
+
+#: accounts\models.py listings\models.py
+msgid "Telegram username"
+msgstr "Telegram foydalanuvchi nomi"
+
+#: accounts\validators.py
+msgid ""
+"Telegram username must be 5–32 characters: letters, digits and underscores."
+msgstr ""
+"Telegram foydalanuvchi nomi 5–32 belgidan iborat bo‘lishi kerak: harflar, "
+"raqamlar va pastki chiziq."
+
+#: templates\listings\detail.html
+msgid "Tell the seller you found it on Fonix"
+msgstr "Sotuvchiga e’lonni Fonix’da ko‘rganingizni ayting"
+
+#: templates\pages\page.html templates\partials\footer.html
+msgid "Terms of Use"
+msgstr "Foydalanish shartlari"
+
+#: templates\studio\catalog.html
+msgid "Test"
+msgstr "Tekshirish"
+
+#: templates\emails\verify_email.html
+msgid ""
+"Thanks for joining Fonix! Please confirm your email address so you can start"
+" posting listings."
+msgstr ""
+"Fonix’da ro‘yxatdan o‘tganingiz uchun rahmat. E’lon joylashtirish uchun "
+"elektron pochtangizni tasdiqlang."
+
+#: templates\partials\assistant.html
+msgid "The assistant is available free of charge to registered users."
+msgstr ""
+"Yordamchidan ro‘yxatdan o‘tgan foydalanuvchilar bepul foydalanishi mumkin."
+
+#: assistant\views.py
+msgid "The assistant is not configured yet."
+msgstr "Yordamchi hali sozlanmagan."
+
+#: studio\views.py
+msgid "The balance cannot go below zero."
+msgstr "Balans noldan past bo‘lishi mumkin emas."
+
+#: accounts\views.py
+msgid "The current password is incorrect. Please enter it again."
+msgstr "Joriy parol noto‘g‘ri kiritildi. Qaytadan kiriting."
+
+#: accounts\forms.py
+msgid "The file is too large (max 10 MB)."
+msgstr "Fayl juda katta (maks. 10 MB)."
+
+#: templates\emails\verify_email.html
+msgid ""
+"The link is valid for 3 days. If you didn't create an account, just ignore "
+"this email."
+msgstr ""
+"Havola 3 kun amal qiladi. Agar hisob yaratmagan bo‘lsangiz, bu xatga e’tibor"
+" bermang."
+
+#: listings\views.py
+msgid "The listing has been marked as sold."
+msgstr "E’lon sotilgan deb belgilandi."
+
+#: templates\listings\detail.html
+msgid ""
+"The listing is waiting for moderation and is not visible to buyers yet."
+msgstr "E’lon moderatsiyani kutmoqda va hali xaridorlarga ko‘rinmaydi."
+
+#: templates\errors\404.html
+msgid "The listing may have been sold or removed, or the link is incorrect."
+msgstr ""
+"E’lon sotilgan yoki o‘chirilgan bo‘lishi mumkin, yoki havola noto‘g‘ri."
+
+#: listings\views.py
+msgid "The listing was moved to the first position in TOP."
+msgstr "E’lon TOP ro‘yxatining birinchi o‘rniga ko‘tarildi."
+
+#: studio\forms.py
+msgid "The logo file is too large (max 500 KB)."
+msgstr "Logotip fayli juda katta (maks. 500 KB)."
+
+#: templates\studio\dashboard.html
+msgid "The moderation queue is empty."
+msgstr "Moderatsiya navbati bo‘sh."
+
+#: accounts\password_validation.py
+msgid "The password cannot consist of digits only."
+msgstr "Parol faqat raqamlardan iborat bo‘lmasligi kerak."
+
+#: accounts\password_validation.py
+msgid "The password is too similar to your personal information."
+msgstr "Parol shaxsiy ma’lumotlaringizga juda o‘xshash."
+
+#: accounts\password_validation.py
+#, python-format
+msgid "The password must contain at least %(n)s characters."
+msgstr "Parol kamida %(n)s ta belgidan iborat bo‘lishi kerak."
+
+#: accounts\password_validation.py
+msgid "The password must not be a commonly used one."
+msgstr "Keng tarqalgan parollardan foydalanmang."
+
+#: accounts\password_validation.py
+msgid "The password must not resemble your name, username or email."
+msgstr ""
+"Parol ismingiz, foydalanuvchi nomingiz yoki elektron pochtangizga "
+"o‘xshamasligi kerak."
+
+#: templates\accounts\password_reset_confirm.html
+msgid ""
+"The password reset link was already used or has expired. Please request a "
+"new one."
+msgstr ""
+"Parolni tiklash havolasi ishlatilgan yoki muddati o‘tgan. Yangisini so‘rang."
+
+#: listings\forms.py
+msgid "The price looks too high. Please check it."
+msgstr "Narx juda baland ko‘rinmoqda. Tekshirib chiqing."
+
+#: listings\forms.py
+msgid ""
+"The price looks too low. Enter the full amount in UZS (e.g. 5 500 000)."
+msgstr ""
+"Narx juda past ko‘rinmoqda. To‘liq summani so‘mda kiriting (masalan, 5 500 "
+"000)."
+
+#: templates\studio\listing_review.html
+msgid "The price looks unrealistic. Please check it."
+msgstr "Narx real emasga o‘xshaydi. Iltimos, tekshirib chiqing."
+
+#: accounts\views.py
+msgid "The two passwords do not match."
+msgstr "Kiritilgan parollar bir-biriga mos kelmadi."
+
+#: templates\studio\verification_detail.html
+msgid "This STIR was also used by other accounts:"
+msgstr "Bu STIR boshqa hisoblarda ham ishlatilgan:"
+
+#: studio\forms.py
+msgid "This SVG file could not be accepted."
+msgstr "Bu SVG faylni qabul qilib bo‘lmadi."
+
+#: accounts\forms.py
+msgid "This account has been suspended."
+msgstr "Bu hisob to‘xtatilgan."
+
+#: accounts\views.py
+msgid "This confirmation link has expired. Please request a new one."
+msgstr "Tasdiqlash havolasining muddati o‘tgan. Yangisini so‘rang."
+
+#: accounts\views.py
+msgid "This confirmation link is invalid."
+msgstr "Tasdiqlash havolasi yaroqsiz."
+
+msgid "This field is required."
+msgstr "Ushbu maydonni to‘ldirish majburiy."
+
+#: templates\accounts\store_profile.html
+msgid "This information appears on your public store page and listings."
+msgstr ""
+"Bu ma’lumotlar ommaviy do‘kon sahifangiz va e’lonlaringizda ko‘rinadi."
+
+#: templates\accounts\password_reset_confirm.html
+msgid "This link is no longer valid"
+msgstr "Bu havola endi yaroqsiz"
+
+#: templates\listings\favorites.html
+msgid "This listing is no longer available."
+msgstr "Bu e’lon endi mavjud emas."
+
+#: studio\forms.py
+msgid "This model already exists for the brand."
+msgstr "Bu brendda bunday model allaqachon bor."
+
+#: listings\forms.py
+msgid "This model does not belong to the selected brand."
+msgstr "Bu model tanlangan brendga tegishli emas."
+
+#: studio\views.py
+msgid "This model is used by listings. Deactivate it instead."
+msgstr "Bu model e’lonlarda ishlatilmoqda. Uning o‘rniga nofaol qiling."
+
+#: accounts\password_validation.py
+msgid "This password is too common. Choose a more secure one."
+msgstr "Bu parol juda keng tarqalgan. Ishonchliroq parol tanlang."
+
+#: templates\accounts\seller.html
+msgid "This seller has no active listings right now."
+msgstr "Bu sotuvchida hozircha faol e’lonlar yo‘q."
+
+#: accounts\forms.py accounts\views.py
+msgid "This username is already taken."
+msgstr "Bu foydalanuvchi nomi band."
+
+#: templates\emails\listing_approved.html
+msgid ""
+"To get more views, you can promote the listing to TOP from your account."
+msgstr ""
+"Ko‘proq ko‘rishlar uchun e’lonni shaxsiy kabinetingizdan TOP’ga "
+"chiqarishingiz mumkin."
+
+#: listings\models.py
+msgid "Top (set by admin)"
+msgstr "TOP (admin tomonidan)"
+
+#: templates\listings\promote.html templates\wallet\index.html
+msgid "Top up balance"
+msgstr "Balansni to‘ldirish"
+
+#: wallet\models.py
+msgid "Top-up"
+msgstr "To‘ldirish"
+
+#: studio\forms.py
+msgid "Top-up (credit)"
+msgstr "To‘ldirish (kirim)"
+
+#: studio\forms.py
+msgid "Top-ups and refunds must be positive."
+msgstr "To‘ldirish va qaytarish summasi musbat bo‘lishi kerak."
+
+#: templates\wallet\index.html
+msgid "Transaction history"
+msgstr "Tranzaksiyalar tarixi"
+
+#: templates\listings\_results.html
+msgid ""
+"Try removing some filters or searching with a different spelling. Our AI "
+"assistant can also help you find a phone."
+msgstr ""
+"Ba’zi filtrlarni olib tashlang yoki boshqacha yozib qidiring. AI "
+"yordamchimiz ham telefon topishda yordam beradi."
+
+#: studio\forms.py templates\accounts\official_apply.html
+msgid "Type"
+msgstr "Turi"
+
+#: templates\listings\_combo.html
+msgid "Type to search…"
+msgstr "Qidirish uchun yozing…"
+
+#: templates\listings\form.html templates\partials\assistant.html
+msgid "UZS"
+msgstr "so‘m"
+
+#: templates\listings\promote.html
+msgid "UZS / day"
+msgstr "so‘m / kun"
+
+#: templates\emails\store_rejected.html
+#, python-format
+msgid "Unfortunately we couldn't verify %(name)s yet. Reviewer comment:"
+msgstr "Afsuski, %(name)s ni hozircha tasdiqlay olmadik. Tekshiruvchi izohi:"
+
+#: accounts\validators.py
+msgid "Unknown operator code. Please check the number."
+msgstr "Noma’lum operator kodi. Raqamni tekshiring."
+
+#: wallet\services.py
+msgid "Unknown promotion plan."
+msgstr "Noma’lum reklama tarifi."
+
+#: core\images.py
+#, python-format
+msgid "Unsupported file type: %(name)s"
+msgstr "Qo‘llab-quvvatlanmaydigan fayl turi: %(name)s"
+
+#: templates\studio\users.html
+msgid "Unverified email"
+msgstr "Elektron pochtasi tasdiqlanmagan"
+
+#: templates\accounts\dashboard.html
+msgid "Updated"
+msgstr "Yangilangan"
+
+#: accounts\forms.py
+msgid "Upload a PDF, JPG, PNG or WebP file."
+msgstr "PDF, JPG, PNG yoki WebP fayl yuklang."
+
+#: studio\forms.py
+msgid "Upload an SVG, PNG or WebP image."
+msgstr "SVG, PNG yoki WebP rasm yuklang."
+
+#: templates\studio\listing_review.html templates\studio\user_detail.html
+#: templates\studio\users.html
+msgid "Upload ban"
+msgstr "E’lon cheklovi"
+
+#: accounts\models.py templates\studio\user_detail.html
+msgid "Upload ban reason"
+msgstr "Cheklov sababi"
+
+#: accounts\models.py templates\studio\users.html
+msgid "Upload banned"
+msgstr "E’lon joylashtirish taqiqlangan"
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Upload the YATT certificate (for individual entrepreneurs) or the MChJ state"
+" registration certificate (Guvohnoma). The file is visible only to Fonix "
+"moderators."
+msgstr ""
+"YaTT guvohnomasini (yakka tartibdagi tadbirkorlar uchun) yoki MChJ davlat "
+"ro‘yxatidan o‘tganlik guvohnomasini yuklang. Fayl faqat Fonix "
+"moderatorlariga ko‘rinadi."
+
+#: studio\views.py
+#, python-format
+msgid "Uploads blocked for @%(u)s."
+msgstr "@%(u)s uchun e’lon joylashtirish taqiqlandi."
+
+#: studio\views.py
+#, python-format
+msgid "Uploads re-enabled for @%(u)s."
+msgstr "@%(u)s uchun e’lon joylashtirish qayta yoqildi."
+
+#: studio\forms.py
+msgid "Use a negative number to debit."
+msgstr "Yechish uchun manfiy son kiriting."
+
+#: templates\listings\form.html
+msgid "Use store location"
+msgstr "Do‘kon manzilidan foydalanish"
+
+#: templates\wallet\index.html
+msgid "Use your balance to promote listings to TOP."
+msgstr "E’lonlarni TOP’ga chiqarish uchun balansdan foydalaning."
+
+#: listings\models.py templates\accounts\dashboard.html
+#: templates\listings\_price_block.html
+msgid "Used"
+msgstr "Ishlatilgan"
+
+#: templates\partials\assistant.html
+msgid "Used Samsung S24 in Tashkent"
+msgstr "Toshkentdagi ishlatilgan Samsung S24"
+
+#: templates\partials\footer.html
+msgid "Used phones"
+msgstr "Ishlatilgan telefonlar"
+
+#: accounts\models.py templates\studio\users.html
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#: accounts\forms.py
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+#: accounts\views.py
+msgid "Username is available."
+msgstr "Foydalanuvchi nomi bo‘sh."
+
+#: accounts\forms.py
+msgid "Username or email"
+msgstr "Foydalanuvchi nomi yoki elektron pochta"
+
+#: accounts\models.py templates\studio\dashboard.html
+#: templates\studio\user_detail.html
+msgid "Users"
+msgstr "Foydalanuvchilar"
+
+#: templates\studio\base.html templates\studio\users.html
+msgid "Users & wallets"
+msgstr "Foydalanuvchilar va hamyonlar"
+
+#: templates\accounts\settings.html
+msgid "Verified"
+msgstr "Tasdiqlangan"
+
+#: templates\accounts\official_apply.html
+msgid ""
+"Verified businesses get a blue checkmark on every listing, an exact shop pin"
+" on the map, a store page with address, working hours, website and social "
+"links — and more trust from buyers."
+msgstr ""
+"Tasdiqlangan tadbirkorlar har bir e’londa ko‘k belgi, xaritada do‘konning "
+"aniq joyi, manzil, ish vaqti, sayt va ijtimoiy tarmoqlar bilan do‘kon "
+"sahifasi — va xaridorlarning ko‘proq ishonchini oladi."
+
+#: templates\core\home.html
+msgid "View all"
+msgstr "Barchasi"
+
+#: templates\emails\listing_approved.html
+msgid "View listing"
+msgstr "E’lonni ko‘rish"
+
+#: templates\studio\listing_review.html
+msgid "View on site"
+msgstr "Saytda ko‘rish"
+
+#: templates\accounts\store_profile.html
+msgid "View store page"
+msgstr "Do‘kon sahifasini ko‘rish"
+
+#: templates\accounts\dashboard.html
+msgid "Waiting for moderation. Usually takes a few hours."
+msgstr "Moderatsiya kutilmoqda. Odatda bir necha soat davom etadi."
+
+#: templates\accounts\_account_nav.html templates\accounts\dashboard.html
+#: templates\partials\header.html
+msgid "Wallet"
+msgstr "Hamyon"
+
+#: templates\studio\user_detail.html
+msgid "Wallet balance"
+msgstr "Hamyon balansi"
+
+#: accounts\models.py
+msgid "Wallet balance (UZS)"
+msgstr "Hamyon balansi (so‘m)"
+
+#: templates\studio\user_detail.html
+msgid "Wallet transactions"
+msgstr "Hamyon operatsiyalari"
+
+#: templates\core\home.html
+msgid "Want to sell your phone?"
+msgstr "Telefoningizni sotmoqchimisiz?"
+
+#: accounts\views.py
+msgid "We could not send the email right now. Please try again later."
+msgstr "Hozir xat yuborib bo‘lmadi. Keyinroq urinib ko‘ring."
+
+#: templates\emails\password_reset.html
+#, python-format
+msgid "We received a request to reset the password for @%(username)s."
+msgstr "@%(username)s hisobi parolini tiklash so‘rovini oldik."
+
+#: templates\accounts\official_apply.html
+#, python-format
+msgid ""
+"We received the application for <b>%(name)s</b> on %(date)s. Our team "
+"usually reviews it within 1–2 business days."
+msgstr ""
+"<b>%(name)s</b> uchun arizani %(date)s da qabul qildik. Jamoamiz odatda 1–2 "
+"ish kunida ko‘rib chiqadi."
+
+#: templates\accounts\verify_notice.html
+#, python-format
+msgid ""
+"We sent a confirmation link to <b>%(email)s</b>. Open it to unlock posting "
+"listings."
+msgstr ""
+"<b>%(email)s</b> manziliga tasdiqlash havolasini yubordik. E’lon "
+"joylashtirish imkoniyatini ochish uchun uni bosing."
+
+#: templates\base.html
+#, python-format
+msgid "We sent a link to %(email)s."
+msgstr "Havola %(email)s manziliga yuborildi."
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Website"
+msgstr "Veb-sayt"
+
+#: templates\accounts\store_profile.html
+msgid "Website & social"
+msgstr "Sayt va ijtimoiy tarmoqlar"
+
+#: templates\accounts\login.html
+msgid "Welcome back"
+msgstr "Tizimga kirish"
+
+#: accounts\views.py
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr "Xush kelibsiz, %(name)s!"
+
+#: accounts\views.py
+#, python-format
+msgid "Welcome to Fonix! We sent a confirmation link to %(email)s."
+msgstr ""
+"Ro‘yxatdan o‘tish yakunlandi. Tasdiqlash havolasi %(email)s manziliga "
+"yuborildi."
+
+#: templates\partials\assistant.html
+msgid "What should I check before buying it?"
+msgstr "Sotib olishdan oldin nimalarni tekshirish kerak?"
+
+#: listings\models.py
+msgid "White"
+msgstr "Oq"
+
+#: templates\core\home.html
+msgid "Why Fonix?"
+msgstr "Nima uchun Fonix?"
+
+#: templates\studio\users.html
+msgid "With balance"
+msgstr "Balansi bor"
+
+#: templates\listings\list.html
+msgid "With box"
+msgstr "Qutisi bilan"
+
+#: accounts\models.py templates\accounts\seller.html
+msgid "Working hours"
+msgstr "Ish vaqti"
+
+#: accounts\models.py
+msgid "YATT (Individual entrepreneur)"
+msgstr "YaTT (Yakka tartibdagi tadbirkor)"
+
+#: templates\studio\brand_detail.html
+msgid "Year"
+msgstr "Yil"
+
+#: listings\models.py
+msgid "Yellow"
+msgstr "Sariq"
+
+#: templates\listings\detail.html templates\studio\listing_review.html
+msgid "Yes"
+msgstr "Ha"
+
+#: listings\views.py
+#, python-format
+msgid "You can bump this listing again at %(time)s."
+msgstr "E’lonni %(time)s dan keyin qayta ko‘tarish mumkin."
+
+#: templates\accounts\official_apply.html
+msgid "You can correct the details and apply again."
+msgstr "Ma’lumotlarni tuzatib, qayta ariza berishingiz mumkin."
+
+#: templates\accounts\password_reset_complete.html
+msgid "You can now sign in with your new password."
+msgstr "Endi yangi parol bilan kirishingiz mumkin."
+
+#: wallet\services.py
+msgid "You can only promote your own listings."
+msgstr "Faqat o‘z e’lonlaringizni TOP’ga chiqarishingiz mumkin."
+
+#: listings\forms.py
+#, python-format
+msgid "You can upload up to %(n)s photos."
+msgstr "%(n)s tagacha rasm yuklash mumkin."
+
+#: accounts\views.py
+msgid "You have signed out."
+msgstr "Siz tizimdan chiqdingiz."
+
+#: templates\emails\_base.html
+msgid ""
+"You received this email because you have an account on Fonix — the "
+"smartphone marketplace of Uzbekistan."
+msgstr ""
+"Siz bu xatni O‘zbekistonning smartfonlar savdo maydoni — Fonix’da hisobingiz"
+" borligi uchun oldingiz."
+
+#: templates\accounts\verify_notice.html
+msgid "You're all set to post listings."
+msgstr "Endi e’lon joylashtirishingiz mumkin."
+
+#: assistant\views.py
+msgid "You've reached the hourly message limit. Please try again later."
+msgstr "Soatlik xabarlar limitiga yetdingiz. Keyinroq urinib ko‘ring."
+
+#: accounts\middleware.py
+msgid "Your account has been suspended."
+msgstr "Hisobingiz to‘xtatilgan."
+
+#: accounts\views.py
+msgid ""
+"Your account is ready, but we could not send the confirmation email. You can"
+" resend it from your dashboard."
+msgstr ""
+"Hisobingiz tayyor, lekin tasdiqlash xatini yubora olmadik. Uni "
+"kabinetingizdan qayta yuborishingiz mumkin."
+
+#: templates\accounts\official_apply.html
+msgid "Your application is under review"
+msgstr "Arizangiz ko‘rib chiqilmoqda"
+
+#: accounts\views.py
+msgid ""
+"Your application was submitted. Our team usually reviews it within 1–2 "
+"business days."
+msgstr "Arizangiz yuborildi. Jamoamiz odatda 1–2 ish kunida ko‘rib chiqadi."
+
+#: templates\listings\promote.html
+msgid "Your balance"
+msgstr "Balansingiz"
+
+#: accounts\views.py
+msgid "Your email is already confirmed."
+msgstr "Elektron pochtangiz allaqachon tasdiqlangan."
+
+#: templates\accounts\verify_notice.html
+msgid "Your email is confirmed"
+msgstr "Elektron pochtangiz tasdiqlandi"
+
+#: accounts\views.py
+msgid "Your email is confirmed. You can now post listings!"
+msgstr ""
+"Elektron pochtangiz tasdiqlandi. Endi e’lon joylashtirishingiz mumkin."
+
+#: templates\emails\listing_approved.html
+msgid "Your listing has been published"
+msgstr "E’loningiz nashr etildi"
+
+#: studio\views.py
+msgid "Your listing is live on Fonix"
+msgstr "E’loningiz Fonix’da nashr etildi"
+
+#: listings\views.py
+#, python-format
+msgid "Your listing is now in TOP until %(date)s."
+msgstr "E’loningiz %(date)s gacha TOP’da."
+
+#: templates\emails\listing_rejected.html
+msgid "Your listing needs a few changes"
+msgstr "E’loningizni biroz tuzatish kerak"
+
+#: studio\views.py
+msgid "Your listing needs changes"
+msgstr "E’loningizni tuzatish kerak"
+
+#: listings\views.py
+msgid ""
+"Your listing was submitted for review. We usually moderate within a few "
+"hours."
+msgstr ""
+"E’loningiz tekshiruvga yuborildi. Odatda bir necha soat ichida ko‘rib "
+"chiqamiz."
+
+#: templates\emails\store_rejected.html
+msgid "Your official store application"
+msgstr "Rasmiy do‘kon arizangiz"
+
+#: studio\views.py
+msgid "Your official store application was not approved"
+msgstr "Rasmiy do‘kon arizangiz tasdiqlanmadi"
+
+#: templates\accounts\official_apply.html
+msgid "Your previous application was not approved"
+msgstr "Oldingi arizangiz tasdiqlanmagan"
+
+#: templates\emails\store_approved.html
+msgid "Your store has been verified"
+msgstr "Do‘koningiz tasdiqlandi"
+
+#: studio\views.py
+msgid "Your store is now an Official Store on Fonix"
+msgstr "Do‘koningiz Fonix’da rasmiy do‘kon sifatida tasdiqlandi"
+
+#: templates\listings\form.html
+msgid "account settings"
+msgstr "hisob sozlamalari"
+
+#: templates\core\home.html
+msgid "active listings"
+msgstr "faol e’lon"
+
+#: templates\core\home.html
+msgid "ads"
+msgstr "ta e’lon"
+
+#: templates\core\home.html
+msgid "brands in catalog"
+msgstr "katalogdagi brend"
+
+#: accounts\forms.py templates\accounts\register.html
+msgid "e.g. Aziz Karimov"
+msgstr "masalan, Aziz Karimov"
+
+#: listings\forms.py templates\listings\form.html
+msgid "e.g. Galaxy M55"
+msgstr "masalan, Galaxy M55"
+
+#: studio\forms.py
+msgid "e.g. Payme transfer #48213"
+msgstr "masalan, Payme o‘tkazmasi #48213"
+
+#: templates\studio\listing_review.html
+msgid ""
+"e.g. Please mention battery health and upload clearer photos of the back "
+"side."
+msgstr ""
+"masalan: Batareya holatini ko‘rsating va orqa tomonning aniqroq rasmlarini "
+"yuklang."
+
+#: templates\studio\verification_detail.html
+msgid "e.g. The certificate is unreadable, please upload a clear scan."
+msgstr "masalan: Guvohnoma o‘qib bo‘lmaydi, aniq skanini yuklang."
+
+#: accounts\forms.py
+msgid "e.g. “Mobile Line Trade” MChJ"
+msgstr "masalan, “Mobile Line Trade” MChJ"
+
+#: templates\listings\list.html
+msgid "from"
+msgstr "dan"
+
+#: templates\listings\list.html
+#, python-format
+msgid "from %(p)s"
+msgstr "%(p)s dan"
+
+#: templates\studio\catalog.html
+msgid "homepage"
+msgstr "bosh sahifa"
+
+#: templates\studio\catalog.html
+msgid "inactive"
+msgstr "nofaol"
+
+#: templates\studio\user_detail.html
+msgid "joined"
+msgstr "ro‘yxatdan o‘tgan"
+
+#: core\templatetags\fonix.py
+msgid "just now"
+msgstr "hozirgina"
+
+#: templates\core\home.html templates\core\stores.html
+msgid "listings"
+msgstr "e’lon"
+
+#: templates\listings\list.html
+msgid "matched:"
+msgstr "mos keldi:"
+
+#: templates\listings\list.html
+msgid "mln"
+msgstr "mln"
+
+#: templates\studio\listing_review.html
+msgid "negotiable"
+msgstr "kelishiladi"
+
+#: templates\core\home.html
+msgid "official stores"
+msgstr "rasmiy do‘kon"
+
+#: templates\accounts\seller.html templates\listings\detail.html
+#, python-format
+msgid "on Fonix since %(date)s"
+msgstr "Fonix’da %(date)s dan beri"
+
+#: templates\listings\form.html templates\partials\field.html
+msgid "optional"
+msgstr "ixtiyoriy"
+
+#: templates\listings\detail.html
+msgid "photo"
+msgstr "rasm"
+
+#: templates\studio\verifications.html
+msgid "reviewed by"
+msgstr "ko‘rib chiqdi"
+
+#: templates\core\home.html
+msgid "safely and easily."
+msgstr "ishonchli va qulay."
+
+#: templates\studio\listings.html
+msgid "selected"
+msgstr "tanlandi"
+
+#: templates\listings\detail.html
+msgid "show phone"
+msgstr "raqamni ko‘rsatish"
+
+#: templates\listings\list.html
+msgid "to"
+msgstr "gacha"
+
+#: templates\listings\list.html
+#, python-format
+msgid "up to %(p)s"
+msgstr "%(p)s gacha"
+
+#: templates\accounts\official_apply.html
+msgid "up to 10 MB"
+msgstr "10 MB gacha"
+
+#: templates\accounts\store_profile.html
+#, python-format
+msgid "verified on %(date)s"
+msgstr "%(date)s da tasdiqlangan"
+
+#: core\templatetags\fonix.py
+msgid "yesterday"
+msgstr "kecha"
+
+#: templates\emails\listing_approved.html
+#, python-format
+msgid ""
+"“%(title)s” was approved by our moderators and is now visible to buyers."
+msgstr ""
+"«%(title)s» moderatorlar tomonidan tasdiqlandi va endi xaridorlarga "
+"ko‘rinadi."

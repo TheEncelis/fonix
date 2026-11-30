@@ -1,0 +1,7 @@
+{% extends "emails/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px 0;font-size:22px;line-height:30px;color:#0f172a;">{% trans "Your listing has been published" %}</h1>
+<p style="margin:0;">{% blocktrans with title=listing.title %}“{{ title }}” was approved by our moderators and is now visible to buyers.{% endblocktrans %}</p>
+{% trans "View listing" as label %}{% include "emails/_button.html" with href=SITE_URL|add:listing.get_absolute_url label=label %}
+<p style="margin:0;font-size:13px;color:#64748b;">{% trans "To get more views, you can promote the listing to TOP from your account." %}</p>
+{% endblock %}

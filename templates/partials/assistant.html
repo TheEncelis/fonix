@@ -1,0 +1,114 @@
+{# Floating AI shopping assistant — bottom-right corner #}
+{% trans "Something went wrong. Please try again." as t_err %}{% trans "UZS" as t_cur %}
+<div x-data="assistant({
+        url: '{% url 'assistant:chat' %}',
+        authed: {% if user.is_authenticated %}true{% else %}false{% endif %},
+        listingId: {% if ai_listing_id %}{{ ai_listing_id }}{% else %}null{% endif %},
+        errorText: '{{ t_err|escapejs }}',
+        currency: '{{ t_cur|escapejs }}'
+     })"
+     class="fixed right-4 z-50 md:right-6 {% if ai_raise %}bottom-44 md:bottom-28{% elif ai_listing_id %}bottom-40 md:bottom-6{% else %}bottom-24 md:bottom-6{% endif %}" @keydown.escape.window="open=false">
+
+  <button type="button" @click="toggle()" x-show="!open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+          class="group ml-auto flex h-14 items-center gap-2.5 rounded-full bg-ink pl-4 pr-5 text-white shadow-lift ring-4 ring-white transition hover:bg-slate-800"
+          aria-label="{% trans 'Open Fonix AI assistant' %}">
+    <span class="relative grid h-8 w-8 place-items-center rounded-full bg-linear-to-br from-brand-400 to-brand-600">
+      {% icon "sparkles" "h-4 w-4" "2" %}
+      <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-emerald-400"></span>
+    </span>
+    <span class="hidden text-sm font-bold sm:block">{% trans "Ask Fonix AI" %}</span>
+  </button>
+
+  <section x-show="open" x-cloak x-transition.origin.bottom.right x-trap.noscroll.inert="open && window.innerWidth < 640"
+           class="flex h-[min(620px,calc(100dvh-8rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_80px_-20px_rgb(15_23_42/0.45)] sm:w-[400px]"
+           role="dialog" aria-label="Fonix AI">
+    <header class="flex items-center gap-3 border-b border-slate-100 bg-ink px-4 py-3.5 text-white">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-linear-to-br from-brand-400 to-brand-600">{% icon "sparkles" "h-4 w-4" "2" %}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-bold">Fonix AI</p>
+        <p class="truncate text-xs text-slate-300">
+          {% if ai_listing_id %}{% trans "Ask about this phone or compare prices" %}{% else %}{% trans "Find the right phone, check specs and prices" %}{% endif %}
+        </p>
+      </div>
+      <button type="button" @click="clear()" x-show="messages.length" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white" title="{% trans 'Clear chat' %}">{% icon "refresh" "h-4 w-4" %}</button>
+      <button type="button" @click="open=false" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white" aria-label="{% trans 'Close' %}">{% icon "x" "h-4 w-4" %}</button>
+    </header>
+
+    <div x-ref="scroller" class="min-w-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden bg-slate-50/60 px-4 py-4">
+      <template x-if="!messages.length">
+        <div class="space-y-4">
+          <div class="rounded-2xl rounded-tl-md bg-white p-3.5 text-sm leading-6 shadow-card">
+            {% trans "Hello! I am the Fonix AI assistant. I can help you choose a phone within your budget, explain specifications and assess whether a price is reasonable." %}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {% if ai_listing_id %}
+              {% trans "Is this price fair?" as s1 %}{% trans "How good is the camera on this phone?" as s2 %}{% trans "What should I check before buying it?" as s3 %}
+            {% else %}
+              {% trans "Best iPhone under 8 million UZS" as s1 %}{% trans "Used Samsung S24 in Tashkent" as s2 %}{% trans "Compare Redmi Note 14 Pro and Poco X7" as s3 %}
+            {% endif %}
+            <button type="button" @click="ask('{{ s1|escapejs }}')" class="chip h-auto py-1.5 text-left text-[13px]">{{ s1 }}</button>
+            <button type="button" @click="ask('{{ s2|escapejs }}')" class="chip h-auto py-1.5 text-left text-[13px]">{{ s2 }}</button>
+            <button type="button" @click="ask('{{ s3|escapejs }}')" class="chip h-auto py-1.5 text-left text-[13px]">{{ s3 }}</button>
+          </div>
+        </div>
+      </template>
+
+      <template x-for="(m, i) in messages" :key="i">
+        <div>
+          <template x-if="m.role === 'user'">
+            <div class="ml-10 w-fit max-w-[85%] justify-self-end rounded-2xl rounded-tr-md bg-ink px-3.5 py-2.5 text-sm leading-6 text-white" style="margin-left:auto" x-text="m.content"></div>
+          </template>
+          <template x-if="m.role === 'assistant'">
+            <div class="mr-6 min-w-0 space-y-2">
+              <div class="chat-md break-words rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-sm leading-6 text-slate-800 shadow-card [overflow-wrap:anywhere]" x-html="render(m.content)"></div>
+              <template x-if="m.listings && m.listings.length">
+                <div class="grid min-w-0 grid-cols-1 gap-2">
+                  <template x-for="l in m.listings" :key="l.id">
+                    <a :href="l.url" class="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 transition hover:border-brand-300">
+                      <img :src="l.thumb" alt="" class="h-12 w-12 shrink-0 rounded-lg bg-slate-100 object-cover">
+                      <div class="min-w-0 flex-1">
+                        <p class="line-clamp-2 text-[13px] font-bold leading-snug" x-text="l.title"></p>
+                        <p class="text-[13px] font-extrabold text-brand-600" x-text="price(l.price)"></p>
+                      </div>
+                      <span class="badge shrink-0" :class="l.condition === 'new' ? 'badge-new' : 'badge-used'" x-text="l.condition === 'new' ? '{% trans "New" as tn %}{{ tn|escapejs }}' : '{% trans "Used" as tu %}{{ tu|escapejs }}'"></span>
+                    </a>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template x-if="m.role === 'error'">
+            <div class="flex items-start gap-2 rounded-2xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{% icon "alert" "mt-0.5 h-4 w-4 shrink-0" %}<span x-text="m.content"></span></div>
+          </template>
+          <template x-if="m.role === 'system' && m.content === 'login'">
+            <div class="rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm">
+              <p class="font-bold text-ink">{% trans "Sign in to chat with Fonix AI" %}</p>
+              <p class="mt-1 text-slate-600">{% trans "The assistant is available free of charge to registered users." %}</p>
+              <div class="mt-3 flex gap-2">
+                <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-dark btn-sm">{% trans "Sign in" %}</a>
+                <a href="{% url 'accounts:register' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-outline btn-sm">{% trans "Register" %}</a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <div x-show="sending" class="flex w-fit items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-card">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-slate-400 [animation-delay:-0.3s]"></span>
+        <span class="h-2 w-2 animate-pulse rounded-full bg-slate-400 [animation-delay:-0.15s]"></span>
+        <span class="h-2 w-2 animate-pulse rounded-full bg-slate-400"></span>
+      </div>
+    </div>
+
+    <form @submit.prevent="send()" class="border-t border-slate-100 bg-white p-3">
+      <div class="flex items-end gap-2">
+        <textarea x-ref="input" x-model="input" rows="1" maxlength="1500"
+                  @keydown.enter="if(!$event.shiftKey){ $event.preventDefault(); send(); }"
+                  @input="$el.style.height='auto'; $el.style.height=Math.min($el.scrollHeight,120)+'px'"
+                  class="input textarea min-h-11 resize-none py-2.5 text-sm" placeholder="{% trans 'Ask about phones, prices, specs…' %}"></textarea>
+        <button class="btn btn-primary btn-icon h-11 w-11 shrink-0 rounded-xl" :disabled="sending || !input.trim()" aria-label="{% trans 'Send' %}">{% icon "send" "h-4 w-4" "2" %}</button>
+      </div>
+      <p class="mt-2 px-1 text-[11px] text-slate-400">{% trans "AI can make mistakes. Check important details with the seller." %}</p>
+    </form>
+  </section>
+</div>

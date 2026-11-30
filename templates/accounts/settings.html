@@ -1,0 +1,43 @@
+{% extends "accounts/_account_base.html" %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block account_content %}
+<h1 class="text-2xl font-extrabold sm:text-3xl">{% trans "Settings" %}</h1>
+<div class="mt-6 space-y-5">
+  <section class="card card-pad">
+    <h2 class="text-lg font-extrabold">{% trans "Profile" %}</h2>
+    <form method="post" class="mt-5 grid gap-4 sm:grid-cols-2" novalidate>{% csrf_token %}<input type="hidden" name="action" value="profile">
+      {% include "partials/field.html" with field=profile_form.full_name wrap="sm:col-span-2" %}
+      <div class="{% if profile_form.phone.errors %}has-error{% endif %}">
+        <label class="label" for="{{ profile_form.phone.id_for_label }}">{{ profile_form.phone.label }}</label>
+        <input data-phone-input type="tel" name="{{ profile_form.phone.html_name }}" id="{{ profile_form.phone.id_for_label }}" value="{{ profile_form.phone.value|default_if_none:'' }}" class="input">
+        {% for e in profile_form.phone.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </div>
+      {% include "partials/field.html" with field=profile_form.telegram %}
+      <div class="sm:col-span-2"><button class="btn btn-dark">{% trans "Save profile" %}</button></div>
+    </form>
+  </section>
+
+  <section class="card card-pad">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg font-extrabold">{% trans "Email" %}</h2>
+      {% if user.email_verified %}<span class="badge badge-approved">{% icon "check" "h-3 w-3" "2.6" %}{% trans "Verified" %}</span>{% else %}<span class="badge badge-pending">{% trans "Not verified" %}</span>{% endif %}
+    </div>
+    <p class="mt-1 text-sm text-slate-500">{% trans "Current:" %} <b class="text-ink">{{ user.email }}</b></p>
+    <form method="post" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start" novalidate>{% csrf_token %}<input type="hidden" name="action" value="email">
+      <div class="flex-1">{% include "partials/field.html" with field=email_form.email %}</div>
+      <button class="btn btn-outline sm:mt-7">{% trans "Change email" %}</button>
+    </form>
+    <p class="help">{% trans "After changing the email you'll need to confirm it again before posting." %}</p>
+  </section>
+
+  <section class="card card-pad">
+    <h2 class="text-lg font-extrabold">{% trans "Password" %}</h2>
+    <form method="post" class="mt-5 grid gap-4 sm:grid-cols-2" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+      {% include "partials/field.html" with field=password_form.old_password wrap="sm:col-span-2" %}
+      {% include "partials/field.html" with field=password_form.new_password1 %}
+      {% include "partials/field.html" with field=password_form.new_password2 %}
+      <div class="sm:col-span-2"><button class="btn btn-dark">{% trans "Change password" %}</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

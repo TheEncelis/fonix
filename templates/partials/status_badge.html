@@ -1,0 +1,4 @@
+{% if status == "pending" %}<span class="badge badge-pending">{% icon "clock" "h-3 w-3" "2.2" %}{% trans "Pending" %}</span>
+{% elif status == "approved" %}<span class="badge badge-approved">{% icon "check" "h-3 w-3" "2.6" %}{% trans "Approved" %}</span>
+{% elif status == "rejected" %}<span class="badge badge-rejected">{% icon "x" "h-3 w-3" "2.6" %}{% trans "Rejected" %}</span>
+{% elif status == "sold" %}<span class="badge badge-sold">{% trans "Sold" %}</span>{% endif %}

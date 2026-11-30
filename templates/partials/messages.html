@@ -1,0 +1,19 @@
+{# Django messages + client-side toasts, rendered as dismissible toasts #}
+<div class="pointer-events-none fixed inset-x-0 top-20 z-[60] flex flex-col items-center gap-2 px-4" aria-live="polite">
+  {% for message in messages %}
+    <div x-data="{show:true}" x-init="setTimeout(()=>show=false, {% if message.tags == 'error' %}9000{% else %}5500{% endif %})" x-show="show" x-transition.opacity.duration.300ms
+         class="pointer-events-auto flex w-full max-w-lg items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lift
+         {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'warning' %}border-amber-200 bg-amber-50 text-amber-900{% elif message.tags == 'success' %}border-emerald-200 bg-white text-ink{% else %}border-slate-200 bg-white text-ink{% endif %}">
+      <span class="mt-0.5 shrink-0 {% if message.tags == 'success' %}text-emerald-600{% elif message.tags == 'error' %}text-red-600{% elif message.tags == 'warning' %}text-amber-600{% else %}text-sky-600{% endif %}">
+        {% if message.tags == 'success' %}{% icon "circle-check" "h-5 w-5" %}{% elif message.tags == 'error' %}{% icon "circle-x" "h-5 w-5" %}{% elif message.tags == 'warning' %}{% icon "alert" "h-5 w-5" %}{% else %}{% icon "info" "h-5 w-5" %}{% endif %}
+      </span>
+      <p class="flex-1 leading-5">{{ message }}</p>
+      <button type="button" @click="show=false" class="-m-1 rounded-lg p-1 text-slate-400 hover:text-slate-600" aria-label="{% trans 'Close' %}">{% icon "x" "h-4 w-4" %}</button>
+    </div>
+  {% endfor %}
+  <template x-for="t in $store.toast.items" :key="t.id">
+    <div class="pointer-events-auto flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-lift">
+      {% icon "check" "h-4 w-4 text-emerald-400" %}<span x-text="t.text"></span>
+    </div>
+  </template>
+</div>

@@ -1,0 +1,44 @@
+{# Usage: {% include "partials/listing_card.html" with listing=l %} (needs favorite_ids in context) #}
+{% with cover=listing.cover %}
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card transition duration-200 hover:shadow-lift {% if listing.is_promoted %}ring-2 ring-brand-200{% endif %}">
+  <a href="{{ listing.get_absolute_url }}" class="relative block aspect-[4/4.2] overflow-hidden bg-slate-100">
+    {% if cover %}
+      <img src="{{ cover.thumbnail.url }}" alt="{{ listing.title }}" loading="lazy" decoding="async"
+           class="h-full w-full object-cover">
+    {% else %}
+      <div class="grid h-full place-items-center text-slate-300">{% icon "image" "h-10 w-10" %}</div>
+    {% endif %}
+    <div class="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+      {% if listing.is_promoted %}<span class="badge badge-top">{% icon "zap" "h-3 w-3" "2" True %} TOP</span>{% endif %}
+      {% if listing.condition == "new" %}<span class="badge badge-new bg-white/95">{% trans "New" %}</span>{% else %}<span class="badge badge-used bg-white/95">{% trans "Used" %}</span>{% endif %}
+    </div>
+    {% if listing.images.all|length > 1 %}
+      <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur">{% icon "camera" "h-3 w-3" %}{{ listing.images.all|length }}</span>
+    {% endif %}
+  </a>
+  <button type="button" x-data="favorite('{% url 'listings:favorite' listing.pk %}', {% if listing.pk in favorite_ids %}true{% else %}false{% endif %}, {% if user.is_authenticated %}true{% else %}false{% endif %}, '{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}')"
+          @click="toggle()" :aria-pressed="on" aria-label="{% trans 'Save' %}"
+          class="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-slate-600 shadow-sm backdrop-blur transition hover:text-brand-600"
+          :class="on && 'text-brand-600'">
+    <span x-show="!on">{% icon "heart" "h-[18px] w-[18px]" "2" %}</span>
+    <span x-show="on" x-cloak>{% icon "heart" "h-[18px] w-[18px]" "2" True %}</span>
+  </button>
+  <div class="flex flex-1 flex-col gap-1.5 p-3.5 sm:p-4">
+    <p class="text-[17px] font-extrabold leading-tight tracking-tight sm:text-lg">{{ listing.price|uzs }}</p>
+    <a href="{{ listing.get_absolute_url }}" class="line-clamp-2 text-sm font-semibold leading-snug text-slate-800 hover:text-brand-600">{{ listing.title }}</a>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+      <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-full ring-1 ring-black/10" style="background: {{ listing.color_hex }}"></span>{{ listing.get_color_display }}</span>
+      {% if listing.battery_health and listing.condition == "used" %}<span class="inline-flex items-center gap-1">{% icon "battery" "h-3.5 w-3.5" %}{{ listing.battery_health }}%</span>{% endif %}
+      {% if listing.has_box %}<span class="inline-flex items-center gap-1">{% icon "package" "h-3.5 w-3.5" %}{% trans "Box" %}</span>{% endif %}
+    </div>
+    <div class="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-slate-400">
+      <span class="flex min-w-0 items-center gap-1 truncate">{% icon "map-pin" "h-3.5 w-3.5 shrink-0" %}<span class="truncate">{{ listing.district.name }}</span></span>
+      {% if listing.seller.is_official %}
+        <span class="badge badge-official shrink-0">{% icon "badge-check" "h-3 w-3" "2.2" %}{% trans "Official" %}</span>
+      {% else %}
+        <span class="shrink-0">{{ listing.published_at|timesince_short }}</span>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endwith %}

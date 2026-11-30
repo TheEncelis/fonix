@@ -1,0 +1,23 @@
+{% extends "accounts/_auth_base.html" %}
+{% block title %}{% trans "Sign in" %}{% endblock %}
+{% block form %}
+<h1 class="text-2xl font-extrabold">{% trans "Welcome back" %}</h1>
+<p class="mt-1 text-slate-500">{% trans "Sign in with your username or email." %}</p>
+<form method="post" class="mt-8 space-y-5" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if form.non_field_errors %}<div class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{% icon "alert" "mt-0.5 h-4 w-4 shrink-0" %}<div>{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div></div>{% endif %}
+  {% include "partials/field.html" with field=form.login %}
+  <div x-data="{show:false}">
+    <div class="flex items-center justify-between"><label class="label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label><a href="{% url 'accounts:password_reset' %}" class="mb-1.5 text-sm font-semibold text-brand-600 hover:underline">{% trans "Forgot password?" %}</a></div>
+    <div class="relative">
+      <input :type="show ? 'text' : 'password'" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" class="input pr-12" required>
+      <button type="button" @click="show=!show" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 hover:text-slate-600" aria-label="{% trans 'Show password' %}">{% icon "eye" "h-4 w-4" %}</button>
+    </div>
+    {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+  {% include "partials/field.html" with field=form.remember %}
+  <button class="btn btn-primary btn-lg w-full">{% trans "Sign in" %}</button>
+</form>
+<p class="mt-6 text-center text-sm text-slate-500">{% trans "Don't have an account?" %} <a class="link" href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Create an account" %}</a></p>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Buy and sell smartphones in Uzbekistan" %}{% endblock %}
+{% block content %}
+
+{# HERO #}
+<section class="relative overflow-hidden border-b border-slate-200/70 bg-white">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-100/70 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-amber-100/60 blur-3xl"></div>
+  <div class="container-page relative grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.15fr_.85fr] lg:py-20">
+    <div class="">
+      <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
+        {% icon "shield-check" "h-3.5 w-3.5" "2" %} {% trans "Every listing is checked by moderators" %}
+      </span>
+      <h1 class="mt-5 text-[34px] font-extrabold leading-[1.08] sm:text-5xl lg:text-[56px]">
+        {% trans "Buy and sell smartphones" %}<br><span class="bg-linear-to-r from-brand-500 to-amber-500 bg-clip-text text-transparent">{% trans "safely and easily." %}</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+        {% trans "New and used phones from official stores and private sellers across Uzbekistan. Compare prices, check condition and contact the seller directly." %}
+      </p>
+
+      <form action="{% url 'listings:list' %}" method="get" class="mt-7 flex max-w-xl flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lift sm:flex-row"
+            x-data="searchBox('')" data-url="{% url 'listings:suggest' %}" data-list="{% url 'listings:list' %}" @submit="submit($event)" @click.outside="open=false">
+        <div class="relative flex-1">
+          <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">{% icon "search" "h-5 w-5" %}</span>
+          <input name="q" x-model="q" @input="fetch()" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" autocomplete="off"
+                 class="h-12 w-full rounded-xl bg-transparent pl-11 pr-3 text-[15px] outline-none placeholder:text-slate-400"
+                 placeholder="{% trans 'Enter a brand or model, e.g. iPhone 15 Pro' %}" aria-label="{% trans 'Search phones' %}">
+          <div x-show="open" x-cloak class="absolute inset-x-0 top-full z-30 mt-3 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift">
+            <template x-for="(item, i) in results" :key="item.type + item.id">
+              <button type="button" @click="choose(item)" @mouseenter="active=i" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold" :class="active===i && 'bg-slate-100'" x-text="item.label"></button>
+            </template>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg">{% trans "Find phones" %}</button>
+      </form>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">
+        <span class="text-slate-500">{% trans "Popular searches:" %}</span>
+        <a class="chip h-8 text-[13px]" href="{% url 'listings:list' %}?q=iPhone+15+Pro">iPhone 15 Pro</a>
+        <a class="chip h-8 text-[13px]" href="{% url 'listings:list' %}?q=Galaxy+S24+Ultra">Galaxy S24 Ultra</a>
+        <a class="chip h-8 text-[13px]" href="{% url 'listings:list' %}?q=Redmi+Note+14">Redmi Note 14</a>
+        <a class="chip hidden h-8 text-[13px] sm:inline-flex" href="{% url 'listings:list' %}?q=Pixel">Google Pixel</a>
+      </div>
+    </div>
+
+    <div class="relative hidden lg:block">
+      <div class="grid auto-rows-fr grid-cols-2 gap-4">
+        <div class="card flex flex-col p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600">{% icon "smartphone" "h-5 w-5" %}</span>
+          <div class="mt-auto pt-6">
+            <p class="text-4xl font-extrabold tracking-tight">{{ stats.listings }}</p>
+            <p class="mt-1 text-sm font-medium text-slate-500">{% trans "active listings" %}</p>
+          </div>
+        </div>
+        <div class="card flex flex-col p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-sky-50 text-sky-600">{% icon "badge-check" "h-5 w-5" %}</span>
+          <div class="mt-auto pt-6">
+            <p class="text-4xl font-extrabold tracking-tight">{{ stats.stores }}</p>
+            <p class="mt-1 text-sm font-medium text-slate-500">{% trans "official stores" %}</p>
+          </div>
+        </div>
+        <div class="card flex flex-col p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600">{% icon "layers" "h-5 w-5" %}</span>
+          <div class="mt-auto pt-6">
+            <p class="text-4xl font-extrabold tracking-tight">{{ stats.brands }}</p>
+            <p class="mt-1 text-sm font-medium text-slate-500">{% trans "brands in catalog" %}</p>
+          </div>
+        </div>
+        <button type="button" @click="$dispatch('open-assistant')"
+                class="group relative flex flex-col overflow-hidden rounded-2xl bg-ink p-6 text-left text-white shadow-card transition hover:shadow-lift">
+          <span class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-500/30 blur-2xl"></span>
+          <span class="relative grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-300">{% icon "sparkles" "h-5 w-5" %}</span>
+          <span class="relative mt-auto block pt-6">
+            <span class="block text-lg font-extrabold leading-tight">{% trans "AI shopping assistant" %}</span>
+            <span class="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold text-brand-300 group-hover:text-brand-200">{% trans "Open assistant" %} {% icon "arrow-right" "h-4 w-4 transition" %}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# BRANDS #}
+<section class="container-page mt-10">
+  <div class="flex items-end justify-between gap-4">
+    <h2 class="text-xl font-extrabold sm:text-2xl">{% trans "Shop by brand" %}</h2>
+    <a href="{% url 'listings:list' %}" class="link text-sm">{% trans "All phones" %}</a>
+  </div>
+  <div class="scrollbar-none -mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-8">
+    {% for b in brands %}
+      <a href="{% url 'listings:list' %}?brand={{ b.slug }}" class="group flex w-28 shrink-0 flex-col items-center gap-2 rounded-2xl border border-slate-200/70 bg-white px-3 py-4 text-center shadow-card transition hover:border-brand-200 hover:shadow-lift sm:w-auto">
+        {% if b.logo %}<span class="grid h-12 w-full place-items-center px-1"><img src="{{ b.logo_url }}" alt="{{ b.name }}" loading="lazy" class="max-h-9 max-w-[80%] object-contain"></span>{% else %}<span class="grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-lg font-extrabold text-slate-700 transition group-hover:bg-brand-50 group-hover:text-brand-600">{{ b.name|slice:":1" }}</span>{% endif %}
+        <span class="text-sm font-bold">{{ b.name }}</span>
+        <span class="text-[11px] font-semibold text-slate-400">{{ b.n }} {% trans "ads" %}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{# TOP #}
+{% if top %}
+<section class="container-page mt-12">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="flex items-center gap-2 text-xl font-extrabold sm:text-2xl"><span class="badge badge-top px-2.5 py-1 text-xs">{% icon "zap" "h-3.5 w-3.5" "2" True %} TOP</span>{% trans "Featured listings" %}</h2>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Promoted listings. All of them have passed moderation." %}</p>
+    </div>
+  </div>
+  <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+    {% for listing in top %}{% include "partials/listing_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# LATEST #}
+<section class="container-page mt-12">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-extrabold sm:text-2xl">{% trans "Latest listings" %}</h2>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Recently approved listings" %}</p>
+    </div>
+    <a href="{% url 'listings:list' %}?sort=new" class="btn btn-outline btn-sm">{% trans "View all" %} {% icon "arrow-right" "h-4 w-4" %}</a>
+  </div>
+  {% if latest %}
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {% for listing in latest %}{% include "partials/listing_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="card card-pad mt-5 text-center text-slate-500">{% trans "No listings yet. Be the first to sell your phone!" %}</div>
+  {% endif %}
+</section>
+
+{# OFFICIAL STORES #}
+{% if stores %}
+<section class="container-page mt-14">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-extrabold sm:text-2xl">{% trans "Official stores" %}</h2>
+      <p class="mt-1 text-sm text-slate-500">{% trans "Businesses verified with STIR and state registration certificate" %}</p>
+    </div>
+    <a href="{% url 'core:stores' %}" class="link text-sm">{% trans "All stores" %}</a>
+  </div>
+  <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% for s in stores %}
+      <a href="{{ s.get_absolute_url }}" class="card flex items-center gap-4 p-4 transition hover:shadow-lift">
+        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-lg font-extrabold text-white" style="background: hsl({{ s.username|avatar_hue }} 60% 42%)">{{ s.initials }}</span>
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-1.5 truncate font-bold">{{ s.display_name }} <span class="text-sky-600">{% icon "badge-check" "h-4 w-4 shrink-0" "2" %}</span></p>
+          <p class="truncate text-sm text-slate-500">{{ s.store.address|default:"—" }}</p>
+          <p class="mt-1 text-xs font-semibold text-slate-400">{{ s.n }} {% trans "listings" %}</p>
+        </div>
+        {% icon "chevron-right" "h-5 w-5 text-slate-300" %}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# TRUST #}
+<section class="container-page mt-14">
+  <div class="grid gap-4 rounded-3xl bg-ink p-6 text-white sm:p-10 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <h2 class="text-2xl font-extrabold">{% trans "Why Fonix?" %}</h2>
+      <p class="mt-2 text-sm text-slate-300">{% trans "A platform designed specifically for buying and selling smartphones." %}</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-5">
+      <span class="text-brand-300">{% icon "shield-check" "h-6 w-6" %}</span>
+      <p class="mt-3 font-bold">{% trans "Moderated listings" %}</p>
+      <p class="mt-1 text-sm text-slate-300">{% trans "Every ad is reviewed before it goes live." %}</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-5">
+      <span class="text-brand-300">{% icon "battery" "h-6 w-6" %}</span>
+      <p class="mt-3 font-bold">{% trans "Phone-specific details" %}</p>
+      <p class="mt-1 text-sm text-slate-300">{% trans "Battery health, box and documents, and UzIMEI registration status are shown in every listing." %}</p>
+    </div>
+    <div class="rounded-2xl bg-white/5 p-5">
+      <span class="text-brand-300">{% icon "map-pin" "h-6 w-6" %}</span>
+      <p class="mt-3 font-bold">{% trans "Location privacy" %}</p>
+      <p class="mt-1 text-sm text-slate-300">{% trans "Private sellers show only an approximate area, stores show exact pins." %}</p>
+    </div>
+  </div>
+</section>
+
+{# SELL CTA #}
+<section class="container-page mt-10">
+  <div class="flex flex-col items-start gap-5 rounded-3xl border border-brand-200 bg-linear-to-br from-brand-50 to-amber-50 p-6 sm:flex-row sm:items-center sm:p-8">
+    <span class="grid h-14 w-14 place-items-center rounded-2xl bg-brand-500 text-white shadow-glow">{% icon "tag" "h-6 w-6" %}</span>
+    <div class="flex-1">
+      <h2 class="text-xl font-extrabold">{% trans "Want to sell your phone?" %}</h2>
+      <p class="mt-1 text-slate-600">{% trans "Posting a listing is free and takes only a few minutes. To reach more buyers, promote it to TOP." %}</p>
+    </div>
+    <a href="{% url 'listings:create' %}" class="btn btn-primary btn-lg">{% icon "plus" "h-5 w-5" "2.4" %} {% trans "Post a listing" %}</a>
+  </div>
+</section>
+{% endblock %}

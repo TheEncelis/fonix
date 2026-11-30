@@ -1,0 +1,30 @@
+# Secrets & local data
+.env
+db.sqlite3
+media/
+private_media/
+staticfiles/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (static/css/app.css and static/vendor are committed build outputs)
+node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+backups/
+
+# Deployment secrets
+*.key
+*.pem
+deploy/.admin-password
+
+# Local tooling
+.claude/

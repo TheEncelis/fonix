@@ -1,0 +1,5 @@
+{% load static %}
+<span class="inline-flex items-center gap-2 {{ class|default:'' }}">
+  <img src="{% static 'img/logo.png' %}?v={{ ASSET_VERSION }}" alt="" width="36" height="36" class="{{ size|default:'h-9 w-9' }} shrink-0 select-none" draggable="false">
+  <span class="text-[22px] font-extrabold leading-none tracking-tight {{ text_class|default:'text-ink' }}">fonix</span>
+</span>

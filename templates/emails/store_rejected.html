@@ -1,0 +1,7 @@
+{% extends "emails/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px 0;font-size:22px;line-height:30px;color:#0f172a;">{% trans "Your official store application" %}</h1>
+<p style="margin:0 0 12px 0;">{% blocktrans with name=req.legal_name %}Unfortunately we couldn't verify {{ name }} yet. Reviewer comment:{% endblocktrans %}</p>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">{{ req.admin_note }}</div>
+{% url 'accounts:apply_official' as apply_path %}{% trans "Apply again" as label %}{% include "emails/_button.html" with href=SITE_URL|add:apply_path label=label %}
+{% endblock %}
