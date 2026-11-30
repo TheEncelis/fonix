@@ -7,17 +7,17 @@
   <section class="card overflow-hidden">
     <h2 class="border-b border-slate-100 px-5 py-4 font-extrabold">{% trans "Models" %} <span class="text-slate-400">{{ models|length }}</span></h2>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-[640px] text-sm">
+      <table class="w-full text-sm md:min-w-[640px]">
         <thead class="border-b border-slate-100 bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
-          <tr><th class="px-4 py-3">{% trans "Model" %}</th><th class="px-4 py-3">{% trans "Year" %}</th><th class="px-4 py-3">{% trans "Memory configurations" %}</th><th class="px-4 py-3">{% trans "Aliases" %}</th><th class="px-4 py-3">{% trans "Listings" %}</th><th></th></tr>
+          <tr><th class="px-4 py-3">{% trans "Model" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Year" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Memory configurations" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Aliases" %}</th><th class="px-4 py-3">{% trans "Listings" %}</th><th></th></tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           {% for m in models %}
             <tr class="hover:bg-slate-50/70 {% if not m.is_active %}opacity-50{% endif %}">
               <td class="px-4 py-3 font-bold">{{ m.name }}</td>
-              <td class="px-4 py-3 text-slate-500">{{ m.release_year|default:"—" }}</td>
-              <td class="px-4 py-3 text-xs text-slate-600">{{ m.memory_options|default:"—" }}</td>
-              <td class="max-w-[220px] truncate px-4 py-3 text-xs text-slate-500">{{ m.aliases|default:"—" }}</td>
+              <td class="hidden px-4 py-3 md:table-cell text-slate-500">{{ m.release_year|default:"—" }}</td>
+              <td class="hidden px-4 py-3 md:table-cell text-xs text-slate-600">{{ m.memory_options|default:"—" }}</td>
+              <td class="hidden px-4 py-3 md:table-cell max-w-[220px] truncate text-xs text-slate-500">{{ m.aliases|default:"—" }}</td>
               <td class="px-4 py-3 font-semibold">{{ m.n_listings }}</td>
               <td class="px-4 py-3 text-right"><a href="{% url 'studio:model_edit' m.pk %}" class="btn btn-outline btn-xs">{% icon "edit" "h-3.5 w-3.5" %}</a></td>
             </tr>
@@ -42,9 +42,10 @@
     <section class="card card-pad">
       <h3 class="font-extrabold">{% trans "Brand settings" %}</h3>
       <form method="post" enctype="multipart/form-data" class="mt-4 space-y-3" novalidate>{% csrf_token %}<input type="hidden" name="form" value="brand">
-        {% if brand.logo %}<div class="grid h-16 place-items-center rounded-xl border border-slate-100 bg-slate-50 p-3"><img src="{{ brand.logo_url }}" alt="{{ brand.name }}" class="max-h-full max-w-[60%] object-contain"></div>{% endif %}
+        {% if brand.logo %}<div class="grid h-16 place-items-center rounded-xl border border-slate-100 bg-slate-50 p-3"><img src="{{ brand.logo_url }}" alt="{{ brand.name }}" class="max-h-10 max-w-[60%] object-contain"></div>{% endif %}
         {% include "partials/field.html" with field=brand_form.name %}
         {% include "partials/field.html" with field=brand_form.logo %}
+        {% if brand_form.remove_logo %}{% include "partials/field.html" with field=brand_form.remove_logo %}{% endif %}
         {% include "partials/field.html" with field=brand_form.aliases %}
         <div class="grid grid-cols-2 gap-3">{% include "partials/field.html" with field=brand_form.order %}<div class="space-y-2 pt-7">{% include "partials/field.html" with field=brand_form.is_popular %}{% include "partials/field.html" with field=brand_form.is_active %}</div></div>
         <button class="btn btn-outline w-full">{% trans "Save brand" %}</button>

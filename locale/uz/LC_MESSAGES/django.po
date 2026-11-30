@@ -808,6 +808,10 @@ msgstr ""
 msgid "Director / owner full name"
 msgstr "Rahbar / egasi F.I.Sh."
 
+#: studio\forms.py
+msgid "Display order"
+msgstr "Tartib"
+
 #: catalog\models.py templates\listings\form.html templates\listings\list.html
 msgid "District"
 msgstr "Tuman"
@@ -2018,6 +2022,10 @@ msgstr "Qo‘lda qo‘yilgan TOP’ni olib tashlash"
 #: templates\accounts\store_profile.html
 msgid "Remove pin"
 msgstr "Belgini olib tashlash"
+
+#: studio\forms.py
+msgid "Remove the current logo"
+msgstr "Joriy logotipni o‘chirish"
 
 #: templates\accounts\password_reset_confirm.html
 msgid "Request new link"

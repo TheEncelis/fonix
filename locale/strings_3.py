@@ -261,4 +261,6 @@ STRINGS = {
     "The logo file is too large (max 500 KB).": ("Logotip fayli juda katta (maks. 500 KB).", "Файл логотипа слишком большой (макс. 500 КБ)."),
     "This SVG file could not be accepted.": ("Bu SVG faylni qabul qilib bo‘lmadi.", "Этот SVG-файл не может быть принят."),
     "Upload an SVG, PNG or WebP image.": ("SVG, PNG yoki WebP rasm yuklang.", "Загрузите изображение SVG, PNG или WebP."),
+    "Display order": ("Tartib", "Порядок"),
+    "Remove the current logo": ("Joriy logotipni o‘chirish", "Удалить текущий логотип"),
 }

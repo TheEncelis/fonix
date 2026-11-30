@@ -8,7 +8,7 @@
     {% else %}
       <div class="grid h-full place-items-center text-slate-300">{% icon "image" "h-10 w-10" %}</div>
     {% endif %}
-    <div class="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+    <div class="absolute left-2.5 right-14 top-2.5 flex flex-wrap gap-1.5">
       {% if listing.is_promoted %}<span class="badge badge-top">{% icon "zap" "h-3 w-3" "2" True %} TOP</span>{% endif %}
       {% if listing.condition == "new" %}<span class="badge badge-new bg-white/95">{% trans "New" %}</span>{% else %}<span class="badge badge-used bg-white/95">{% trans "Used" %}</span>{% endif %}
     </div>

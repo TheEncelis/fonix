@@ -18,26 +18,26 @@
 </div>
 <div class="card mt-5 overflow-hidden">
   <div class="overflow-x-auto">
-    <table class="w-full min-w-[820px] text-sm">
+    <table class="w-full text-sm md:min-w-[820px]">
       <thead class="border-b border-slate-100 bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
-        <tr><th class="px-4 py-3">{% trans "User" %}</th><th class="px-4 py-3">{% trans "Contacts" %}</th><th class="px-4 py-3">{% trans "Status" %}</th><th class="px-4 py-3">{% trans "Listings" %}</th><th class="px-4 py-3">{% trans "Balance" %}</th><th class="px-4 py-3">{% trans "Joined" %}</th></tr>
+        <tr><th class="px-4 py-3">{% trans "User" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Contacts" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Status" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Listings" %}</th><th class="px-4 py-3 text-right md:text-left">{% trans "Balance" %}</th><th class="hidden px-4 py-3 md:table-cell">{% trans "Joined" %}</th></tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
         {% for u in page.object_list %}
           <tr class="cursor-pointer hover:bg-slate-50/70" onclick="location.href='{% url 'studio:user_detail' u.pk %}'">
             <td class="px-4 py-3"><div class="flex items-center gap-3">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-bold text-white" style="background: hsl({{ u.username|avatar_hue }} 60% 45%)">{{ u.initials }}</span>
-              <div class="min-w-0"><a href="{% url 'studio:user_detail' u.pk %}" class="block truncate font-bold hover:text-brand-600">{{ u.full_name|default:u.username }}</a><p class="text-xs text-slate-500">@{{ u.username }} · #{{ u.pk }}</p></div></div></td>
-            <td class="px-4 py-3 text-xs"><p class="font-semibold">{{ u.email }}</p><p class="text-slate-500">{{ u.phone_display }}</p></td>
-            <td class="px-4 py-3"><div class="flex flex-wrap gap-1">
+              <div class="min-w-0"><a href="{% url 'studio:user_detail' u.pk %}" class="block truncate font-bold hover:text-brand-600">{{ u.full_name|default:u.username }}</a><p class="truncate text-xs text-slate-500">@{{ u.username }} · #{{ u.pk }}</p><div class="mt-1 flex flex-wrap gap-1 md:hidden">{% if not u.email_verified %}<span class="badge badge-pending">email</span>{% endif %}{% if u.is_official %}<span class="badge badge-official">{% trans "Official" %}</span>{% endif %}{% if u.upload_banned %}<span class="badge badge-rejected">{% trans "Upload ban" %}</span>{% endif %}{% if u.is_suspended %}<span class="badge bg-red-600 text-white">{% trans "Suspended" %}</span>{% endif %}{% if u.is_staff %}<span class="badge bg-ink text-white">staff</span>{% endif %}</div></div></div></td>
+            <td class="hidden px-4 py-3 md:table-cell text-xs"><p class="font-semibold">{{ u.email }}</p><p class="text-slate-500">{{ u.phone_display }}</p></td>
+            <td class="hidden px-4 py-3 md:table-cell"><div class="flex flex-wrap gap-1">
               {% if u.email_verified %}<span class="badge badge-approved">{% icon "check" "h-3 w-3" "2.6" %}email</span>{% else %}<span class="badge badge-pending">email</span>{% endif %}
               {% if u.is_official %}<span class="badge badge-official">{% trans "Official" %}</span>{% endif %}
               {% if u.upload_banned %}<span class="badge badge-rejected">{% trans "Upload ban" %}</span>{% endif %}
               {% if u.is_suspended %}<span class="badge bg-red-600 text-white">{% trans "Suspended" %}</span>{% endif %}
               {% if u.is_staff %}<span class="badge bg-ink text-white">staff</span>{% endif %}</div></td>
-            <td class="px-4 py-3 font-semibold">{{ u.n_listings }}</td>
-            <td class="px-4 py-3 font-extrabold">{{ u.balance|thousands }}</td>
-            <td class="px-4 py-3 text-xs text-slate-500">{{ u.date_joined|date:"d.m.Y" }}</td>
+            <td class="hidden px-4 py-3 md:table-cell font-semibold">{{ u.n_listings }}</td>
+            <td class="whitespace-nowrap px-4 py-3 text-right font-extrabold md:text-left">{{ u.balance|thousands }}</td>
+            <td class="hidden px-4 py-3 md:table-cell text-xs text-slate-500">{{ u.date_joined|date:"d.m.Y" }}</td>
           </tr>
         {% empty %}<tr><td colspan="6" class="px-4 py-12 text-center text-slate-500">{% trans "No users found." %}</td></tr>{% endfor %}
       </tbody>

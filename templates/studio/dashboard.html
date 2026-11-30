@@ -3,20 +3,20 @@
 {% block page_title %}{% trans "Overview" %}{% endblock %}
 {% block studio_content %}
 <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-  <a href="{% url 'studio:listings' %}?status=pending" class="card p-5 transition hover:shadow-lift {% if counts.pending_listings %}ring-2 ring-amber-300{% endif %}">
-    <div class="flex items-center justify-between"><p class="text-sm font-semibold text-slate-500">{% trans "Awaiting moderation" %}</p><span class="text-amber-500">{% icon "clock" "h-5 w-5" %}</span></div>
+  <a href="{% url 'studio:listings' %}?status=pending" class="card p-4 transition hover:shadow-lift sm:p-5 {% if counts.pending_listings %}ring-2 ring-amber-300{% endif %}">
+    <div class="flex items-start justify-between gap-2"><p class="text-sm font-semibold leading-snug text-slate-500">{% trans "Awaiting moderation" %}</p><span class="shrink-0 text-amber-500">{% icon "clock" "h-5 w-5" %}</span></div>
     <p class="mt-2 text-3xl font-extrabold">{{ counts.pending_listings }}</p>
   </a>
-  <a href="{% url 'studio:verifications' %}" class="card p-5 transition hover:shadow-lift {% if counts.pending_verifications %}ring-2 ring-sky-300{% endif %}">
-    <div class="flex items-center justify-between"><p class="text-sm font-semibold text-slate-500">{% trans "Store applications" %}</p><span class="text-sky-500">{% icon "badge-check" "h-5 w-5" %}</span></div>
+  <a href="{% url 'studio:verifications' %}" class="card p-4 transition hover:shadow-lift sm:p-5 {% if counts.pending_verifications %}ring-2 ring-sky-300{% endif %}">
+    <div class="flex items-start justify-between gap-2"><p class="text-sm font-semibold leading-snug text-slate-500">{% trans "Store applications" %}</p><span class="shrink-0 text-sky-500">{% icon "badge-check" "h-5 w-5" %}</span></div>
     <p class="mt-2 text-3xl font-extrabold">{{ counts.pending_verifications }}</p>
   </a>
-  <a href="{% url 'studio:listings' %}?status=approved" class="card p-5 transition hover:shadow-lift">
-    <div class="flex items-center justify-between"><p class="text-sm font-semibold text-slate-500">{% trans "Live listings" %}</p><span class="text-emerald-500">{% icon "circle-check" "h-5 w-5" %}</span></div>
+  <a href="{% url 'studio:listings' %}?status=approved" class="card p-4 transition hover:shadow-lift sm:p-5">
+    <div class="flex items-start justify-between gap-2"><p class="text-sm font-semibold leading-snug text-slate-500">{% trans "Live listings" %}</p><span class="shrink-0 text-emerald-500">{% icon "circle-check" "h-5 w-5" %}</span></div>
     <p class="mt-2 text-3xl font-extrabold">{{ counts.approved_listings }}</p>
   </a>
-  <a href="{% url 'studio:users' %}" class="card p-5 transition hover:shadow-lift">
-    <div class="flex items-center justify-between"><p class="text-sm font-semibold text-slate-500">{% trans "Users" %}</p><span class="text-slate-400">{% icon "users" "h-5 w-5" %}</span></div>
+  <a href="{% url 'studio:users' %}" class="card p-4 transition hover:shadow-lift sm:p-5">
+    <div class="flex items-start justify-between gap-2"><p class="text-sm font-semibold leading-snug text-slate-500">{% trans "Users" %}</p><span class="shrink-0 text-slate-400">{% icon "users" "h-5 w-5" %}</span></div>
     <p class="mt-2 text-3xl font-extrabold">{{ counts.users }}</p>
     <p class="mt-1 text-xs font-semibold text-slate-400">{% blocktrans with n=counts.banned %}{{ n }} with upload ban{% endblocktrans %}</p>
   </a>

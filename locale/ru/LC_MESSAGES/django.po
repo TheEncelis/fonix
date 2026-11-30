@@ -801,6 +801,10 @@ msgstr "Не пришло? Проверьте папку «Спам» или з�
 msgid "Director / owner full name"
 msgstr "ФИО руководителя / владельца"
 
+#: studio\forms.py
+msgid "Display order"
+msgstr "Порядок"
+
 #: catalog\models.py templates\listings\form.html templates\listings\list.html
 msgid "District"
 msgstr "Район"
@@ -1992,6 +1996,10 @@ msgstr "Снять ручной ТОП"
 #: templates\accounts\store_profile.html
 msgid "Remove pin"
 msgstr "Убрать метку"
+
+#: studio\forms.py
+msgid "Remove the current logo"
+msgstr "Удалить текущий логотип"
 
 #: templates\accounts\password_reset_confirm.html
 msgid "Request new link"

@@ -411,3 +411,36 @@ class TopBumpTests(FonixTestCase):
         listing.refresh_from_db()
         self.assertIsNotNone(listing.bumped_at)
         self.assertFalse(listing.can_bump)  # bump becomes available 12 h after the TOP started
+
+
+class BrandLogoFormTests(FonixTestCase):
+    SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>'
+
+    def test_upload_then_remove_logo(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        from studio.forms import BrandForm
+
+        brand = Brand.objects.create(name="Testbrand")
+        self.assertNotIn("remove_logo", BrandForm(instance=brand).fields)
+
+        data = {"name": "Testbrand", "aliases": "", "is_active": "on", "order": "5"}
+        form = BrandForm(data, {"logo": SimpleUploadedFile("x.svg", self.SVG, "image/svg+xml")}, instance=brand)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        brand.refresh_from_db()
+        self.assertTrue(brand.logo.name.endswith("testbrand.svg"))
+        self.assertIn("remove_logo", BrandForm(instance=brand).fields)
+
+        # Saving without a new file keeps the logo
+        form = BrandForm(data, {}, instance=brand)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        brand.refresh_from_db()
+        self.assertTrue(brand.logo)
+
+        form = BrandForm({**data, "remove_logo": "on"}, {}, instance=brand)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        brand.refresh_from_db()
+        self.assertFalse(brand.logo)

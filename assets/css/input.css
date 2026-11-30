@@ -33,6 +33,11 @@
   ::selection { background: var(--color-brand-200); }
   h1, h2, h3, h4 { @apply tracking-tight; }
   input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+  /* Grid items default to min-width:auto, so a single nowrap/truncated child can
+     stretch a one-column mobile grid wider than the screen. */
+  .grid > * { min-width: 0; }
+  /* Safety net: never let the page itself scroll sideways on phones. */
+  body { overflow-x: clip; }
 }
 
 @layer components {

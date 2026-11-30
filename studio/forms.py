@@ -47,11 +47,23 @@ class BrandForm(StyledFormMixin, forms.ModelForm):
         model = Brand
         fields = ["name", "logo", "aliases", "is_popular", "is_active", "order"]
         widgets = {"aliases": forms.Textarea(attrs={"rows": 3}),
-                   "logo": forms.ClearableFileInput(attrs={"accept": ".svg,.png,.webp"})}
+                   "logo": forms.FileInput(attrs={"accept": ".svg,.png,.webp"})}
+        labels = {"order": _("Display order")}
+
+    remove_logo = forms.BooleanField(label=_("Remove the current logo"), required=False)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if not self.instance.logo:
+            del self.fields["remove_logo"]
         self._style()
+
+    def save(self, commit=True):
+        if self.cleaned_data.get("remove_logo") and not self.files.get(self.add_prefix("logo")):
+            if self.instance.logo:
+                self.instance.logo.delete(save=False)
+            self.instance.logo = ""
+        return super().save(commit)
 
     def clean_logo(self):
         """Accept SVG (sanitized) or bitmap logos (re-encoded to PNG)."""
@@ -90,6 +102,7 @@ class PhoneModelForm(StyledFormMixin, forms.ModelForm):
         model = PhoneModel
         fields = ["brand", "name", "release_year", "memory_options", "aliases", "is_active", "order"]
         widgets = {"aliases": forms.Textarea(attrs={"rows": 2})}
+        labels = {"order": _("Display order")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
